@@ -1235,6 +1235,7 @@ bx((q0[0]+q1[0])/2,(q0[1]+q1[1])/2-20,(t=='CIRCLE'?'R ':'')+ds,'len',dyn=='len')
 if(t!='CIRCLE')bx(q1[0]+36,q1[1]+24,(lockAng!=null?'\uD83D\uDD12 ':'')+as,'ang',dyn=='ang')}
 
 function shareFile(name,data,type){var b=data instanceof Blob?data:new Blob([data],{type:type||'application/json'});
+if(nativeShare(name,b))return;
 try{var f=new File([b],name,{type:b.type||'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(function(){say('Shared '+name+'. Choose Save to Files and pick your folder.')}).catch(function(e){if(!e||e.name!='AbortError')save2(name,b)});return}}catch(x){}
 save2(name,b)}
 function delP(id){clTomb(id);try{var gg=kv().get('p:'+id);gg.onsuccess=function(){((gg.result&&gg.result.rs)||[]).forEach(function(r){if(r.id)try{kv('readwrite').delete('img:'+r.id)}catch(x){}});try{kv('readwrite').delete('p:'+id)}catch(x){}}}catch(x){}
@@ -1437,7 +1438,14 @@ save2('coordinates.csv',rows.join('\n'));say('Exporting '+rr.length+' point(s).'
 $('epk').onclick=function(){setTool('EPICK');$('menu').className='';setTimeout(resize,0)};
 $('ewn').onclick=function(){setTool('EWIN');$('menu').className='';setTimeout(resize,0)};
 $('eclr').onclick=function(){xp={};say('Picked points cleared.');draw()};
+function nativeShare(name,data){var C=window.Capacitor,P=C&&C.Plugins,FS=P&&P.Filesystem,SH=P&&P.Share;
+if(!(C&&C.isNativePlatform&&C.isNativePlatform()&&FS&&SH))return false;
+var b=data instanceof Blob?data:new Blob([data],{type:'text/plain'}),fr=new FileReader();
+fr.onload=function(){var b64=String(fr.result).split(',')[1]||'';
+FS.writeFile({path:name,data:b64,directory:'CACHE'}).then(function(r){return SH.share({title:name,url:r.uri,dialogTitle:'Save or share '+name})}).then(function(){say('Shared '+name)}).catch(function(e){var m=(e&&e.message)||'';if(/cancel/i.test(m))return;say('Could not save: '+(m||'error'))})};
+fr.readAsDataURL(b);return true}
 function save2(name,data){
+if(nativeShare(name,data))return;
 if(!dl){try{var b=data instanceof Blob?data:new Blob([data],{type:'text/plain'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);say('Saving '+name);}catch(x){say('Saving is not available here.')}return}
 dl.save({filename:name,data:data}).then(function(){say('Saved '+name)}).catch(function(x){say('Not saved: '+((x&&x.code)||'error'))})}
 function mkpdf(pg){var P=[],off=0,xr=[],n=pg.length,i,k;
@@ -1651,7 +1659,7 @@ window.addEventListener('resize',resize);
 window.addEventListener('online',function(){clSync()});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible'&&CL&&Date.now()-clLast>30000)clSync()});
 load();fillLy();resize();idb(boot);
-try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js')}catch(x){}
+try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()))navigator.serviceWorker.register('sw.js')}catch(x){}
 try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){dl=d},function(){})}catch(x){}
 })();
 </script></body></html>
