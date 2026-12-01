@@ -178,6 +178,9 @@ canvas{position:absolute;left:0;top:0;touch-action:none}
 </div>
 <div id="lyp"><div class="lyh"><button id="lyx" title="Close">&#10005;</button><b>Layers</b><span style="width:40px"></span></div><div id="lya"><button id="lynew"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 5-2.8"/><path d="M19 15v6M16 18h6"/></svg><span>New layer</span></button><button id="lyoff"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/><path d="M4 4l16 16"/></svg><span id="lyofft">Turn all off</span></button></div><div id="lyl"></div></div>
 <div id="pjs"><div class="mh"><b>Projects</b><button id="pjx">Close</button></div><div id="pjl"></div><div class="row" style="padding:8px 0 0;background:none;border:0"><input id="pjn" type="text" placeholder="New project name" style="flex:1 1 55%;min-width:0;font-size:16px"><button id="pjnew">New project</button></div><div class="row" style="padding:6px 0 0;background:none;border:0"><button id="pjsave" style="flex:1">Save project file to Files</button><button id="pjopen" style="flex:1">Open project file</button></div><div id="pjf" style="display:none;margin-top:8px"><p class="ex" id="pjfs" style="margin:0 0 6px"></p><div class="row" style="padding:0;background:none;border:0"><button id="pjdir" style="flex:1">Choose a project folder</button><button id="pjrec" style="flex:1">Reconnect folder</button></div><div id="pjfl"></div></div>
+<div id="clb" style="margin-top:10px;padding-top:8px;border-top:1px solid var(--bd)"><p class="ex" id="cls" style="margin:0 0 6px"></p>
+<div id="clf"><input id="clr" type="text" placeholder="Private repository, for example yourname/surveycad-data" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;font-size:16px;margin-bottom:6px"><input id="clt" type="password" placeholder="Access token" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;font-size:16px;margin-bottom:6px"><button id="clc" style="width:100%">Connect cloud sync</button></div>
+<div id="clo" class="row" style="display:none;padding:0;background:none;border:0"><button id="cly" style="flex:1">Sync now</button><button id="cld2" style="flex:1">Disconnect</button></div></div>
 <p class="ex" style="margin:8px 0 0">Projects are kept inside the app and open with one tap. Use Save project file to keep a copy in the Files app (choose a folder such as SurveyCAD Projects). Open project file brings one back.</p></div>
 <div id="at"><div class="mh"><b>Points</b><span id="atc" style="font-size:11px;color:var(--mu)"></span><button id="atx">Close</button></div><div id="atb"></div><div class="row" id="atr" style="padding:8px 0 0;background:none;border:0"><input id="atname" type="text" placeholder="STN"><input id="atn" type="text" inputmode="decimal" placeholder="Northing"><input id="ate" type="text" inputmode="decimal" placeholder="Easting"><button id="atadd">Add</button></div></div>
 <div id="pv"><div class="mh"><b>Print setup and preview</b><button id="pvt">Settings</button><button id="pvx">Close</button></div><div id="pvs"><label><b>Map export settings (leave scale blank for automatic 1:50, 1:100, 1:150 ...)</b><input id="sc" type="text" inputmode="numeric" placeholder="Auto" style="width:90px"><select id="pp"><option value="auto">Paper: auto</option><option value="a4l">A4 landscape</option><option value="a4p">A4 portrait</option><option value="a3l">A3 landscape</option><option value="a3p">A3 portrait</option></select><select id="pa"><option value="all">Area: all objects</option><option value="view">Area: current view</option></select></label><label><b>Map title, information text and legend (printed on exports)</b><input id="mt" type="text" placeholder="Map title (big, centred at the top)" style="flex:1 1 100%;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text"><input id="mst" type="text" placeholder="Subtitle (smaller, under the title)" style="flex:1 1 100%;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text"><textarea id="mi" rows="3" placeholder="Notes: up to 3 lines printed beside the scale (e.g. Plot 133, Kampala / Surveyed by ... / Date of survey)"></textarea><textarea id="ml" rows="4" placeholder="Legend, one entry per line, for example:&#10;[] Plot boundaries&#10;[diag #e5484d] Encroachment&#10;[solid #cccccc] Missing area&#10;#3e63dd Road (colour line)&#10;(o) Station"></textarea><select id="lgp"><option value="bl">Legend: bottom left</option><option value="br">Legend: bottom right</option><option value="tl">Legend: top left</option><option value="tr">Legend: top right</option><option value="none">Legend: none</option></select><button id="mlf">Fill legend from layers</button><button id="mlf2">Fill legend from the drawing</button></label><label><b>Coordinate and area abstract</b><span class="ex">Adds pages to the PDF and the preview: first a list of all the coordinates in the project (STN, Northings, Eastings), then an area computation for each plot with the cross products, 2A, hectares and acres. It uses the plots that have a Plot label, or every closed polygon if none have one.</span><span style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="abx" checked style="min-height:20px;width:20px">Include the abstract page</span></label></div><div id="pvb"><p class="ex" style="margin:8px">Type the title, notes and legend above, then tap <b>Update preview</b>.</p></div><div class="row" style="padding:8px 0 0;background:none;border:0"><button id="pvgo" style="flex:1 1 100%">Update preview</button><button id="pvpdf">Save PDF (all pages)</button><button id="pvpng">Save image (PNG)</button></div></div>
@@ -220,7 +223,7 @@ function snapP(){return{l:layers,e:ents,c:cur,pc:$('pc').value,v:v,ex:{s:$('mst'
 function snapFull(){var d=snapP();d.rs=rs.map(function(r){return{id:r.id,src:r.src,a:r.a,b:r.b,t:r.t,on:r.on,name:r.name,l:r.l||0,al:r.al}});return d}
 function putImg(r){if(db&&r.src&&r.id)try{kv('readwrite').put(r.src,'img:'+r.id)}catch(x){}}
 function rid(){return 'i'+Date.now()+Math.floor(Math.random()*1e5)}
-function put(){if(!db||!pid)return;if(dirH){clearTimeout(dtm);dtm=setTimeout(dirSave,1500)}var it0=plist.filter(function(x){return x.id==pid})[0];if(it0){it0.mod=Date.now();it0.n=ents.length;putIdx()}try{kv('readwrite').put(snapP(),'p:'+pid)}catch(x){}}
+function put(){if(!db||!pid)return;if(dirH){clearTimeout(dtm);dtm=setTimeout(dirSave,1500)}var it0=plist.filter(function(x){return x.id==pid})[0];if(it0){var hs=chash();if(lastSj[pid]!==hs||!it0.mod){lastSj[pid]=hs;if(it0.mod||ents.length||rs.length||layers.length>1){it0.mod=Date.now();it0.n=ents.length;putIdx();clLater()}}}try{kv('readwrite').put(snapP(),'p:'+pid)}catch(x){}}
 function putIdx(){try{kv('readwrite').put({cur:pid,list:plist},'idx')}catch(x){}}
 function save(){dirtyN++;try{var hj=JSON.stringify(ents);if(hj!=hist[hist.length-1]){hist.push(hj);redoS=[];if(hist.length>40)hist.shift()}}catch(x){}
 if(!db){try{localStorage.setItem('scad2',JSON.stringify({l:layers,e:ents,c:cur,p:$('pc').value}))}catch(x){}return}clearTimeout(tm);tm=setTimeout(put,400)}
@@ -229,9 +232,10 @@ if(o.src){im.src=o.src;putImg(r)}else if(db){try{var g=kv().get('img:'+r.id);g.o
 function apply(d){layers=d.l&&d.l.length?d.l:[{n:'0',c:PAL[0],on:1}];ents=d.e||[];cur=Math.min(d.c||0,layers.length-1);$('pc').value=(CR[d.pc]&&d.pc!='ll')?d.pc:'loc';v=d.v||{x:0,y:0,s:10};var xx=d.ex||{};$('mt').value=xx.t||'';$('mst').value=xx.s||'';$('mi').value=xx.i||'';$('ml').value=xx.l||'';$('lgp').value=xx.g||'bl';rs=[];(d.rs||[]).forEach(addImg);hist=[JSON.stringify(ents)];redoS=[];jl=[];xp={};sel=null;last=null;setTool(null);fillLy();draw()}
 function pname(){var n=plist.filter(function(x){return x.id==pid})[0];return n?n.name:''}
 function fillP(){var e=$('pj');e.innerHTML='';plist.forEach(function(x){var o=document.createElement('option');o.value=x.id;o.textContent=x.name;e.appendChild(o)});e.value=pid}
-function openP(id){var g=kv().get('p:'+id);g.onsuccess=function(){pid=id;apply(g.result||{});putIdx();fillP();say('Project: '+pname())}}
+function openP(id){var g=kv().get('p:'+id);g.onsuccess=function(){pid=id;apply(g.result||{});lastSj[id]=chash();putIdx();fillP();say('Project: '+pname())}}
 function newP(name,data){put();pid='p'+Date.now();plist.push({id:pid,name:name});apply(data||{});put();putIdx();fillP();say('Project: '+name)}
-function boot(){try{var gd0=kv().get('dir');gd0.onsuccess=function(){if(gd0.result)dirH=gd0.result}}catch(x){}
+function boot(){if(CL)setTimeout(function(){clSync()},2500);
+try{var gd0=kv().get('dir');gd0.onsuccess=function(){if(gd0.result)dirH=gd0.result}}catch(x){}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
 var g=kv().get('idx');g.onsuccess=function(){var x=g.result;
 if(x&&x.list&&x.list.length){plist=x.list;var ok=plist.filter(function(y){return y.id==x.cur}).length;openP(ok?x.cur:plist[0].id)}
@@ -1220,7 +1224,7 @@ if(t!='CIRCLE')bx(q1[0]+36,q1[1]+24,(lockAng!=null?'\uD83D\uDD12 ':'')+as,'ang',
 function shareFile(name,data,type){var b=data instanceof Blob?data:new Blob([data],{type:type||'application/json'});
 try{var f=new File([b],name,{type:b.type||'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(function(){say('Shared '+name+'. Choose Save to Files and pick your folder.')}).catch(function(e){if(!e||e.name!='AbortError')save2(name,b)});return}}catch(x){}
 save2(name,b)}
-function delP(id){try{var gg=kv().get('p:'+id);gg.onsuccess=function(){((gg.result&&gg.result.rs)||[]).forEach(function(r){if(r.id)try{kv('readwrite').delete('img:'+r.id)}catch(x){}});try{kv('readwrite').delete('p:'+id)}catch(x){}}}catch(x){}
+function delP(id){clTomb(id);try{var gg=kv().get('p:'+id);gg.onsuccess=function(){((gg.result&&gg.result.rs)||[]).forEach(function(r){if(r.id)try{kv('readwrite').delete('img:'+r.id)}catch(x){}});try{kv('readwrite').delete('p:'+id)}catch(x){}}}catch(x){}
 plist=plist.filter(function(x){return x.id!=id});
 if(!plist.length){pid=null;newP('Project 1')}else if(id==pid){openP(plist[0].id)}putIdx();fillP()}
 
@@ -1232,10 +1236,66 @@ function folderUI(){var box=$('pjf');if(!window.showDirectoryPicker){box.style.d
 if(!dirH){$('pjfs').textContent='Optional on computers: choose a folder and every change is also saved there as a project file you can open with one click.';return}
 $('pjfs').textContent='Project folder: '+dirH.name;
 listDir(function(L){L.forEach(function(it){var row=document.createElement('div');row.className='pjr';var t=document.createElement('div');t.className='pjm';t.textContent=it.n;t.style.fontSize='12px';row.appendChild(t);var b=document.createElement('button');b.textContent='Open';b.onclick=function(){it.h.getFile().then(function(f){return f.text()}).then(function(x){try{var d=JSON.parse(x);if(d.app!='SurveyCAD'||!d.data)throw 0;(d.data.rs||[]).forEach(function(r){r.id=rid()});newP((d.name||it.n)+' (from folder)',d.data);$('pjs').className=''}catch(e){say('That file is not a SurveyCAD project.')}})};row.appendChild(b);l.appendChild(row)})})}
-function renderProjects(){folderUI();var b=$('pjl');b.innerHTML='';
+
+var CL=null,lastSj={},clBusy=0,clAgain=0,clTm=0,clLast=0;try{CL=JSON.parse(localStorage.getItem('scadCloud')||'null')}catch(x){}
+function chash(){var d=snapP();d.v=0;return JSON.stringify(d)}
+function clSay(m,loud){var e=$('cls');if(e)e.textContent=m;if(loud)say(m)}
+function clErr(e){clSay(e&&e.status==401?'Cloud sync: the token was rejected. Connect again with a new token.':e&&(e.status==403||e.status==404)?'Cloud sync: cannot reach the repository. Check that the token allows Contents read and write for it.':'Cloud sync: no internet or GitHub cannot be reached. It will try again later.',1)}
+function clLater(ms){if(!CL)return;clearTimeout(clTm);clTm=setTimeout(function(){clSync()},ms||8000)}
+function clH(x){var h={Authorization:'Bearer '+CL.t};if(x)for(var k in x)h[k]=x[k];return h}
+function clU(path){return 'https://api.github.com/repos/'+CL.r+'/contents/'+path.split('/').map(encodeURIComponent).join('/')}
+function ghErr(r){var e=new Error('GitHub '+r.status);e.status=r.status;return e}
+function b64(t){var by=new TextEncoder().encode(t),o='',i;for(i=0;i<by.length;i+=32768)o+=String.fromCharCode.apply(null,by.subarray(i,i+32768));return btoa(o)}
+function clList(dir){return fetch(clU(dir)+'?_='+Date.now(),{headers:clH({Accept:'application/vnd.github+json'}),cache:'no-store'}).then(function(r){if(r.status==404)return[];if(!r.ok)throw ghErr(r);return r.json()}).then(function(a){var m={};(Array.isArray(a)?a:[]).forEach(function(f){m[f.name]=f.sha});return m})}
+function clGet(path){return fetch(clU(path)+'?_='+Date.now(),{headers:clH({Accept:'application/vnd.github.raw+json'}),cache:'no-store'}).then(function(r){if(r.status==404)return null;if(!r.ok)throw ghErr(r);return r.text()})}
+function clPut(path,text,sha){var b={message:'SurveyCAD '+path,content:b64(text)};if(sha)b.sha=sha;return fetch(clU(path),{method:'PUT',headers:clH({'Content-Type':'application/json',Accept:'application/vnd.github+json'}),body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw ghErr(r);return r.json()}).then(function(j){return j.content.sha})}
+function clDel(path,sha){return fetch(clU(path),{method:'DELETE',headers:clH({'Content-Type':'application/json',Accept:'application/vnd.github+json'}),body:JSON.stringify({message:'SurveyCAD delete '+path,sha:sha})}).then(function(r){if(!r.ok&&r.status!=404)throw ghErr(r)})}
+function clPutRetry(path,text,m){var dir=path.split('/')[0],name=path.split('/')[1];return clPut(path,text,m[name]).catch(function(e){if(e.status==409||e.status==422){return clList(dir).then(function(nm){Object.keys(m).forEach(function(k){delete m[k]});Object.keys(nm).forEach(function(k){m[k]=nm[k]});return clPut(path,text,m[name])})}throw e})}
+function idbGet(k){return new Promise(function(res){try{var g=kv().get(k);g.onsuccess=function(){res(g.result)};g.onerror=function(){res(undefined)}}catch(x){res(undefined)}})}
+function idbPut(val,k){return new Promise(function(res){try{var q=kv('readwrite').put(val,k);q.onsuccess=function(){res(1)};q.onerror=function(){res(0)}}catch(x){res(0)}})}
+function seqP(tasks){return tasks.reduce(function(p,f){return p.then(f)},Promise.resolve())}
+function clTombs(){try{return JSON.parse(localStorage.getItem('scadCloudDel')||'[]')}catch(x){return[]}}
+function clTomb(id){if(!CL)return;var a=clTombs();if(a.indexOf(id)<0)a.push(id);try{localStorage.setItem('scadCloudDel',JSON.stringify(a))}catch(x){}clLater(3000)}
+function clSync(manual){
+if(!CL)return;if(clBusy){clAgain=1;return}
+if(navigator.onLine===false){clSay('Offline. Your projects are safe on this device and will sync when the internet is back.');return}
+clBusy=1;clAgain=0;try{clearTimeout(tm);put()}catch(x){}
+var LP,LI,map={},changed=0,reload=0,tasks=[],dead={},tomb=clTombs(),startMod={};
+plist.forEach(function(x){startMod[x.id]=x.mod||0});tomb.forEach(function(id){dead[id]=1});
+clSay('Syncing...');
+function imgs(d){return seqP((d.rs||[]).map(function(r){return function(){if(!r.id)return;return idbGet('img:'+r.id).then(function(have){if(have)return;clSay('Downloading an image...');return clGet('images/'+r.id+'.txt').then(function(src){if(src)return idbPut(src,'img:'+r.id)})})}}))}
+function push(L){tasks.push(function(){return idbGet('p:'+L.id).then(function(d0){var d=L.id==pid?snapP():d0;if(!d)return;
+var need=(d.rs||[]).filter(function(r){return r.id&&!LI[r.id+'.txt']});
+return seqP(need.map(function(r){return function(){return idbGet('img:'+r.id).then(function(src){if(!src)return;clSay('Uploading an image...');return clPutRetry('images/'+r.id+'.txt',src,LI).then(function(sha){LI[r.id+'.txt']=sha})})}})).then(function(){
+var ver=(map[L.id]?map[L.id].ver||0:0)+1,mod=L.mod||Date.now();clSay('Uploading '+L.name+'...');
+return clPutRetry('projects/'+L.id+'.json',JSON.stringify({app:'SurveyCAD',ver:1,id:L.id,name:L.name,mod:mod,data:d}),LP).then(function(sha){LP[L.id+'.json']=sha;map[L.id]={id:L.id,name:L.name,n:L.n||0,mod:mod,ver:ver};L.syn=mod;L.sv=ver;changed=1})})})})}
+function pull(id){tasks.push(function(){return clGet('projects/'+id+'.json').then(function(t){if(!t)return;var j=JSON.parse(t),d=j.data||{},e=map[id]||{};
+return imgs(d).then(function(){var it=plist.filter(function(x){return x.id==id})[0];if(it&&(it.mod||0)!=startMod[id])return;
+return idbPut(d,'p:'+id).then(function(){if(!it){it={id:id};plist.push(it)}it.name=j.name||e.name||id;it.n=e.n||0;it.mod=Date.now();it.syn=it.mod;it.sv=e.ver||0;if(id==pid)reload=1;changed=changed})})})})}
+function copyOf(e,L){tasks.push(function(){return clGet('projects/'+e.id+'.json').then(function(t){if(!t)return;var j=JSON.parse(t),d=j.data||{},nid='p'+Date.now()+Math.floor(Math.random()*999);
+return imgs(d).then(function(){return idbPut(d,'p:'+nid).then(function(){plist.push({id:nid,name:(j.name||L.name)+' (cloud copy)',n:e.n||0,mod:Date.now()})})})})})}
+function dropLocal(id){tasks.push(function(){plist=plist.filter(function(x){return x.id!=id});try{kv('readwrite').delete('p:'+id)}catch(x){}
+if(id==pid)reload=3})}
+Promise.all([clList('projects'),clList('images')]).then(function(r){LP=r[0];LI=r[1];return LP['index.json']?clGet('projects/index.json'):null}).then(function(t){
+var ix;try{ix=t?JSON.parse(t):{list:[]}}catch(x){ix={list:[]}}(ix.list||[]).forEach(function(e){map[e.id]=e});
+tomb.forEach(function(id){var e=map[id];if(e&&!e.del)tasks.push(function(){return(LP[id+'.json']?clDel('projects/'+id+'.json',LP[id+'.json']):Promise.resolve()).then(function(){e.del=1;e.ver=(e.ver||0)+1;e.mod=Date.now();changed=1})})});
+plist.slice().forEach(function(L){var e=map[L.id],lc=(L.mod||0)>(L.syn||0),rc=e&&(e.ver||0)>(L.sv||0);
+if(!e){if(L.mod)push(L)}else if(e.del){if(rc){if(lc)push(L);else dropLocal(L.id)}}
+else if(lc&&!rc)push(L);else if(!lc&&rc)pull(L.id);else if(lc&&rc){copyOf(e,L);push(L)}});
+var pulls=0;Object.keys(map).forEach(function(id){var e=map[id];if(!e.del&&!dead[id]&&!plist.some(function(x){return x.id==id})){pull(id);pulls++}});
+if(pulls)plist.slice().forEach(function(L){if(!L.mod&&!L.sv&&!lastBlank(L))dropLocal(L.id)});
+return seqP(tasks.map(function(f){return f}))}).then(function(){
+return changed?clPutRetry('projects/index.json',JSON.stringify({v:1,list:Object.keys(map).map(function(k){return map[k]})}),LP):0}).then(function(){
+try{localStorage.setItem('scadCloudDel',JSON.stringify(clTombs().filter(function(id){return!dead[id]})))}catch(x){}
+if(reload==3){if(plist.length)reload=2;else{pid=null;newP('Project 1');reload=0}}
+putIdx();fillP();if(reload==1)openP(pid);else if(reload==2)openP(plist[0].id);
+clLast=Date.now();clSay('Cloud sync is on ('+CL.r+'). Last synced '+new Date().toLocaleTimeString()+'. '+plist.length+' project(s).');if($('pjs').className=='open')renderProjects();if(manual)say('Cloud sync finished.')}).catch(clErr).then(function(){clBusy=0;if(clAgain)clLater(1500)})}
+function lastBlank(L){return L.id==pid&&(ents.length||rs.length||layers.length>1)}
+function cloudUI(){var on=!!CL;$('clf').style.display=on?'none':'block';$('clo').style.display=on?'flex':'none';if(!on)clSay('Optional: sign in to your own private GitHub repository and every project is also saved there, so you can open it on any device with internet.');else if(!clLast)clSay('Cloud sync is on ('+CL.r+').')}
+function renderProjects(){folderUI();cloudUI();var b=$('pjl');b.innerHTML='';
 plist.slice().sort(function(a,c){return (c.mod||0)-(a.mod||0)}).forEach(function(it){var row=document.createElement('div');row.className='pjr'+(it.id==pid?' cur':'');
-var nm=document.createElement('input');nm.value=it.name;nm.onchange=function(){var q=this.value.trim();if(q){it.name=q;putIdx();fillP()}else this.value=it.name};row.appendChild(nm);
-var mt=document.createElement('div');mt.className='pjm';mt.textContent=(it.mod?new Date(it.mod).toLocaleString():'not edited yet')+(it.n!=null?'   |   '+it.n+' objects':'');row.appendChild(mt);
+var nm=document.createElement('input');nm.value=it.name;nm.onchange=function(){var q=this.value.trim();if(q){it.name=q;it.mod=Date.now();putIdx();fillP();clLater()}else this.value=it.name};row.appendChild(nm);
+var mt=document.createElement('div');mt.className='pjm';mt.textContent=(it.mod?new Date(it.mod).toLocaleString():'not edited yet')+(it.n!=null?'   |   '+it.n+' objects':'')+(CL&&it.sv?'   |   in cloud':'');row.appendChild(mt);
 var op=document.createElement('button');op.textContent=it.id==pid?'Open (current)':'Open';op.onclick=function(){if(it.id!=pid){put();openP(it.id)}$('pjs').className=''};row.appendChild(op);
 var de=document.createElement('button'),armed=0;de.textContent='Delete';de.onclick=function(){if(!armed){armed=1;de.textContent='Tap again to delete';setTimeout(function(){armed=0;de.textContent='Delete'},4000);return}delP(it.id);renderProjects()};row.appendChild(de);
 b.appendChild(row)})}
@@ -1495,7 +1555,16 @@ $('sbd').onclick=function(){ord('x')};
 $('dlay').onclick=function(){$('ldel').onclick()};
 $('pj').onchange=function(){put();openP(this.value)};
 $('pnew').onclick=function(){if(!db){say('Projects need browser storage, which is not available.');return}var n=$('pn').value.trim()||'Project '+(plist.length+1);$('pn').value='';newP(n)};
-$('prn').onclick=function(){var n=$('pn').value.trim();if(!n||!pid){say('Type the new name in the project name box.');return}plist.forEach(function(x){if(x.id==pid)x.name=n});$('pn').value='';putIdx();fillP();say('Renamed to '+n)};
+$('prn').onclick=function(){var n=$('pn').value.trim();if(!n||!pid){say('Type the new name in the project name box.');return}plist.forEach(function(x){if(x.id==pid){x.name=n;x.mod=Date.now()}});clLater();$('pn').value='';putIdx();fillP();say('Renamed to '+n)};
+$('clc').onclick=function(){var r=$('clr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''),t=$('clt').value.trim();
+if(!/^[\w.-]+\/[\w.-]+$/.test(r)||!t){clSay('Enter the repository as owner/name and paste the token.');return}
+clSay('Checking...');
+fetch('https://api.github.com/repos/'+r,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'},cache:'no-store'}).then(function(x){if(!x.ok)throw ghErr(x);return x.json()}).then(function(j){
+if(!j.private){clSay('That repository is public, so anyone could read your survey data. Make it private first, then connect again.');return}
+if(j.permissions&&j.permissions.push===false){clSay('The token can only read this repository. It needs Contents: Read and write.');return}
+CL={t:t,r:r};try{localStorage.setItem('scadCloud',JSON.stringify(CL))}catch(x){}$('clt').value='';cloudUI();clSync(1)}).catch(clErr)};
+$('cly').onclick=function(){clSync(1)};
+$('cld2').onclick=function(){CL=null;try{localStorage.removeItem('scadCloud')}catch(x){}cloudUI();say('Cloud sync is off. Your projects stay on this device and in the repository.')};
 $('pjdir').onclick=function(){window.showDirectoryPicker({mode:'readwrite'}).then(function(h){dirH=h;try{kv('readwrite').put(h,'dir')}catch(x){}dirSave();folderUI()}).catch(function(){})};
 $('pjrec').onclick=function(){if(!dirH){$('pjdir').onclick();return}dirH.requestPermission({mode:'readwrite'}).then(function(){dirSave();folderUI()}).catch(function(){})};
 $('prj').onclick=function(){renderProjects();$('pjs').className='open'};
@@ -1565,6 +1634,8 @@ else if(/\.(csv|txt|xlsx)$/i.test(n))$('cf').onchange.call({files:[f],value:''})
 else if(/\.json$/i.test(n))$('pf').onchange.call({files:[f],value:''});
 else say('That file type is not supported.')});
 window.addEventListener('resize',resize);
+window.addEventListener('online',function(){clSync()});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState=='visible'&&CL&&Date.now()-clLast>30000)clSync()});
 load();fillLy();resize();idb(boot);
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(x){}
 try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){dl=d},function(){})}catch(x){}
