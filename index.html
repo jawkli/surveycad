@@ -266,12 +266,19 @@ body.desk #fmenu.open{display:block}
 #fmenu .fi:hover i{color:#dbe9f7}
 #fmenu .fh{padding:6px 16px 2px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #fmenu hr{border:0;border-top:1px solid var(--bd);margin:4px 0}
+
+#jrjp{display:none;position:absolute;left:0;right:0;top:0;bottom:0;background:var(--app);z-index:31;flex-direction:column;padding:10px;overflow:auto}
+#jrjp.open{display:flex}
+#jrjb label{display:flex;flex-direction:column;gap:3px;margin:0 0 9px}
+#jrjb input[type=text],#jrjb select{width:100%;box-sizing:border-box;font-size:14px}
+@media (min-width:900px){#jrjp{left:50%!important;right:auto!important;width:640px!important;max-width:96%!important;transform:translateX(-50%)!important;top:12px!important;bottom:12px!important;border-radius:14px!important;border:1px solid var(--bd)}}
 </style></head><body>
 <div id="hdr"><span class="brand"><b>Survey</b>CAD</span><button id="pill"><i class="dot"></i><span id="pn0"></span></button></div>
 <div class="row" id="top"><button id="undo" title="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg></button><button id="redo" title="Redo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg></button><button id="svp" title="Save project file"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v14H5z"/><path d="M8 3v6h8V3"/><path d="M8 21v-7h8v7"/></svg></button><button id="prj" title="Projects: open, create, save"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></button><button id="zf2" title="Zoom to fit" style="display:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><select id="ly"></select><button id="mb" title="Menu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></button><button id="tb" style="display:none">Tools</button><button id="done" style="display:none">Done</button><button id="dl2" style="display:none">Delete</button><button id="fit" style="display:none">Fit</button></div>
 
 <div id="menu"><div class="mh"><b id="mtt">Menu</b><button id="mclose">Close</button></div>
 <section data-m="proj"><h5 class="sh">Project</h5><label><b>Projects: create, switch, rename, delete (work saves by itself)</b><select id="pj"></select><input id="pn" type="text" placeholder="Project name" style="flex:1 1 120px;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text"><button id="pnew">New</button><button id="prn">Rename</button><button id="pdel">Delete project</button></label><label><b>Project file: backup, or move to another phone</b><button id="psave">Save project file</button><input type="file" id="pf" accept=".json,application/json,text/plain"></label><label><b>Project coordinate system (the coordinates you draw and type are in this system)</b><select id="pc"></select></label><label><b>New projects start in</b><select id="dcr"></select></label>
+<label><b>Decimals in coordinates (table, abstract, CSV, JRJ)</b><select id="cdp"><option value="3">3 decimals (0.001 m)</option><option value="4">4 decimals (0.0001 m)</option></select></label>
 <label><b>Station name prefix</b><span class="ex">New points are named with this prefix and a number: CM1, CM2, CM3... Type cm for cm1, cm2, cm3...</span><input id="pfx" type="text" maxlength="8" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <label><b>Arc 1960 and ITRF2005 conversion</b><span class="ex">Arc 1960 and ITRF2005 are separate coordinate systems. This is how the app converts between them (Convert drawing, importing and exporting CSV, base map, print sheet).</span><select id="tfm"><option value="shift">Use my shift (the two numbers below), for zone 36 north and south</option><option value="std">Use the standard 3-parameter transformation (-160, -8, -300)</option></select></label>
 <label><b>My shift, ITRF2005 to Arc 1960</b><span class="ex">Arc 1960 = ITRF2005 + these two numbers (Easting, Northing). Your values: E -83.86, N +296.894.</span><input id="she" type="text" inputmode="decimal" placeholder="Easting shift"><input id="shn" type="text" inputmode="decimal" placeholder="Northing shift"></label>
@@ -376,6 +383,7 @@ $('she').onchange=saveSh;$('shn').onchange=saveSh;$('shck').onclick=shiftCheck;
 $('pfx').value=PFX;$('pfx').onchange=function(){var q=this.value.trim().replace(/[^A-Za-z0-9_-]/g,'')||'CM';PFX=q;this.value=q;try{localStorage.setItem('scadPfx',q)}catch(x){}say('New points will be named '+q+'1, '+q+'2, '+q+'3...')};
 $('ppur').onchange=function(){save();chKey='';say({bo:'Boundary opening: every coordinate is shown on the sheet and in the abstract.',sd:'Subdivision: the first and last checking points are left off the index diagram but stay in the abstract.',cu:'Custom: only the points ticked Hide in the points table are left off the index diagram.'}[this.value])};
 $('pchk').onchange=function(){save()};
+$('cdp').value=String(CD);$('cdp').onchange=function(){CD=this.value=='4'?4:3;try{localStorage.setItem('scadCd',CD)}catch(x){}lblEpoch++;draw();say('Coordinates are shown with '+CD+' decimals.')};
 $('tfm').onchange=function(){TFM=this.value;try{localStorage.setItem('scadTfm',TFM)}catch(x){}lblEpoch++;draw();say('Arc 1960 and ITRF2005 conversion: '+(TFM=='shift'?'your shift.':'standard 3-parameter transformation.'))};
 $('dcr').onchange=function(){DEFCRS=this.value;try{localStorage.setItem('scadDefCrs',DEFCRS)}catch(x){}say('New projects will start in '+(CR[DEFCRS][4]||CR[DEFCRS][0])+'.')};
 fillCr('cvt','ll');(function(){var o=$('cvt').querySelector?$('cvt').querySelector('option[value="loc"]'):null;if(o)o.remove();$('cvt').value='i36N'})();var cvArm=0;
@@ -532,6 +540,8 @@ function plen(p,z){var n=0,i;for(i=1;i<p.length;i++)n+=dist(p[i-1],p[i]);if(z)n+
 function area(p){var a=0,i,j;for(i=0;i<p.length;i++){j=(i+1)%p.length;a+=p[i][0]*p[j][1]-p[j][0]*p[i][1]}return Math.abs(a)/2}
 function az(a,b){var d=Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI;return (d+360)%360}
 function f3(n){return n.toFixed(3)}
+var CD=3;try{CD=localStorage.getItem('scadCd')=='4'?4:3}catch(x){}
+function fc(n){return n.toFixed(CD)}
 var U={b:'m',l:'m',a:'m2'};
 try{var us=JSON.parse(localStorage.getItem('scadU')||'null');if(us&&us.b)U=us}catch(x){}
 var UL={m:['m',1],km:['km',1000],ft:['ft',.3048],yd:['yd',.9144],mi:['mi',1609.344],usft:['US ft',1200/3937]},UA={m2:['m\u00b2',1],ha:['ha',1e4],km2:['km\u00b2',1e6],ft2:['ft\u00b2',.09290304],ac:['acres',4046.8564224]};
@@ -558,7 +568,7 @@ if(e.t=='P')return e.z?'Polygon | Area: '+fA(area(e.p))+' | Perimeter: '+fL(plen
 if(e.t=='C')return 'Circle | Radius: '+fL(e.r)+' | Circumference: '+fL(6.283185*e.r)+' | Area: '+fA(3.141593*e.r*e.r);
 if(e.t=='A')return 'Arc | Radius: '+fL(e.r)+' | Arc length: '+fL(e.r*((((e.e-e.s)%6.283185)+6.283185)%6.283185));
 if(e.t=='S')return 'Curve | Length: '+fL(plen(spl(e.p),0))+' | '+e.p.length+' control points';
-return 'Point '+(e.n||'')+' | E: '+f3(e.p[0])+' | N: '+f3(e.p[1])}
+return 'Point '+(e.n||'')+' | N: '+fc(e.p[1])+' | E: '+fc(e.p[0])}
 function mp(M,T,p){return[M[0]*p[0]-M[1]*p[1]+T[0],M[1]*p[0]+M[0]*p[1]+T[1]]}
 function selList(){return sel&&!sel.r?(sel.m&&sel.m.length?sel.m:[sel.i]):[]}
 var refI=-1;
@@ -662,7 +672,7 @@ if(!q){say('The two points must be different.');setTool(tool);return}
 if(tool=='ALIGN')applyXf(q.M,q.T);else{var R=tgt();R.a=q.M[0];R.b=q.M[1];R.t=q.T}
 var n=tool;setTool(null);save();draw();say(n=='ALIGN'?'Aligned.':'Image georeferenced. Scale '+f3(Math.sqrt(q.M[0]*q.M[0]+q.M[1]*q.M[1]))+' units per pixel.');return}}
 if(tool=='LINE'||tool=='PLINE'||tool=='POLY'||tool=='CURVE')lockAng=null;
-if(last&&tool!='MEAS'&&tool!='MAREA'&&tool!='MANG')say((tool=='POINT'?'Point '+ents[ents.length-1].n+' at ':'Last point: ')+f3(last[0])+', '+f3(last[1])+(SK?'  (snapped to '+SK+')':''));
+if(last&&tool!='MEAS'&&tool!='MAREA'&&tool!='MANG')say((tool=='POINT'?'Point '+ents[ents.length-1].n+' at ':'Last point: ')+fc(last[1])+' N, '+fc(last[0])+' E'+(SK?'  (snapped to '+SK+')':''));
 ask();save();draw()}
 function kp(e){return e.t=='L'?[e.a,e.b]:(e.t=='P'||e.t=='S')?e.p:e.t=='T'?[e.p]:e.t=='X'?[e.p]:e.t=='D'?[e.a,e.b]:e.t=='N'?[]:[e.c]}
 var SN={e:1,m:1,c:1,i:1,n:0,h:0,x:0,k:1,o:0,a:1,b:0,q:1},SK='',hv=null,raf=0;
@@ -915,7 +925,7 @@ function stnOf(q,list){for(var i=0;i<list.length;i++)if(Math.abs(list[i].p[0]-q[
 function area2(P){var n=P.length,x0=P[0][0],y0=P[0][1],t=0,i;for(i=0;i<n;i++){var a=P[i],b=P[(i+1)%n];t+=(a[0]-x0)*(b[1]-y0)-(b[0]-x0)*(a[1]-y0)}return Math.abs(t)}
 function abstractPages(){var PLs=plots(),ST=stations(),LH=$('pp').value=='lh';if(!ST.length)return[];
 var mm=150/25.4,cw=Math.round(595*150/72),ch=Math.round(842*150/72),pages=[],ctxs=[],cvx,g,y,top,bm=UL[U.b][1],un={m:'metres',ft:'feet',usft:'US survey feet'}[U.b],bot=ch-(LH?30:18)*mm,rh=6.2*mm,X0=20*mm,gap=12*mm,W3=[22,34,34].map(function(x){return x*mm}),W5=[22,34,34,34,34].map(function(x){return x*mm});
-function nf(v){return String(parseFloat(v.toFixed(3)))}
+function nf(v){return v.toFixed(CD)}
 function newPage(){cvx=document.createElement('canvas');cvx.width=cw;cvx.height=ch;g=cvx.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);if(LH)lhBg(g,cw,ch);pages.push(cvx);ctxs.push(g);y=(LH?38:16)*mm;
 g.fillStyle='#000';g.textBaseline='alphabetic';g.textAlign='center';g.font='bold '+5.4*mm+'px sans-serif';g.fillText('ABSTRACT AND AREA COMPUTATION',cw/2,y);y+=6*mm;
 var sub=$('mst').value.trim()||$('mt').value.trim();if(sub){g.font=3.6*mm+'px sans-serif';g.fillText(fit2(g,sub,cw-36*mm),cw/2,y);y+=5*mm}
@@ -947,7 +957,7 @@ var JDEF={instr:'Top con total station',stype:'subdivision survey under IS mutat
 function jv(k){var v=JD[k];return(v==null||String(v).trim()==='')?(JDEF[k]||''):String(v).trim()}
 function jcKey(r){return r[1]+' ('+r[0]+')'}
 function jcFind(key){for(var i=0;i<DST.length;i++)if(jcKey(DST[i])==key)return DST[i];return null}
-function jrjStations(){var m=UL[U.b][1];return stations().map(function(t){return{n:t.n,E:+(t.p[0]*m).toFixed(3),N:+(t.p[1]*m).toFixed(3)}})}
+function jrjStations(){var m=UL[U.b][1];return stations().map(function(t){return{n:t.n,E:+(t.p[0]*m).toFixed(CD),N:+(t.p[1]*m).toFixed(CD)}})}
 function jrjParcels(){var ST=stations();return plots().map(function(P){return{name:P.name,corn:P.pts.map(function(q){return stnOf(q,ST)})}})}
 function jSay(m){var e=$('jrjs');if(e)e.textContent=m;say(m)}
 function crc32(u8){var t=crc32.t;if(!t){t=crc32.t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var c2=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c2=t[(c2^u8[i])&255]^(c2>>>8);return(c2^0xFFFFFFFF)>>>0}
@@ -986,10 +996,27 @@ var cs=CR[$('pc').value],crsT=cs&&$('pc').value!='loc'?'on '+cs[0].replace(' UTM
 row(4).B=crsT;row(2).H=jv('blk');row(3).H=jv('road');row(4).H=jv('plot');row(5).H=jv('folio');row(6).H=jv('vol');row(7).H=jv('county');row(8).H=jv('prop');
 var ar=parseFloat(JD.area);row(9).H=isFinite(ar)&&ar>0?ar:null;row(9).I=jv('aunit');row(16).H=jv('old');row(17).H=jv('instr');row(23).H=jv('stype');row(24).H=jv('surveyor');row(26).H=jv('is');row(27).H=jv('estate');
 return{input:c,parcels:pc,nst:ST.length,npl:PA.length}}
+function exportJRJPdf(){jSay('The JRJ PDF is being prepared...')}
 function exportJRJExcel(){var C=jrjCells();if(C.nst>600){jSay('The JRJ workbook takes at most 600 stations. This project has '+C.nst+'.');return}if(!C.nst){jSay('There are no stations yet. Draw or import points first.');return}
 jSay('Preparing the JRJ workbook...');getTemplate().then(function(buf){var z=zRead(buf),p1=zSheet(z,'INPUT'),p2=zSheet(z,'PARCELS'),enc=new TextEncoder(),r={};
 r[p1]=enc.encode(patchSheet(zText(z,p1),C.input));jSay('Adding the parcels...');r[p2]=enc.encode(patchSheet(zText(z,p2),C.parcels));
 var b=zBuild(z,r);save2(jrjFileName(),b);jSay('JRJ Excel saved: '+C.nst+' stations and '+C.npl+' parcel(s). Open it in Excel; it calculates when it opens.')}).catch(function(e){jSay('Could not make the JRJ Excel: '+(e&&e.message||e))})}
+
+function jrjOpen(){var cs=DST.map(jcKey).sort(),h='<div class="mh"><b>JRJ job details</b><button id="jrjx">Close</button></div><div id="jrjb">';
+function f(k,l,ph){return '<label><b>'+l+'</b><input id="j_'+k+'" type="text" value="'+hEsc(JD[k]||'')+'" placeholder="'+hEsc(ph||JDEF[k]||'')+'"></label>'}
+h+='<p class="ex">These details fill the JRJ workbook and the JRJ pack. Leave a box empty to use the standard wording.</p>';
+h+=f('blk','Block number','e.g. 189')+f('road','Road name')+f('plot','Plot number','e.g. 1032')+f('folio','Folio')+f('vol','Volume');
+h+='<label><b>County (district)</b><select id="j_county"><option value="">(choose the county)</option>'+cs.map(function(k){return '<option'+(JD.county==k?' selected':'')+'>'+hEsc(k)+'</option>'}).join('')+'</select></label>';
+h+=f('prop','Registered proprietor (optional)')+f('area','Area on the title (number)','e.g. 0.802')+'<label><b>Unit of that area</b><select id="j_aunit"><option'+(jv('aunit')=='Hectares'?' selected':'')+'>Hectares</option><option'+(jv('aunit')=='Acres'?' selected':'')+'>Acres</option></select></label>';
+h+=f('old','Old markstones located','e.g. CM3, CM4, CM5')+f('instr','Instrument')+f('stype','Survey type')+f('surveyor','Field surveyor')+f('is','IS number (optional)')+f('estate','Estate name (optional)');
+h+='<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="j_res"'+(JOPT.res?' checked':'')+'><span>JRJ PDF: keep pages 1 and 2 free for the Mutation form and the Plane page</span></label>';
+h+='<div class="row" style="padding:0;background:none;border:0"><button id="jrjxl" style="flex:1">Export JRJ Excel</button><button id="jrjpd" style="flex:1">Export JRJ PDF</button></div><p class="ex" id="jrjs" style="margin-top:8px">Excel: your stations (in alphabetical order) and parcels are put into the JRJ workbook, which keeps all its formulas. PDF: the contents, job history, abstract, datum coordinates, your index diagram, traverse and area pages in the order of the table of contents.</p></div>';
+$('jrjp').innerHTML=h;$('jrjp').className='open';
+$('jrjx').onclick=function(){$('jrjp').className=''};
+var ks=['blk','road','plot','folio','vol','county','prop','area','aunit','old','instr','stype','surveyor','is','estate'];
+ks.forEach(function(k){var el=$('j_'+k);el.onchange=function(){JD[k]=el.value;try{save()}catch(x){}}});
+$('j_res').onchange=function(){JOPT.res=this.checked?1:0};
+$('jrjxl').onclick=exportJRJExcel;$('jrjpd').onclick=function(){exportJRJPdf()}}
 
 function plot(kind,ready){
 var N0=parseFloat(($('sc').value||'').replace(/^1\s*:/,'')),X=null,bm=UL[U.b][1],tt=$('mt').value.trim(),st2=$('mst').value.trim();
@@ -1111,9 +1138,9 @@ function LFA(){return UL[U.l][1]/UL[U.b][1]}
 function lenT(a,b){var uk=UL[$('alu').value]?$('alu').value:U.l;return(dist(a,b)*UL[U.b][1]/UL[uk][1]).toFixed(+($('ad').value||2))+' '+UL[uk][0]}
 function areaT(ar){var g=ar*UL[U.b][1]*UL[U.b][1],d=+($('aa').value||2),u=$('au').value||'both',o=[];if(u=='m2'||u=='all')o.push(g.toFixed(d)+' m\u00b2');if(u=='ha'||u=='both'||u=='all')o.push((g/1e4).toFixed(d)+' ha');if(u=='ac'||u=='both'||u=='all')o.push((g/4046.8564224).toFixed(d)+' ac');return o}
 function dEnds(e){if(!e.dim)return[e.a,e.b];var dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1],l=Math.sqrt(dx*dx+dy*dy)||1,nx=-dy/l*e.off,ny=dx/l*e.off;return[[e.a[0]+nx,e.a[1]+ny],[e.b[0]+nx,e.b[1]+ny]]}
-function dPos(e,t,sd,mu,fz){var E2=dEnds(e),A=S(E2[0]),B=S(E2[1]),fs=fz||afs(),ang=Math.atan2(B[1]-A[1],B[0]-A[0]);if(ang>Math.PI/2||ang<-Math.PI/2)ang+=Math.PI;var off=fs*0.95*sd*mu;return{x:A[0]+(B[0]-A[0])*t+Math.sin(ang)*off,y:A[1]+(B[1]-A[1])*t-Math.cos(ang)*off,a:ang,px:dist(A,B)}}
+function dPos(e,t,sd,mu,fz){var E2=dEnds(e),A=S(E2[0]),B=S(E2[1]),fs=fz||afs(),ang=Math.atan2(B[1]-A[1],B[0]-A[0]);if(ang>Math.PI/2||ang<-Math.PI/2)ang+=Math.PI;var off=fs*0.58*sd*mu;return{x:A[0]+(B[0]-A[0])*t+Math.sin(ang)*off,y:A[1]+(B[1]-A[1])*t-Math.cos(ang)*off,a:ang,px:dist(A,B)}}
 function annPos(e){return dPos(e,.5,e.side||1,1)}
-function dLay(e){var c=lblC.get(e);return c&&c.ok?dPos(e,c.t,c.sd,c.mu):dPos(e,.5,e.side||1,1)}
+function dLay(e){var c=lblC.get(e);return c&&c.ok?dPos(e,c.t,c.sd,c.mu,c.sc?afs()*c.sc:0):dPos(e,.5,e.side||1,1)}
 function plab(pg){var P=pg.p,key=P.length+':'+P.reduce(function(a,q){return a+q[0]*1.37+q[1]*.71},0),c0=PC[pg.id];if(c0&&c0.k==key)return c0.v;
 var x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;P.forEach(function(q){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
 function pip(x,y){var c=false,i,j,n=P.length;for(i=0,j=n-1;i<n;j=i++){if((P[i][1]>y)!=(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c}return c}
@@ -1131,7 +1158,7 @@ if(c>rp+rq)return false}return true}
 function dimGeom(e,col){var fs=afs(),E3=dEnds(e),a1=S(e.a),b1=S(e.b),a2=S(E3[0]),b2=S(E3[1]);ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=PL?3:1;ctx.beginPath();ctx.moveTo(a1[0],a1[1]);ctx.lineTo(a2[0],a2[1]);ctx.moveTo(b1[0],b1[1]);ctx.lineTo(b2[0],b2[1]);ctx.moveTo(a2[0],a2[1]);ctx.lineTo(b2[0],b2[1]);ctx.stroke();
 var ga=Math.atan2(b2[1]-a2[1],b2[0]-a2[0]),sz=fs*.7;[[a2,ga],[b2,ga+Math.PI]].forEach(function(z){ctx.beginPath();ctx.moveTo(z[0][0],z[0][1]);ctx.lineTo(z[0][0]+Math.cos(z[1]+.4)*sz,z[0][1]+Math.sin(z[1]+.4)*sz);ctx.lineTo(z[0][0]+Math.cos(z[1]-.4)*sz,z[0][1]+Math.sin(z[1]-.4)*sz);ctx.closePath();ctx.fill()});ctx.restore()}
 function layoutD(e,t,sd,mu,sc){var fs=afs()*(sc||1),tx=e.s||lenT(e.a,e.b),p=dPos(e,t,sd,mu,fs),tw;ctx.save();ctx.font=fs+'px sans-serif';tw=ctx.measureText(tx).width;ctx.restore();
-return{box:obb(p.x,p.y,tw+4,fs+3,p.a),draw:function(col){ctx.save();ctx.font=fs+'px sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';ctx.translate(p.x,p.y);ctx.rotate(p.a);halo(tx,0,0,fs);ctx.fillStyle=col;ctx.fillText(tx,0,0);ctx.restore()}}}
+return{box:obb(p.x,p.y,tw+3,fs*.9+2,p.a),draw:function(col){ctx.save();ctx.font=fs+'px sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';ctx.translate(p.x,p.y);ctx.rotate(p.a);halo(tx,0,0,fs);ctx.fillStyle=col;ctx.fillText(tx,0,0);ctx.restore()}}}
 function layoutX(e){var fs=afs(),q=S(e.p),th=-(e.r||0)*Math.PI/180,tw;ctx.save();ctx.font=fs+'px sans-serif';tw=ctx.measureText(e.s).width;ctx.restore();
 return{box:obb(q[0]+Math.cos(th)*tw/2,q[1]+Math.sin(th)*tw/2,tw+4,fs+4,th),draw:function(col){ctx.save();ctx.fillStyle=col;ctx.font=fs+'px sans-serif';ctx.textBaseline='middle';ctx.translate(q[0],q[1]);ctx.rotate(th);ctx.textAlign='left';halo(e.s,0,0,fs);ctx.fillStyle=col;ctx.fillText(e.s,0,0);ctx.restore()}}}
 function layoutN(e,pg){var fs=afs(),c=plab(pg),q=S(c.c),al=e.m?e.m.split('\n'):areaT(area(pg.p)),L2=[{t:e.n||'',b:1,z:1.6}].concat(al.map(function(t){return{t:t,b:0,z:1.25}})).filter(function(x){return x.t}),mw=0,th=0;
@@ -1144,14 +1171,16 @@ if(!cen)return e.side||1;var cx=0,cy=0;cen.forEach(function(q){var z=S(q);cx+=z[
 var l1=dPos(e,.5,1,1),l2=dPos(e,.5,-1,1);return dist([l1.x,l1.y],[cx,cy])>=dist([l2.x,l2.y],[cx,cy])?1:-1}
 function dFit(e){var E2=dEnds(e),A=S(E2[0]),B=S(E2[1]),px=dist(A,B),fs=afs(),tx=e.s||lenT(e.a,e.b),tw;ctx.save();ctx.font=fs+'px sans-serif';tw=ctx.measureText(tx).width;ctx.restore();
 var mn=(PL?2.2*150/25.4:8)/fs,sc=Math.min(1,px*.92/(tw||1));if(sc<mn){if(!PL)return null;sc=mn}return{sc:sc,tw:tw*sc,px:px}}
-function chooseD(e,occ){var f=dFit(e);if(!f)return{ok:false};var base=autoSide(e),best=null,bc=1e18,mi,si,ti,mus=[1,1.9,2.8],sds=[base,-base],ts=[.5,.35,.65,.22,.78],lim=Math.max(0,(f.px-f.tw)/2+1);
+function chooseD(e,occ){var f=dFit(e);if(!f)return{ok:false};var base=autoSide(e),best=null,bc=1e18,mi,si,ti,mus=[1,1.8,2.6],sds=[base,-base],ts=[.5,.35,.65,.22,.78],lim=Math.max(0,(f.px-f.tw)/2+1);
 for(mi=0;mi<3;mi++)for(si=0;si<2;si++)for(ti=0;ti<5;ti++){var t=ts[ti];if(Math.abs(t-.5)*f.px>lim)continue;var lay=layoutD(e,t,sds[si],mus[mi],f.sc),nL=0;occ.forEach(function(o){if(obbHit(lay.box,o))nL++});var nS=segHit(lay.box),cost=nL*1000+nS*25+Math.abs(t-.5)*60+mi*14+si*9;if(cost<bc){bc=cost;best={ok:true,t:t,sd:sds[si],mu:mus[mi],sc:f.sc,nL:nL}}}
 if(!best)return{ok:false};if(best.nL>0&&!PL)return{ok:false};return best}
-function chooseT(e,occ){var q=S(e.p),r=(PL?11:5)*(e.sz||1),fh=pfs(),tw;ctx.save();ctx.font=fh+'px sans-serif';tw=ctx.measureText(e.n).width;ctx.restore();
-var D=[[1,-1],[1,0],[1,1],[-1,-1],[-1,0],[-1,1],[0,-1],[0,1]],own=ownPoly(e.p),best=null,bc=1e18,rg=[0,.5,1.1,1.8,2.6],ri,i;
-for(ri=0;ri<rg.length;ri++)for(i=0;i<8;i++){var dx=D[i][0],dy=D[i][1],ex=rg[ri]*fh,cx=q[0]+dx*(r+3+(dx?tw/2:0)+(dx?ex:0)),cy=q[1]+dy*(r+2+fh/2+(dy?ex*.8:0)),bx=obb(cx,cy,tw+4,fh+3,0),nL=0,ins=0;
-occ.forEach(function(o){if(obbHit(bx,o))nL++});var nS=segHit(bx);own.forEach(function(P){if(pip([cx,cy],P))ins=1});
-var cost=nL*1000+nS*30+ins*12+ri*7+i*1.2;if(cost<bc){bc=cost;best={ok:true,ox:cx-q[0],oy:cy-q[1],w:tw+4,h:fh+3,nL:nL}}}
+function chooseT(e,occ){var q=S(e.p),r=(PL?11:5)*(e.sz||1),fh=pfs(),tw,bw,bh;ctx.save();ctx.font=fh+'px sans-serif';tw=ctx.measureText(e.n).width;ctx.restore();bw=tw+3;bh=fh*.84+2;
+var A=[-45,0,45,-90,90,-135,180,135],own=ownPoly(e.p),best=null,bc=1e18,rg=[0,.35,.8,1.4,2.2],ri,i;
+for(ri=0;ri<rg.length;ri++)for(i=0;i<A.length;i++){var a=A[i]*Math.PI/180,ux=Math.cos(a),uy=Math.sin(a),d=r+1,cx,cy,ok=0;
+for(;d<r+fh*2.5;d+=.5){cx=q[0]+ux*d;cy=q[1]+uy*d;var dx=Math.max(Math.abs(q[0]-cx)-bw/2,0),dy=Math.max(Math.abs(q[1]-cy)-bh/2,0);if(Math.sqrt(dx*dx+dy*dy)>=r+1.2){ok=1;break}}
+if(!ok)continue;d+=rg[ri]*fh*.55;cx=q[0]+ux*d;cy=q[1]+uy*d;
+var bx=obb(cx,cy,bw,bh,0),nL=0,ins=0;occ.forEach(function(o){if(obbHit(bx,o))nL++});var nS=segHit(bx);own.forEach(function(P){if(pip([cx,cy],P))ins=1});
+var cost=nL*1000+nS*30+ins*12+ri*7+i*1.2;if(cost<bc){bc=cost;best={ok:true,ox:cx-q[0],oy:cy-q[1],w:bw,h:bh,nL:nL}}}
 if(!best)return{ok:false};if(best.nL>0&&!PL)return{ok:false};return best}
 var LSEG=null,LSEGK='';
 function pfs(){return Math.round(afs()*(PL?1.15:.9))}
@@ -1309,7 +1338,7 @@ if(u=='BASEMAP'){nextBM();return true}
 if(u=='MAP'){if($('pc').value=='loc'){say('Set a project coordinate system first (Menu).');return true}snapSet('b',SN.b?0:1);say('Base map '+(SN.b?'on (needs internet).':'off.'));return true}
 return false}
 
-function setXY(w){var h=$('hint');if(h)h.textContent=f3(w[0])+',  '+f3(w[1]);var sx=$('sbxy');if(sx&&deskOn)sx.textContent='E '+f3(w[0])+'   N '+f3(w[1])}
+function setXY(w){var h=$('hint');if(h)h.textContent=fc(w[0])+',  '+fc(w[1]);var sx=$('sbxy');if(sx&&deskOn)sx.textContent='E '+fc(w[0])+'   N '+fc(w[1])}
 var CH={idle:[['a','c:sel','\u2611','Select'],['t','FIND','\u2315','Find'],['a','c:meas','\u2194','Measure'],['a','c:draw','\u270e','Draw'],['a','c:ann','T','Annotate'],['a','c:mod','\u2725','Modify'],['a','snaps','\u2316','Snaps'],['a','tools','\u2630','All tools'],['a','help','?','Help']],
 tool:[['a','done','\u2713','Done'],['a','undo','\u21b6','Undo'],['a','esc','\u2715','Cancel']],
 sel:[['t','MOVE','\u2725','Move'],['t','COPY','\u2750','Copy'],['t','ROT','\u21bb','Rotate'],['t','SCALE','\u21f2','Scale'],['t','MIRROR','\u21cb','Mirror'],['a','del','\u2715','Delete'],['a','props','\u2630','Properties'],['a','simp','+','Similar'],['a','simm','\u2212','Not similar'],['a','tmod','\u22ef','More tools'],['a','clear','\u2610','Clear']],
@@ -1466,7 +1495,7 @@ ptsSorted().forEach(function(o){var e=o.e,k=o.k;if(n>=600)return;n++;var L=layer
 function inp(val,ch){var i=document.createElement('input');i.value=val;i.readOnly=ro;i.onchange=ch;var c=tr.insertCell();c.appendChild(i);return i}
 tr.insertCell().textContent=n;
 var ni=inp(e.n||'',function(){e.n=this.value;save();draw()});ni.oninput=function(){e.n=this.value;save();draw()};
-function coord(idx){var i=inp(e.p[idx].toFixed(3),function(){var q=parseFloat(this.value);if(isNaN(q)){this.value=e.p[idx].toFixed(3);return}e.p[idx]=q;this.value=q.toFixed(3);save();draw()});i.setAttribute('inputmode','decimal')}
+function coord(idx){var i=inp(e.p[idx].toFixed(CD),function(){var q=parseFloat(this.value);if(isNaN(q)){this.value=e.p[idx].toFixed(CD);return}e.p[idx]=q;this.value=q.toFixed(CD);save();draw()});i.setAttribute('inputmode','decimal')}
 coord(1);coord(0);
 tr.insertCell().textContent=(ro?'\uD83D\uDD12 ':'')+(L?L.n:'');
 var chk=document.createElement('input');chk.type='checkbox';chk.checked=!!e.hd;chk.disabled=ro;chk.title='Hide this point on the index diagram (it stays in the abstract)';chk.style.width='18px';chk.style.minHeight='18px';chk.onchange=function(){e.hd=this.checked?1:0;save();draw()};tr.insertCell().appendChild(chk);
@@ -1681,7 +1710,7 @@ if(/\.xlsx$/i.test(nm)){fr.onload=function(){try{impCSV(xlsxToCsv(new Uint8Array
 else if(/\.xls$/i.test(nm)){say('Old .xls files are not supported. In Excel choose Save As, then .xlsx, or copy the cells into the paste box.')}
 else{fr.onload=function(){impCSV(fr.result,nm)};fr.readAsText(f)}};
 $('pstb').onclick=function(){var t=$('pst').value;if(!t.trim()){say('Paste or type the points first.');return}impCSV(t,'Pasted points');$('pst').value='';$('menu').className=''};
-function out(name,p){var e=$('ecrs').value,pc=$('pc').value;if(e=='ll'){var q=tf(pc,'ll',p);return name+','+q[1].toFixed(8)+','+q[0].toFixed(8)}var q2=tf(pc,e,p);return name+','+f3(q2[1])+','+f3(q2[0])}
+function out(name,p){var e=$('ecrs').value,pc=$('pc').value;if(e=='ll'){var q=tf(pc,'ll',p);return name+','+q[1].toFixed(8)+','+q[0].toFixed(8)}var q2=tf(pc,e,p);return name+','+fc(q2[1])+','+fc(q2[0])}
 $('ecsv').onclick=function(){
 var rr=expRows($('es').value),rows=[$('ecrs').value=='ll'?'name,lat,lon':'name,N,E'];
 rr.forEach(function(r){rows.push(out(r[0],r[1]))});
@@ -1947,14 +1976,14 @@ function it(l,k,a){h+='<div class="fi" data-f="'+a+'"><span>'+l+'</span><i>'+k+'
 it('New project','Ctrl+N','new');it('Open project file...','Ctrl+O','open');it('Projects, project folder and cloud sync...','','proj');h+='<hr>';
 it('Save','Ctrl+S','save');it('Save a copy as a file...','','saveas');it('Close project','','close');h+='<hr>';
 hd('Import');it('CSV, Excel or text points...','','csv');it('Image or PDF as a base...','','img');it('Base map on or off','','map');h+='<hr>';
-hd('Export and print');it('Export CSV...','','exp');it('Print, or save as PDF or image...','','print');h+='<hr>';
+hd('Export and print');it('Export CSV...','','exp');it('Print, or save as PDF or image...','','print');it('JRJ job details, Excel and PDF...','','jrj');h+='<hr>';
 it('Project settings (units, coordinate system)...','','set');it('Layers...','','layers');it('Attribute table...','','table');
 if(rec.length){h+='<hr>';hd('Recent projects');rec.forEach(function(r){it(hEsc(r.name),r.mod?new Date(r.mod).toLocaleDateString():'','r:'+r.id)})}
 h+='<hr>';it('Help','','help');it('About SurveyCAD','','about');if(/Electron/.test(navigator.userAgent))it('Exit','Alt+F4','exit');
 $('fmenu').innerHTML=h;$('fmenu').classList.add('open');var b=document.querySelector('.fbtn');if(b)b.classList.add('on')}
 function fmRun(a){fmClose();var B=function(id){var b=$(id);if(b)b.click()};
 if(a=='new')newProj();else if(a=='open'){$('pf').click();setTimeout(function(){startOn=0;showStart()},60)}else if(a=='proj')B('prj');else if(a=='save')fSave();else if(a=='saveas')$('psave').onclick();else if(a=='close')closeProject();
-else if(a=='csv')B('dcsv');else if(a=='img')B('dras');else if(a=='map')B('bmc');else if(a=='exp')B('dexp');else if(a=='print')B('dprev');else if(a=='set')B('dprop');else if(a=='layers')B('dlyr');else if(a=='table')B('dtab');
+else if(a=='csv')B('dcsv');else if(a=='img')B('dras');else if(a=='map')B('bmc');else if(a=='exp')B('dexp');else if(a=='print')B('dprev');else if(a=='jrj')jrjOpen();else if(a=='set')B('dprop');else if(a=='layers')B('dlyr');else if(a=='table')B('dtab');
 else if(a=='help')openMenu('help');else if(a=='about')say('SurveyCAD '+APPV+': survey drafting for computers, phones and tablets. Projects are saved on this device and, if you turn it on, in your private cloud repository.');
 else if(a=='exit')window.close();else if(a.slice(0,2)=='r:')goProject(a.slice(2))}
 $('fmenu').onclick=function(e){var f=e.target.closest?e.target.closest('[data-f]'):null;if(f)fmRun(f.getAttribute('data-f'))};
