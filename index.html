@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="theme-color" content="#14181f">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SurveyCAD">
@@ -336,7 +336,7 @@ var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),wrap=document.getEl
 var PAL=['#e5484d','#f5a524','#30a46c','#3e63dd','#ab4aba','#12a594'];
 var layers=[{n:'0',c:PAL[0],on:1}],cur=0,ents=[],rs=[],sel=null,v={x:0,y:0,s:10},W=0,H=0,tool=null,step=0,tmp=[],last=null,dl=null;
 var DPR=window.devicePixelRatio||1;
-var PR={TXTDIR:['Text direction: tap a line to follow, tap two points, or type an angle in degrees'],RECT:['Rectangle: first corner','Rectangle: opposite corner (or type @width,height)'],CIRC2:['Circle 2P: first end of the diameter','Circle 2P: other end of the diameter'],MIRROR:['Mirror: first point of the mirror line','Mirror: second point of the mirror line'],FIND:['Find: type a point name, text or plot name and press Enter'],DIM:['Dimension: tap a line or segment, or tap two points (the Style button switches to label only)'],POINT:['Point: tap a location, or type x,y (or NAME x,y)'],COPY:['Copy: base point','Copy: destination (tap more for more copies, Done to finish)'],LINE:['LINE Specify first point','LINE Specify next point or [Close/Length/Angle/Undo]'],VMOVE:['Move vertex: tap a vertex (squares), then tap its new position'],VADD:['Add vertex: tap a line, polyline, polygon or curve where the vertex goes'],VDEL:['Delete vertex: tap a vertex to remove'],SELM:['Select multiple: tap objects to add or remove them, then Done'],SELW:['Window select: tap the first corner','Window select: tap the opposite corner (left to right = fully inside, right to left = touching)'],SSIM:['Select similar: tap an object, and every object like it is selected'],EPICK:['Pick points to export: tap points or vertices (tap again to unpick)'],EWIN:['Window pick: tap the first corner','Window pick: tap the opposite corner'],TRIM:['Trim: tap the part to remove (it is cut at the nearest crossing objects)'],EXTEND:['Extend: tap near the end of a line, then tap a target point, type a length, or choose To next object'],EXTO:['Extend to object: tap near the end of a line or polyline'],OFFSET:['Offset: type a distance (optional), tap the object, then tap the side'],ALEN:['Length label: tap a line or segment, or tap a start point then an end point'],APOLY:['Plot label: type the plot name (optional), then tap inside a polygon'],TEXT:['Text: type the text and tap Enter, choose its direction with the buttons (optional), then tap where it goes'],JOIN:['Join: tap lines or open polylines, then Done'],CURVE:['Curve: first point','Curve: next point (Done to finish)'],ROT:['Rotate: base point','Rotate: angle in degrees (CCW)'],PLINE:['POLYLINE Specify start point','POLYLINE Specify next point or [Close/Length/Angle/Undo] (Done to finish)'],POLY:['Polygon: first point','Polygon: next point (Done to close)'],CIRCLE:['CIRCLE Specify center point or [3P/2P]','CIRCLE Specify radius (type it, or tap a point) or [Diameter]'],CIRC3:['Circle 3P: first point on the circle','Circle 3P: second point','Circle 3P: third point'],ARC:['Arc: center','Arc: radius','Arc: start angle (deg CCW from east)','Arc: end angle (deg)'],MEAS:['Distance: tap the first point','Distance: tap the second point'],MAREA:['Area: tap each corner of the shape (Done to finish)'],MANG:['Angle: tap a point on the first arm','Angle: tap the vertex (the corner)','Angle: tap a point on the second arm'],MOVE:['Move: base point','Move: destination point'],SCALE:['Scale: base point','Scale: factor (e.g. 2)'],ALIGN:['Align: source point 1','Align: destination 1','Align: source point 2','Align: destination 2'],GEOREF:['Georeference: tap point 1 on the image','Point 1 real coordinates (x,y)','Tap point 2 on the image','Point 2 real coordinates (x,y)']};
+var PR={TXTDIR:['Text direction: tap a line to follow, tap two points, or type an angle in degrees'],RECT:['Rectangle: first corner','Rectangle: opposite corner (or type @width,height)'],CIRC2:['Circle 2P: first end of the diameter','Circle 2P: other end of the diameter'],MIRROR:['Mirror: first point of the mirror line','Mirror: second point of the mirror line'],FIND:['Find: type a point name, text or plot name and press Enter'],DIM:['Dimension: tap a line or segment, or tap two points (the Style button switches to label only)'],POINT:['Point: tap a location, or type x,y (or NAME x,y)'],COPY:['Copy: base point','Copy: destination (tap more for more copies, Done to finish)'],LINE:['LINE Specify first point','LINE Specify next point or [Close/Length/Angle/Undo]'],VMOVE:['Move vertex: tap a vertex (squares), then tap its new position'],VADD:['Add vertex: tap a line, polyline, polygon or curve where the vertex goes'],VDEL:['Delete vertex: tap a vertex to remove'],SELM:['Select multiple: tap objects to add or remove them, then Done'],SELW:['Window select: tap the first corner','Window select: tap the opposite corner (left to right = fully inside, right to left = touching)'],SSIM:['Select similar: tap an object, and every object like it is selected'],EPICK:['Pick points to export: tap points or vertices (tap again to unpick)'],EWIN:['Window pick: tap the first corner','Window pick: tap the opposite corner'],TRIM:['Trim: tap the part to remove (it is cut at the nearest crossing objects)'],EXTEND:['Extend: tap near the end of a line, then tap a target point, type a length, or choose To next object'],EXTO:['Extend to object: tap near the end of a line or polyline'],OFFSET:['Offset: type a distance (optional), tap the object, then tap the side'],ALEN:['Length label: tap a line or segment, or tap a start point then an end point'],APOLY:['Plot label: type the plot name (optional), then tap inside a polygon'],TEXT:['Text: type the text and tap Enter, choose its direction with the buttons (optional), then tap where it goes'],JOIN:['Join: tap lines or open polylines, then Done'],CURVE:['Curve: first point','Curve: next point (Done to finish)'],ROT:['Rotate: base point','Rotate: angle in degrees (CCW)'],PLINE:['POLYLINE Specify start point','POLYLINE Specify next point or [Close/Length/Angle/Undo] (Done to finish)'],POLY:['Polygon: first point','Polygon: next point (Done to close)'],CIRCLE:['CIRCLE Specify center point or [3P/2P]','CIRCLE Specify radius (type it, or tap a point) or [Diameter]'],CIRC3:['Circle 3P: first point on the circle','Circle 3P: second point','Circle 3P: third point'],ARC:['Arc: center','Arc: radius','Arc: start angle (deg CCW from east)','Arc: end angle (deg)'],MEAS:['Distance: tap the first point','Distance: tap the second point'],MAREA:['Area: tap each corner of the shape (Done to finish)'],MANG:['Angle: tap a point on the first arm','Angle: tap the vertex (the corner)','Angle: tap a point on the second arm'],MOVE:['Move: base point','Move: destination point'],SCALE:['Scale: base point (or use the chips: By distance, By control points)','Scale: factor (e.g. 2)'],ALIGN:['Align: source point 1','Align: destination 1','Align: source point 2','Align: destination 2'],GEOREF:['Georeference: tap point 1 on the image','Point 1 real coordinates (x,y)','Tap point 2 on the image','Point 2 real coordinates (x,y)']};
 var CR={loc:['Local (no CRS)']};
 ['WGS84','Arc 1960'].forEach(function(d){[35,36].forEach(function(z){['N','S'].forEach(function(h){CR[(d[0]=='W'?'w':'a')+z+h]=[d+' UTM '+z+h,z,h=='S'?1:0,d[0]=='W'?'w':'a']})})});
 CR.ll=['Lat/Lon WGS84'];
@@ -391,15 +391,15 @@ $('cvb').onclick=function(){var t=$('cvt').value,b=$('cvb');if(!cvArm){cvArm=1;b
 var db=null,tm=0,pid=null,plist=[],pdc=0,hist=[],redoS=[],dimLbl=0,lblC=new WeakMap(),lblKey='',lblEpoch=0,dirtyN=0,dyn='',lockAng=null,dynBoxes=[],txr=0,txFollow=0,txAsk=0,txAim=0,txNew=-1,txa=null,chm='',lineFirst=null,circD=0,mirDel=0,findQ='',findI=0,gd=null,rd=-1,dimS=null,lastCp=null,GR={on:1,sp:0,maj:5,snap:0,ssp:0},GF=[],jl=[],vh=null,pnm='',xp={},wc=null,PL=0,CR2=null,ptx='',exI=-1,exEnd=0,offi=-1,offd=0,gp=[],PC={},LKM='Objects on a locked layer cannot be edited.';
 function idb(cb){try{var q=indexedDB.open('scad',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv')};q.onsuccess=function(){db=q.result;cb()};q.onerror=function(){}}catch(x){}}
 function kv(m){return db.transaction('kv',m||'readonly').objectStore('kv')}
-function snapP(){return{l:layers,e:ents,c:cur,pc:$('pc').value,jrj:JD,v:v,ex:{s:$('mst').value,t:$('mt').value,i:$('mi').value,l:$('ml').value,g:$('lgp').value,u:$('ppur').value,k:$('pchk').value},rs:rs.map(function(r){return{id:r.id,a:r.a,b:r.b,t:r.t,on:r.on,name:r.name,l:r.l||0,al:r.al}})}}
-function snapFull(){var d=snapP();d.rs=rs.map(function(r){return{id:r.id,src:r.src,a:r.a,b:r.b,t:r.t,on:r.on,name:r.name,l:r.l||0,al:r.al}});return d}
+function snapP(){return{l:layers,e:ents,c:cur,pc:$('pc').value,jrj:JD,v:v,ex:{s:$('mst').value,t:$('mt').value,i:$('mi').value,l:$('ml').value,g:$('lgp').value,u:$('ppur').value,k:$('pchk').value},rs:rs.map(function(r){return{id:r.id,a:r.a,b:r.b,c:r.c,d:r.d,t:r.t,on:r.on,name:r.name,l:r.l||0,al:r.al}})}}
+function snapFull(){var d=snapP();d.rs=rs.map(function(r){return{id:r.id,src:r.src,a:r.a,b:r.b,c:r.c,d:r.d,t:r.t,on:r.on,name:r.name,l:r.l||0,al:r.al}});return d}
 function putImg(r){if(db&&r.src&&r.id)try{kv('readwrite').put(r.src,'img:'+r.id)}catch(x){}}
 function rid(){return 'i'+Date.now()+Math.floor(Math.random()*1e5)}
 function put(){if(!db||!pid)return;if(dirH){clearTimeout(dtm);dtm=setTimeout(dirSave,1500)}var it0=plist.filter(function(x){return x.id==pid})[0];if(it0){var hs=chash();if(lastSj[pid]!==hs||!it0.mod){lastSj[pid]=hs;if(it0.mod||ents.length||rs.length||layers.length>1){it0.mod=Date.now();it0.n=ents.length;if(deskOn)it0.th=thumb();putIdx();clLater()}}}try{kv('readwrite').put(snapP(),'p:'+pid)}catch(x){}}
 function putIdx(){try{kv('readwrite').put({cur:pid,list:plist},'idx')}catch(x){}}
 function save(){sceneOK=0;dirtyN++;try{var hj=JSON.stringify(ents);if(hj!=hist[hist.length-1]){hist.push(hj);redoS=[];if(hist.length>40)hist.shift()}}catch(x){}
 if(!db){try{localStorage.setItem('scad2',JSON.stringify({l:layers,e:ents,c:cur,p:$('pc').value}))}catch(x){}return}clearTimeout(tm);tm=setTimeout(put,400)}
-function addImg(o){var im=new Image(),r={img:im,src:o.src||'',id:o.id||rid(),a:o.a,b:o.b,t:o.t,on:o.on,name:o.name,l:o.l||0,al:o.al==null?.85:o.al};im.onload=draw;rs.push(r);
+function addImg(o){var im=new Image(),r={img:im,src:o.src||'',id:o.id||rid(),a:o.a,b:o.b,c:o.c,d:o.d,t:o.t,on:o.on,name:o.name,l:o.l||0,al:o.al==null?.85:o.al};im.onload=draw;rs.push(r);
 if(o.src){im.src=o.src;putImg(r)}else if(db){try{var g=kv().get('img:'+r.id);g.onsuccess=function(){if(g.result){r.src=g.result;im.src=g.result}}}catch(x){}}}
 function apply(d){layers=d.l&&d.l.length?d.l:[{n:'0',c:PAL[0],on:1}];ents=d.e||[];JD=d.jrj||{};cur=Math.min(d.c||0,layers.length-1);$('pc').value=d.pc===undefined?DEFCRS:(function(k){return(CR[k]&&k!='ll')?k:'loc'})(d.pc=='l36N'?'a36N':d.pc);v=d.v||{x:0,y:0,s:10};var xx=d.ex||{};$('mt').value=xx.t||'';$('mst').value=xx.s||'';$('mi').value=xx.i||'';$('ml').value=xx.l||'';$('lgp').value=xx.g||'bl';$('ppur').value=xx.u||'bo';$('pchk').value=xx.k||'2';rs=[];(d.rs||[]).forEach(addImg);hist=[JSON.stringify(ents)];redoS=[];jl=[];xp={};sel=null;last=null;setTool(null);fillLy();draw()}
 function pname(){var n=plist.filter(function(x){return x.id==pid})[0];return n?n.name:''}
@@ -463,7 +463,7 @@ var s=v.s,SL=selList();
 if(SN.x&&!PL)setXY(Wd(W/2,H/2));renderChips();
 var sbx=$('sb');if(sbx){var ri=sel&&sel.r;sbx.style.display=((SL.length||ri)&&!PL)?'flex':'none';$('sbt').textContent=ri?'Image selected':SL.length+' selected';var sh=ri?'none':'';$('sbp').style.display=sh;$('sbm').style.display=sh;$('ss').style.display=sh}
 if(SN.b)drawMap();
-rs.forEach(function(r){if(!rv(r))return;ctx.setTransform(DPR*s*r.a,-DPR*s*r.b,DPR*s*r.b,DPR*s*r.a,DPR*(s*(r.t[0]-v.x)+W/2),DPR*(H/2-s*(r.t[1]-v.y)));ctx.globalAlpha=r.al==null?.85:r.al;ctx.drawImage(r.img,0,0);ctx.globalAlpha=1});
+rs.forEach(function(r){if(!rv(r))return;var rm=rM(r);ctx.setTransform(DPR*s*rm[0],-DPR*s*rm[1],-DPR*s*rm[2],DPR*s*rm[3],DPR*(s*(r.t[0]-v.x)+W/2),DPR*(H/2-s*(r.t[1]-v.y)));ctx.globalAlpha=r.al==null?.85:r.al;ctx.drawImage(r.img,0,0);ctx.globalAlpha=1});
 ctx.setTransform(DPR,0,0,DPR,0,0);
 if(!PL){var g=gridStep(),a=Wd(0,H),b=Wd(W,0),i,p,mj=Math.max(1,(GR.maj|0)||5);
 if(GR.on&&g*s>=5){ctx.strokeStyle=css('--cg');ctx.lineWidth=1;ctx.beginPath();
@@ -516,10 +516,11 @@ tmp.forEach(function(t,j){var q=S(t);if(j)ctx.lineTo(q[0],q[1]);else ctx.moveTo(
 ctx.fillStyle=css('--cac');tmp.forEach(function(t){var q=S(t);ctx.fillRect(q[0]-4,q[1]-4,8,8)});
 if(CR2)ctx.restore();
 }
-function r2w(r,u){return[r.a*u[0]-r.b*u[1]+r.t[0],r.b*u[0]+r.a*u[1]+r.t[1]]}
-function w2r(r,w){var z0=w[0]-r.t[0],z1=w[1]-r.t[1],d=r.a*r.a+r.b*r.b;return[(z0*r.a+z1*r.b)/d,(z1*r.a-z0*r.b)/d]}
+function rM(r){return[r.a,r.b,r.c==null?-r.b:r.c,r.d==null?r.a:r.d]}
+function r2w(r,u){var m=rM(r);return[m[0]*u[0]+m[2]*u[1]+r.t[0],m[1]*u[0]+m[3]*u[1]+r.t[1]]}
+function w2r(r,w){var m=rM(r),z0=w[0]-r.t[0],z1=w[1]-r.t[1],det=m[0]*m[3]-m[1]*m[2];return[(z0*m[3]-z1*m[2])/det,(z1*m[0]-z0*m[1])/det]}
 function say(m){$('st').textContent=m}
-function ask(){$('pr').textContent=tool?PR[tool][Math.min(step,PR[tool].length-1)]:'What would you like to do?';var ip=$('in');if(tool=='CIRCLE'&&step>=1&&!dyn)ip.placeholder=circD?'Type the diameter, then Enter (or click)':'Type the radius, then Enter (or click)';else if(/radius|diameter/i.test(ip.placeholder||'')&&!dyn)ip.placeholder=PH}
+function ask(){$('pr').textContent=tool=='GEOREF'?(step%2==0?'Tap control point '+(step/2+1)+' on the image. Use 2 or more points (3 or more gives a check), then press Done.':'Real coordinates of control point '+((step+1)/2)+': type E,N or tap a point.'):tool=='SCALE'&&scaMode=='d'?(step==0?'Scale by distance: tap the first known point':step==1?'Scale by distance: tap the second known point':'Type the TRUE distance between the two points, then Enter'):tool=='SCALE'&&scaMode=='c'?(step%2==0?'Scale by control points: tap point '+(step/2+1)+' on the drawing (Done when finished, at least 2)':'True position of point '+((step+1)/2)+': type E,N or tap a point'):tool?PR[tool][Math.min(step,PR[tool].length-1)]:'What would you like to do?';var ip=$('in');if(tool=='CIRCLE'&&step>=1&&!dyn)ip.placeholder=circD?'Type the diameter, then Enter (or click)':'Type the radius, then Enter (or click)';else if(/radius|diameter/i.test(ip.placeholder||'')&&!dyn)ip.placeholder=PH}
 function setTool(t){resetIn();tool=t;step=0;tmp=[];jl=[];vh=null;wc=null;lockAng=null;dyn='';circD=0;dimS=null;txa=null;txAsk=0;txNew=-1;exI=-1;offi=-1;gp=[];var b=document.querySelectorAll('[data-t]');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-t')==t?'on':'';ask();$('tb').textContent=(t&&document.querySelector('#tools [data-t="'+t+'"]')?document.querySelector('#tools [data-t="'+t+'"]').textContent.slice(1):'Tools')+' \u25BE';$('tb').className=t?'on':'';draw();if(deskOn)rbMark()}
 function parse(s){
 var m0=/^(@?)(-?[\d.]+)[\s;]+(-?[\d.]+)$/.exec(s.trim());if(m0)s=m0[1]+m0[2]+','+m0[3];
@@ -577,7 +578,7 @@ function rcor(r){return[[0,0],[r.img.width,0],[r.img.width,-r.img.height],[0,-r.
 function setSel(L){sel=L.length?{r:0,i:L[0],m:L.slice()}:null;refI=L.length?L[0]:-1}
 function applyXf(M,T){
 if(!sel)return;
-if(sel.r){var r=rs[sel.i],a=r.a,b=r.b;r.a=M[0]*a-M[1]*b;r.b=M[0]*b+M[1]*a;r.t=mp(M,T,r.t);return}
+if(sel.r){var r=rs[sel.i],a=r.a,b=r.b,c=r.c,d=r.d;r.a=M[0]*a-M[1]*b;r.b=M[0]*b+M[1]*a;if(c!=null||d!=null){var c2=c==null?-b:c,d2=d==null?a:d;r.c=M[0]*c2-M[1]*d2;r.d=M[1]*c2+M[0]*d2}r.t=mp(M,T,r.t);return}
 var k=Math.sqrt(M[0]*M[0]+M[1]*M[1]),ro=Math.atan2(M[1],M[0]);
 function m(p){return mp(M,T,p)}
 selList().forEach(function(i){var e=ents[i];if(lk(e))return;
@@ -658,8 +659,16 @@ else if(tool=='MOVE'){
 if(!pt){say('Needs a point.');return}
 if(step==0){tmp=[pt];step=1}else{applyXf([1,0],[pt[0]-tmp[0][0],pt[1]-tmp[0][1]]);setTool(null);save();draw();say('Moved.');return}}
 else if(tool=='SCALE'){
+if(scaMode=='d'){
+if(step<2){if(!pt){say('Tap a point on the drawing (or type its E,N).');return}tmp.push(pt);step=tmp.length;
+if(step==2){if(!(dist(tmp[0],tmp[1])>0)){say('The two points must be different.');tmp=[];step=0;ask();return}say('The drawing measures '+fL(dist(tmp[0],tmp[1]))+' between these points. Type the true distance and press Enter.')}else say('Now tap the second point.')}
+else{if(!(num>0)){say('Type the true distance between the two points, e.g. 25.40');return}var md=dist(tmp[0],tmp[1]),sf=num*LFA()/md;b=tmp[0];applyXf([sf,0],[b[0]-sf*b[0],b[1]-sf*b[1]]);setTool(null);save();draw();say('Scaled by '+sf.toFixed(6)+' about the first point. Measured '+fL(md)+', true '+fL(num*LFA())+'.');return}}
+else if(scaMode=='c'){
+if(!pt){say('Tap a point on the drawing (or type E,N).');return}tmp.push(pt);step=tmp.length;
+if(tmp.length%2==0){var pn=tmp.length/2;say('Pair '+pn+' saved. Tap the next point on the drawing to add pair '+(pn+1)+', or press Done to scale'+(pn<2?' (at least 2 pairs needed).':'.'))}}
+else{
 if(step==0){if(!pt){say('Needs a base point.');return}tmp=[pt];step=1}
-else{if(!(num>0)){say('Type a scale factor, e.g. 2');return}b=tmp[0];applyXf([num,0],[b[0]-num*b[0],b[1]-num*b[1]]);setTool(null);save();draw();say('Scaled by '+num);return}}
+else{if(!(num>0)){say('Type a scale factor, e.g. 2');return}b=tmp[0];applyXf([num,0],[b[0]-num*b[0],b[1]-num*b[1]]);setTool(null);save();draw();say('Scaled by '+num);return}}}
 else if(tool=='VMOVE'){if(!vh||!pt){say('Tap a vertex first, then give the new position.');return}vset(vh,pt);vh=null;last=pt;save();draw();say('Vertex moved.');return}
 else if(tool=='ROT'){
 if(step==0){if(!pt){say('Needs a base point.');return}tmp=[pt];step=1}
@@ -667,13 +676,34 @@ else{if(num==null){say('Type an angle in degrees.');return}var ra=num*Math.PI/18
 else if(tool=='ALIGN'||tool=='GEOREF'){
 if(!pt){say('Needs a point.');return}
 gp.push(pt);tmp.push(tool=='GEOREF'&&tmp.length%2==0?w2r(tgt(),pt):pt);step=tmp.length;
-if(tmp.length==4){var q=sim(tmp[0],tmp[1],tmp[2],tmp[3]);
+if(tool=='ALIGN'&&tmp.length==4){var q=sim(tmp[0],tmp[1],tmp[2],tmp[3]);
 if(!q){say('The two points must be different.');setTool(tool);return}
-if(tool=='ALIGN')applyXf(q.M,q.T);else{var R=tgt();R.a=q.M[0];R.b=q.M[1];R.t=q.T}
-var n=tool;setTool(null);save();draw();say(n=='ALIGN'?'Aligned.':'Image georeferenced. Scale '+f3(Math.sqrt(q.M[0]*q.M[0]+q.M[1]*q.M[1]))+' units per pixel.');return}}
+applyXf(q.M,q.T);setTool(null);save();draw();say('Aligned.');return}
+if(tool=='GEOREF'&&tmp.length%2==0){var gn=tmp.length/2;say('Control point '+gn+' saved. Tap another point on the image to add point '+(gn+1)+', or press Done to apply with '+gn+' points'+(gn<3?' (3 or more gives a better fit).':'.'))}}
 if(tool=='LINE'||tool=='PLINE'||tool=='POLY'||tool=='CURVE')lockAng=null;
-if(last&&tool!='MEAS'&&tool!='MAREA'&&tool!='MANG')say((tool=='POINT'?'Point '+ents[ents.length-1].n+' at ':'Last point: ')+fc(last[1])+' N, '+fc(last[0])+' E'+(SK?'  (snapped to '+SK+')':''));
+if(last&&tool!='MEAS'&&tool!='MAREA'&&tool!='MANG'&&tool!='SCALE'&&tool!='GEOREF'&&tool!='ALIGN')say((tool=='POINT'?'Point '+ents[ents.length-1].n+' at ':'Last point: ')+fc(last[1])+' N, '+fc(last[0])+' E'+(SK?'  (snapped to '+SK+')':''));
 ask();save();draw()}
+var scaMode='f';
+function scaFit(){var n=tmp.length>>1;if(tool!='SCALE'||scaMode!='c'||n<2){say('Give at least 2 control points: tap a point on the drawing, then type or tap its true position.');return}
+var Us=[],Ws=[],uc=[0,0],wc=[0,0],i;for(i=0;i<n;i++){Us.push(tmp[2*i]);Ws.push(tmp[2*i+1]);uc[0]+=tmp[2*i][0]/n;uc[1]+=tmp[2*i][1]/n;wc[0]+=tmp[2*i+1][0]/n;wc[1]+=tmp[2*i+1][1]/n}
+var su=0,sw=0;for(i=0;i<n;i++){su+=Math.pow(dist(Us[i],uc),2);sw+=Math.pow(dist(Ws[i],wc),2)}
+if(!(su>0)||!(sw>0)){say('The control points must be at different positions.');return}
+var f=Math.sqrt(sw/su),sq=0,mx=0;for(i=0;i<n;i++){var er=Math.abs(f*dist(Us[i],uc)-dist(Ws[i],wc));sq+=er*er;if(er>mx)mx=er}
+applyXf([f,0],[uc[0]-f*uc[0],uc[1]-f*uc[1]]);setTool(null);save();draw();
+say('Scaled by '+f.toFixed(6)+' about the centre of your '+n+' points. Misfit in distance from the centre: RMS '+fL(Math.sqrt(sq/n))+', largest '+fL(mx)+'. This changes scale only; use Align or Georeference to also move and rotate.')}
+var geoMode='sim';
+function geoFit(){var n=tmp.length>>1,Us=[],Ws=[],i;if(tool!='GEOREF'||n<2){say('Add at least 2 control points: tap a point on the image, then give its real coordinates (3 or more is better).');return}
+for(i=0;i<n;i++){Us.push(tmp[2*i]);Ws.push(tmp[2*i+1])}
+var R=tgt(),uc=[0,0],wc=[0,0];Us.forEach(function(u){uc[0]+=u[0]/n;uc[1]+=u[1]/n});Ws.forEach(function(w){wc[0]+=w[0]/n;wc[1]+=w[1]/n});
+var aff=n>=3&&geoMode=='aff',sxx=0,sxy=0,syy=0,px=0,py=0,qx=0,qy=0,p=0,qq=0,d;
+Us.forEach(function(u,i){var du=u[0]-uc[0],dv=u[1]-uc[1],dE=Ws[i][0]-wc[0],dN=Ws[i][1]-wc[1];sxx+=du*du;sxy+=du*dv;syy+=dv*dv;px+=du*dE;py+=dv*dE;qx+=du*dN;qy+=dv*dN;p+=du*dE+dv*dN;qq+=du*dN-dv*dE});
+if(aff){d=sxx*syy-sxy*sxy;if(Math.abs(d)<1e-9*(sxx+syy)*(sxx+syy)){say('The control points are almost in a straight line. Add a point well away from that line.');return}
+var a=(px*syy-py*sxy)/d,c=(sxx*py-sxy*px)/d,b=(qx*syy-qy*sxy)/d,dd=(sxx*qy-sxy*qx)/d;R.a=a;R.b=b;R.c=c;R.d=dd;R.t=[wc[0]-a*uc[0]-c*uc[1],wc[1]-b*uc[0]-dd*uc[1]]}
+else{if(sxx+syy<1e-12){say('The control points are on top of each other.');return}var M0=p/(sxx+syy),M1=qq/(sxx+syy);R.a=M0;R.b=M1;R.c=undefined;R.d=undefined;R.t=[wc[0]-(M0*uc[0]-M1*uc[1]),wc[1]-(M1*uc[0]+M0*uc[1])]}
+var mx=0,mi=0,sq=0;Us.forEach(function(u,i){var P=r2w(R,u),e=Math.hypot(P[0]-Ws[i][0],P[1]-Ws[i][1]);sq+=e*e;if(e>mx){mx=e;mi=i}});var rms=Math.sqrt(sq/n),m=rM(R);
+geoRes={n:n,aff:aff,rms:rms,max:mx,at:mi+1};setTool(null);save();draw();
+say('Georeferenced with '+n+' points ('+(aff?'affine, allows stretch':'similarity, keeps the shape')+'). Error: RMS '+rms.toFixed(3)+', largest '+mx.toFixed(3)+' at point '+(mi+1)+'. Scale '+Math.hypot(m[0],m[1]).toFixed(4)+(aff?' x and '+Math.hypot(m[2],m[3]).toFixed(4)+' y':'')+' units per pixel.')}
+var geoRes=null;
 function kp(e){return e.t=='L'?[e.a,e.b]:(e.t=='P'||e.t=='S')?e.p:e.t=='T'?[e.p]:e.t=='X'?[e.p]:e.t=='D'?[e.a,e.b]:e.t=='N'?[]:[e.c]}
 var SN={e:1,m:1,c:1,i:1,n:0,h:0,x:0,k:1,o:0,a:1,b:0,q:1},SK='',hv=null,raf=0;
 var fullDraw=1;
@@ -697,8 +727,8 @@ var imCv=null,imKey='',imRes=[];
 function imgFeatures(r,wp){
 var u=w2r(r,wp),px=u[0],py=-u[1],iw=r.img.width,ih=r.img.height;
 if(!iw||px<-30||px>iw+30||py<-30||py>ih+30)return[];
-var spp=v.s*Math.sqrt(r.a*r.a+r.b*r.b),rad=Math.max(4,28/spp),N=Math.min(64,Math.max(24,Math.ceil(rad*2/Math.max(1,rad/22)))),sc=2*rad/N,
-key=[r.id,Math.round(wp[0]*v.s/2),Math.round(wp[1]*v.s/2),v.s.toFixed(5),r.a.toFixed(6),r.b.toFixed(6),r.t[0].toFixed(3),r.t[1].toFixed(3)].join('|');
+var rmm=rM(r),spp=v.s*Math.sqrt(Math.abs(rmm[0]*rmm[3]-rmm[1]*rmm[2])),rad=Math.max(4,28/spp),N=Math.min(64,Math.max(24,Math.ceil(rad*2/Math.max(1,rad/22)))),sc=2*rad/N,
+key=[r.id,Math.round(wp[0]*v.s/2),Math.round(wp[1]*v.s/2),v.s.toFixed(5),r.a.toFixed(6),r.b.toFixed(6),(r.c==null?'':r.c.toFixed(6)),(r.d==null?'':r.d.toFixed(6)),r.t[0].toFixed(3),r.t[1].toFixed(3)].join('|');
 if(key==imKey)return imRes;imKey=key;imRes=[];
 var sx=px-rad,sy=py-rad,sw=2*rad;
 if(!imCv)imCv=document.createElement('canvas');imCv.width=N;imCv.height=N;var g=imCv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);g.imageSmoothingEnabled=rad/N>=1;
@@ -1348,9 +1378,11 @@ ann:[['t','DIM','\u27f7','Dimension'],['t','APOLY','\u25a2','Plot label'],['t','
 mod:[['t','MOVE','\u2725','Move'],['t','COPY','\u2750','Copy'],['t','ROT','\u21bb','Rotate'],['t','SCALE','\u21f2','Scale'],['t','MIRROR','\u21cb','Mirror'],['t','OFFSET','\u2AFD','Offset'],['t','TRIM','\u2702','Trim'],['t','EXTEND','\u21e5','Extend'],['t','JOIN','\u2295','Join'],['a','explode','\u2738','Explode'],['t','ALIGN','\u21c9','Align']],
 meas:[['t','MEAS','\u2194','Distance'],['t','MAREA','\u25a6','Area'],['t','MANG','\u2220','Angle']],
 sel:[['t','SELM','\u2611','Multi'],['t','SELW','\u25ad','Window'],['t','SSIM','\u2248','Similar'],['a','all','\u25a3','All'],['a','clear','\u2610','Clear']]};
-var OPT={POINT:[['a','psym','\u271a','Symbol: Cross']],LINE:[['a','close','\u25fb','Close'],['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],PLINE:[['a','close','\u25fb','Close'],['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],POLY:[['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],CURVE:[['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],CIRCLE:[['a','rad','R','Radius'],['t','CIRC3','\u25ce','3P'],['t','CIRC2','\u2296','2P'],['a','dia','\u00d8','Diameter']],MIRROR:[['a','mdel','\u232b','Delete original: No']],DIM:[['a','dimst','\u25a6','Style: Full dimension']],TEXT:[['a','txhor','\u2194','Horizontal'],['a','txang','\u2220','Angle: 0'],['a','txfol','\u2197','Follow line: Off'],['a','txaim','\u25ce','Aim at point: Off'],['a','txflip','\u21bb','Flip 180\u00b0']],EXTEND:[['a','extobj','\u21e4','To next object']]};
+var OPT={POINT:[['a','psym','\u271a','Symbol: Cross']],LINE:[['a','close','\u25fb','Close'],['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],PLINE:[['a','close','\u25fb','Close'],['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],POLY:[['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],CURVE:[['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],SCALE:[['a','scaf','\u00d7','Factor'],['a','scad','\u2194','By distance'],['a','scac','\u2316','By control points']],
+GEOREF:[['a','geoaff','\u25b1','Affine fit (3+ points)'],['a','geosim','\u25ad','Similarity fit']],
+CIRCLE:[['a','rad','R','Radius'],['t','CIRC3','\u25ce','3P'],['t','CIRC2','\u2296','2P'],['a','dia','\u00d8','Diameter']],MIRROR:[['a','mdel','\u232b','Delete original: No']],DIM:[['a','dimst','\u25a6','Style: Full dimension']],TEXT:[['a','txhor','\u2194','Horizontal'],['a','txang','\u2220','Angle: 0'],['a','txfol','\u2197','Follow line: Off'],['a','txaim','\u25ce','Aim at point: Off'],['a','txflip','\u21bb','Flip 180\u00b0']],EXTEND:[['a','extobj','\u21e4','To next object']]};
 var chKey='';
-function chipLabel(c){var k=c[1];return k=='mdel'?[c[0],k,c[2],'Delete original: '+(mirDel?'Yes':'No')]:k=='txang'?[c[0],k,c[2],'Angle: '+txr+'\u00b0']:k=='txfol'?[c[0],k,c[2],'Follow line: '+(txFollow?'On':'Off')]:k=='txaim'?[c[0],k,c[2],'Aim at point: '+(txAim?'On':'Off')]:k=='ang'?[c[0],k,c[2],'Angle'+(lockAng!=null?': '+lockAng+'\u00b0':'')]:k=='psym'?[c[0],k,c[2],'Symbol: '+symName(curSym)]:k=='dimst'?[c[0],k,c[2],'Style: '+(dimLbl?'Label only':'Full dimension')]:c}
+function chipLabel(c){var k=c[1];return /^sca[fdc]$/.test(k)?[c[0],k,c[2],(scaMode==k.charAt(3)?'\u2713 ':'')+c[3]]:k=='mdel'?[c[0],k,c[2],'Delete original: '+(mirDel?'Yes':'No')]:k=='txang'?[c[0],k,c[2],'Angle: '+txr+'\u00b0']:k=='txfol'?[c[0],k,c[2],'Follow line: '+(txFollow?'On':'Off')]:k=='txaim'?[c[0],k,c[2],'Aim at point: '+(txAim?'On':'Off')]:k=='ang'?[c[0],k,c[2],'Angle'+(lockAng!=null?': '+lockAng+'\u00b0':'')]:k=='psym'?[c[0],k,c[2],'Symbol: '+symName(curSym)]:k=='dimst'?[c[0],k,c[2],'Style: '+(dimLbl?'Label only':'Full dimension')]:c}
 function renderChips(){var k=tool?'tool:'+tool+(tool=='MIRROR'?mirDel:'')+(tool=='TEXT'?txr+'/'+txFollow+'/'+txAim:'')+(tool=='DIM'?dimLbl:'')+(tool=='POINT'?curSym:'')+(lockAng!=null?'/a'+lockAng:''):(sel&&sel.r)?'img':selList().length?'sel':'idle:'+chm;if(k==chKey){chipVis();return}chKey=k;var L;
 if(tool)L=(OPT[tool]||[]).map(chipLabel).concat(CH.tool);
 else if(sel&&sel.r)L=CH.img;else if(selList().length)L=CH.sel;else L=(chm&&CAT[chm])?[['a','back','\u2039','Back']].concat(CAT[chm]):CH.idle;
@@ -1635,7 +1667,7 @@ function submit(){var i=$('in'),x=i.value;SK='';if(!dyn)resetIn();
 if(dyn&&/^-?[\d.]+$/.test(x.trim())){var dv=parseFloat(x);if(dyn=='ang'){lockAng=dv;dyn='';resetIn();chKey='';say('Angle locked at '+dv+'\u00b0. Now type the length, or tap a point along that direction.');i.value='';draw();return}dyn='';resetIn()}
 if(tool=='POINT'){var pr=pointRows(x);if(pr){if(layers[cur].lock){say('The current layer is locked. Choose another layer for points.');return}pr.forEach(function(r){ents.push({t:'T',n:r.n||nextP(),p:r.p,l:cur,sym:curSym});last=r.p});save();draw();say('Added '+pr.length+' point(s).');i.value='';return}}
 if(tool=='FIND'){var q0=x.trim()||findQ;if(q0)findGo(q0);i.value='';return}
-if(!x.trim()){if(tool=='PLINE'||tool=='POLY'||tool=='CURVE'||tool=='JOIN')$('done').onclick();return}
+if(!x.trim()){if(tool=='PLINE'||tool=='POLY'||tool=='CURVE'||tool=='JOIN'||tool=='GEOREF'||(tool=='SCALE'&&scaMode=='c'))$('done').onclick();return}
 if(/^[A-Za-z?]+[0-9]?$/.test(x.trim())&&cmd(x.trim())){i.value='';return}
 if(tool=='TEXT'&&txNew>=0&&ents[txNew]&&/^-?[\d.]+$/.test(x.trim())){ents[txNew].r=parseFloat(x);txNew=-1;save();draw();say('Text angle set to '+parseFloat(x)+'\u00b0.');i.value='';return}
 if(tool=='TEXT'&&txAsk&&/^-?[\d.]+$/.test(x.trim())){txr=parseFloat(x);txAsk=0;chKey='';say('New text angle: '+txr+'\u00b0. Now type the text, then tap where it goes.');i.value='';return}
@@ -1662,11 +1694,11 @@ else if(m=='b')o2=o2.filter(function(x){return x.s}).concat(o2.filter(function(x
 else if(m=='u'){for(k=o2.length-2;k>=0;k--)if(o2[k].s&&!o2[k+1].s){t=o2[k];o2[k]=o2[k+1];o2[k+1]=t}}
 else{for(k=1;k<o2.length;k++)if(o2[k].s&&!o2[k-1].s){t=o2[k];o2[k]=o2[k-1];o2[k-1]=t}}
 ents=o2.map(function(x){return x.e});var nl=[];o2.forEach(function(x,k){if(x.s)nl.push(k)});setSel(nl);save();draw();say('Order changed.')}
-$('done').onclick=function(){
+$('done').onclick=function(){if(tool=='GEOREF'){geoFit();return}if(tool=='SCALE'&&scaMode=='c'){scaFit();return}
 if(tool=='JOIN')doJoin();
 if((tool=='PLINE'&&tmp.length>1)||(tool=='CURVE'&&tmp.length>1)||(tool=='POLY'&&tmp.length>2)){var e=tool=='CURVE'?{t:'S',p:tmp.slice(),l:cur}:{t:'P',p:tmp.slice(),z:tool=='POLY'?1:0,l:cur};ents.push(e);say(info(e))}
 setTool(null);save();draw()};
-$('undo').onclick=function(){if(tool&&tmp.length){tmp.pop();step=tmp.length?1:0}else if(hist.length>1){redoS.push(hist.pop());ents=JSON.parse(hist[hist.length-1]);sel=null}ask();save();draw()};
+$('undo').onclick=function(){if(tool&&tmp.length){tmp.pop();if(gp.length)gp.pop();step=(tool=='GEOREF'||tool=='ALIGN'||(tool=='SCALE'&&scaMode!='f'))?tmp.length:(tmp.length?1:0)}else if(hist.length>1){redoS.push(hist.pop());ents=JSON.parse(hist[hist.length-1]);sel=null}ask();save();draw()};
 $('redo').onclick=function(){if(redoS.length){var y=redoS.pop();hist.push(y);ents=JSON.parse(y);sel=null;save();draw();say('Redone.')}else say('Nothing to redo.')};
 $('fit').onclick=function(){
 var x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;
@@ -1811,7 +1843,7 @@ else if(a=='txang'){txAsk=1;say('Type the angle in degrees and press Enter. New 
 else if(a=='txfol'){txFollow=txFollow?0:1;chKey='';renderChips();say('Follow line '+(txFollow?'on: new text turns to match a line you tap next to.':'off.'))}
 else if(a=='close')closeAct();
 else if(a=='len')dynOpen('len');else if(a=='ang')dynOpen('ang');
-else if(a=='rad'){if(tool=='CIRCLE'&&step>=1){circD=0;dynOpen('len')}else say('Tap the center point first, then type the radius and press Enter.')} else if(a=='dia'){circD=1;if(tool=='CIRCLE'&&step>=1)dynOpen('len');else say('Diameter: tap the center, then type the diameter and press Enter.')}
+else if(a=='scaf'||a=='scad'||a=='scac'){scaMode=a.charAt(3);tmp=[];gp=[];step=0;chKey='';renderChips();ask();draw();say(scaMode=='f'?'Scale by factor: tap a base point, then type the factor.':scaMode=='d'?'Scale by distance: tap two points whose true distance you know, then type that distance.':'Scale by control points: tap a point on the drawing, then give its true position (type E,N or tap). Repeat for 2 or more points, then Done.')}else if(a=='geoaff'){geoMode='aff';say('Georeference fit: affine (3 or more points). It corrects scale, rotation, stretch and skew, which suits scanned or folded plans.')}else if(a=='geosim'){geoMode='sim';say('Georeference fit: similarity. Scale, rotation and shift only, so the plan keeps its shape. With more than 2 points it is a best fit.')}else if(a=='rad'){if(tool=='CIRCLE'&&step>=1){circD=0;dynOpen('len')}else say('Tap the center point first, then type the radius and press Enter.')} else if(a=='dia'){circD=1;if(tool=='CIRCLE'&&step>=1)dynOpen('len');else say('Diameter: tap the center, then type the diameter and press Enter.')}
 else if(a=='mdel'){mirDel=mirDel?0:1;chKey='';renderChips();say('Mirror: the original objects will be '+(mirDel?'deleted.':'kept.'))}};
 $('esc').onclick=function(){chm='';dyn='';setTool(null);sel=null;wc=null;$('prop').className='';$('tools').classList.remove('open');draw();say('Cancelled.')};
 $('zf2').onclick=function(){$('fit').onclick()};
@@ -1926,7 +1958,7 @@ if(mod&&deskOn&&(k=='o'||k=='O')){e.preventDefault();fmRun('open');return}
 if(typing||anyOverlay())return;
 if(mod&&(k=='a'||k=='A')){e.preventDefault();ord('A');return}
 if(k=='Delete'||k=='Backspace'){e.preventDefault();ord('x');return}
-if(k=='Enter'){e.preventDefault();if(tool=='PLINE'||tool=='POLY'||tool=='CURVE'||tool=='JOIN')$('done').onclick();else $('in').focus();return}
+if(k=='Enter'){e.preventDefault();if(tool=='PLINE'||tool=='POLY'||tool=='CURVE'||tool=='JOIN'||tool=='GEOREF'||(tool=='SCALE'&&scaMode=='c'))$('done').onclick();else $('in').focus();return}
 if(k=='F3'){e.preventDefault();snapSet('a',SN.a?0:1);say('Object snaps '+(SN.a?'on.':'off.'));return}
 if(k=='F8'||k=='F10'){e.preventDefault();snapSet('o',SN.o?0:1);say('Polar snap '+(SN.o?'on.':'off.'));return}
 if(k=='F7'){e.preventDefault();GR.on=GR.on?0:1;gsv();return}
