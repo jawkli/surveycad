@@ -1,4 +1,4 @@
-var C='surveycad-v5';
+var C='surveycad-v6';
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-180.png'])}));self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n!=C}).map(function(n){return caches.delete(n)}))}))});
 self.addEventListener('fetch',function(e){var u=new URL(e.request.url);if(e.request.method!='GET')return;

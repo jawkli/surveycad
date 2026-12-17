@@ -1000,7 +1000,8 @@ return '<row r="'+r+'"'+attrs+'>'+parts.map(function(x){return x[1]}).join('')+'
 function getTemplate(){return new Promise(function(res,rej){function done(b){res(new Uint8Array(b))}
 function ask(){jSay('Choose the JRJ template file (JRJ_Template_AREA_Classic-8.xlsx) once. The app keeps it for next time.');var f=$('jrjtf');f.onchange=function(){var fl=this.files[0];this.value='';if(!fl){rej(new Error('No template chosen.'));return}var fr=new FileReader();fr.onload=function(){idbPut(fr.result,'jrj:tpl');done(fr.result)};fr.readAsArrayBuffer(fl)};f.click()}
 function cached(){idbGet('jrj:tpl').then(function(b){if(b)done(b);else ask()})}
-try{fetch('JRJ_Template_AREA_Classic-8.xlsx',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){idbPut(b,'jrj:tpl');done(b)}).catch(cached)}catch(x){cached()}})}
+function viaFetch(){try{fetch('JRJ_Template_AREA_Classic-8.xlsx',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){idbPut(b,'jrj:tpl');done(b)}).catch(cached)}catch(x){cached()}}
+if(window.desktopAPI&&desktopAPI.readTemplate){desktopAPI.readTemplate().then(function(b){var u=new Uint8Array(b);idbPut(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength),'jrj:tpl');done(u)}).catch(viaFetch)}else viaFetch()})}
 function jrjFileName(){var cn=(jcFind(jv('county'))||['','',''])[1],land=[jv('blk')?'Block '+jv('blk'):'',jv('road'),jv('plot')?'Plot '+jv('plot'):''].filter(Boolean).join(', ');return 'JRJ_'+(cn?cn.replace(/ /g,'_')+'_':'')+(land?land.toLowerCase().replace(/[(),]/g,'').replace(/ /g,'_'):'job')+'.xlsx'}
 function jrjCells(){var c={},r,ST=jrjStations(),PA=jrjParcels();function row(n){return c[n]||(c[n]={})}
 for(r=9;r<=608;r++){var s2=ST[r-9];row(r).B=s2?s2.n:null;row(r).C=s2?s2.N:null;row(r).D=s2?s2.E:null}
