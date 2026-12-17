@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="theme-color" content="#14181f">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="SurveyCAD">
@@ -336,7 +336,7 @@ var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),wrap=document.getEl
 var PAL=['#e5484d','#f5a524','#30a46c','#3e63dd','#ab4aba','#12a594'];
 var layers=[{n:'0',c:PAL[0],on:1}],cur=0,ents=[],rs=[],sel=null,v={x:0,y:0,s:10},W=0,H=0,tool=null,step=0,tmp=[],last=null,dl=null;
 var DPR=window.devicePixelRatio||1;
-var PR={TXTDIR:['Text direction: tap a line to follow, tap two points, or type an angle in degrees'],RECT:['Rectangle: first corner','Rectangle: opposite corner (or type @width,height)'],CIRC2:['Circle 2P: first end of the diameter','Circle 2P: other end of the diameter'],MIRROR:['Mirror: first point of the mirror line','Mirror: second point of the mirror line'],FIND:['Find: type a point name, text or plot name and press Enter'],DIM:['Dimension: tap a line or segment, or tap two points (the Style button switches to label only)'],POINT:['Point: tap a location, or type x,y (or NAME x,y)'],COPY:['Copy: base point','Copy: destination (tap more for more copies, Done to finish)'],LINE:['LINE Specify first point','LINE Specify next point or [Close/Length/Angle/Undo]'],VMOVE:['Move vertex: tap a vertex (squares), then tap its new position'],VADD:['Add vertex: tap a line, polyline, polygon or curve where the vertex goes'],VDEL:['Delete vertex: tap a vertex to remove'],SELM:['Select multiple: tap objects to add or remove them, then Done'],SELW:['Window select: tap the first corner','Window select: tap the opposite corner (left to right = fully inside, right to left = touching)'],SSIM:['Select similar: tap an object, and every object like it is selected'],EPICK:['Pick points to export: tap points or vertices (tap again to unpick)'],EWIN:['Window pick: tap the first corner','Window pick: tap the opposite corner'],TRIM:['Trim: tap the part to remove (it is cut at the nearest crossing objects)'],EXTEND:['Extend: tap near the end of a line, then tap a target point, type a length, or choose To next object'],EXTO:['Extend to object: tap near the end of a line or polyline'],OFFSET:['Offset: type a distance (optional), tap the object, then tap the side'],ALEN:['Length label: tap a line or segment, or tap a start point then an end point'],APOLY:['Plot label: type the plot name (optional), then tap inside a polygon'],TEXT:['Text: type the text and tap Enter, choose its direction with the buttons (optional), then tap where it goes'],JOIN:['Join: tap lines or open polylines, then Done'],CURVE:['Curve: first point','Curve: next point (Done to finish)'],ROT:['Rotate: base point','Rotate: angle in degrees (CCW)'],PLINE:['POLYLINE Specify start point','POLYLINE Specify next point or [Close/Length/Angle/Undo] (Done to finish)'],POLY:['Polygon: first point','Polygon: next point (Done to close)'],CIRCLE:['CIRCLE Specify center point or [3P/2P]','CIRCLE Specify radius (type it, or tap a point) or [Diameter]'],CIRC3:['Circle 3P: first point on the circle','Circle 3P: second point','Circle 3P: third point'],ARC:['Arc: center','Arc: radius','Arc: start angle (deg CCW from east)','Arc: end angle (deg)'],MEAS:['Distance: tap the first point','Distance: tap the second point'],MAREA:['Area: tap each corner of the shape (Done to finish)'],MANG:['Angle: tap a point on the first arm','Angle: tap the vertex (the corner)','Angle: tap a point on the second arm'],MOVE:['Move: base point','Move: destination point'],SCALE:['Scale: base point (or use the chips: By distance, By control points)','Scale: factor (e.g. 2)'],ALIGN:['Align: source point 1','Align: destination 1','Align: source point 2','Align: destination 2'],GEOREF:['Georeference: tap point 1 on the image','Point 1 real coordinates (x,y)','Tap point 2 on the image','Point 2 real coordinates (x,y)']};
+var PR={TXTDIR:['Text direction: tap a line to follow, tap two points, or type an angle in degrees'],RECT:['Rectangle: first corner','Rectangle: opposite corner (or type @width,height)'],CIRC2:['Circle 2P: first end of the diameter','Circle 2P: other end of the diameter'],MIRROR:['Mirror: first point of the mirror line','Mirror: second point of the mirror line'],FIND:['Find: type a point name, text or plot name and press Enter'],DIM:['Dimension: tap a line or segment, or tap two points (the Style button switches to label only)'],POINT:['Point: tap a location, or type x,y (or NAME x,y)'],COPY:['Copy: base point','Copy: destination (tap more for more copies, Done to finish)'],LINE:['LINE Specify first point','LINE Specify next point or [Close/Length/Angle/Undo]'],VMOVE:['Move vertex: tap a vertex (squares), then tap its new position'],VADD:['Add vertex: tap a line, polyline, polygon or curve where the vertex goes'],VDEL:['Delete vertex: tap a vertex to remove'],SELM:['Select multiple: tap objects to add or remove them, then Done'],SELW:['Window select: tap the first corner','Window select: tap the opposite corner (left to right = fully inside, right to left = touching)'],SSIM:['Select similar: tap an object, and every object like it is selected'],EPICK:['Pick points to export: tap points or vertices (tap again to unpick)'],EWIN:['Window pick: tap the first corner','Window pick: tap the opposite corner'],TRIM:['Trim: tap the part to remove (it is cut at the nearest crossing objects)'],EXTEND:['Extend: tap near the end of a line, then tap a target point, type a length, or choose To next object'],EXTO:['Extend to object: tap near the end of a line or polyline'],OFFSET:['Offset: type a distance (optional), tap the object, then tap the side'],ALEN:['Length label: tap a line or segment, or tap a start point then an end point'],APOLY:['Plot label: type the plot name (optional), then tap inside a polygon'],TEXT:['Text: type the text and tap Enter, choose its direction with the buttons (optional), then tap where it goes'],JOIN:['Join: tap lines or open polylines, then Done'],CURVE:['Curve: first point','Curve: next point (Done to finish)'],ROT:['Rotate: base point','Rotate: angle in degrees (CCW)'],PLINE:['POLYLINE Specify start point','POLYLINE Specify next point or [Close/Length/Angle/Undo] (Done to finish)'],POLY:['Polygon: first point','Polygon: next point (Done to close)'],CIRCLE:['CIRCLE Specify center point or [3P/2P]','CIRCLE Specify radius (type it, or tap a point) or [Diameter]'],CIRC3:['Circle 3P: first point on the circle','Circle 3P: second point','Circle 3P: third point'],ARC:['Arc: center','Arc: radius','Arc: start angle (deg CCW from east)','Arc: end angle (deg)'],MEAS:['Distance: tap the first point','Distance: tap the second point'],MAREA:['Area: tap each corner of the shape (Done to finish)'],MANG:['Angle: tap a point on the first arm','Angle: tap the vertex (the corner)','Angle: tap a point on the second arm'],MOVE:['Move: base point','Move: destination point'],SCALE:['Scale: base point','Scale: factor (e.g. 2)'],ALIGN:['Align: source point 1','Align: destination 1','Align: source point 2','Align: destination 2'],GEOREF:['Georeference: tap point 1 on the image','Point 1 real coordinates (x,y)','Tap point 2 on the image','Point 2 real coordinates (x,y)']};
 var CR={loc:['Local (no CRS)']};
 ['WGS84','Arc 1960'].forEach(function(d){[35,36].forEach(function(z){['N','S'].forEach(function(h){CR[(d[0]=='W'?'w':'a')+z+h]=[d+' UTM '+z+h,z,h=='S'?1:0,d[0]=='W'?'w':'a']})})});
 CR.ll=['Lat/Lon WGS84'];
@@ -520,7 +520,7 @@ function rM(r){return[r.a,r.b,r.c==null?-r.b:r.c,r.d==null?r.a:r.d]}
 function r2w(r,u){var m=rM(r);return[m[0]*u[0]+m[2]*u[1]+r.t[0],m[1]*u[0]+m[3]*u[1]+r.t[1]]}
 function w2r(r,w){var m=rM(r),z0=w[0]-r.t[0],z1=w[1]-r.t[1],det=m[0]*m[3]-m[1]*m[2];return[(z0*m[3]-z1*m[2])/det,(z1*m[0]-z0*m[1])/det]}
 function say(m){$('st').textContent=m}
-function ask(){$('pr').textContent=tool=='GEOREF'?(step%2==0?'Tap control point '+(step/2+1)+' on the image. Use 2 or more points (3 or more gives a check), then press Done.':'Real coordinates of control point '+((step+1)/2)+': type E,N or tap a point.'):tool=='SCALE'&&scaMode=='d'?(step==0?'Scale by distance: tap the first known point':step==1?'Scale by distance: tap the second known point':'Type the TRUE distance between the two points, then Enter'):tool=='SCALE'&&scaMode=='c'?(step%2==0?'Scale by control points: tap point '+(step/2+1)+' on the drawing (Done when finished, at least 2)':'True position of point '+((step+1)/2)+': type E,N or tap a point'):tool?PR[tool][Math.min(step,PR[tool].length-1)]:'What would you like to do?';var ip=$('in');if(tool=='CIRCLE'&&step>=1&&!dyn)ip.placeholder=circD?'Type the diameter, then Enter (or click)':'Type the radius, then Enter (or click)';else if(/radius|diameter/i.test(ip.placeholder||'')&&!dyn)ip.placeholder=PH}
+function ask(){$('pr').textContent=tool=='GEOREF'?(step%2==0?'Tap control point '+(step/2+1)+' on the image. Use 2 or more points (3 or more gives a best fit), then press Done.':'Real coordinates of control point '+((step+1)/2)+': type E,N or tap a point.'):tool?PR[tool][Math.min(step,PR[tool].length-1)]:'What would you like to do?';var ip=$('in');if(tool=='CIRCLE'&&step>=1&&!dyn)ip.placeholder=circD?'Type the diameter, then Enter (or click)':'Type the radius, then Enter (or click)';else if(/radius|diameter/i.test(ip.placeholder||'')&&!dyn)ip.placeholder=PH}
 function setTool(t){resetIn();tool=t;step=0;tmp=[];jl=[];vh=null;wc=null;lockAng=null;dyn='';circD=0;dimS=null;txa=null;txAsk=0;txNew=-1;exI=-1;offi=-1;gp=[];var b=document.querySelectorAll('[data-t]');for(var i=0;i<b.length;i++)b[i].className=b[i].getAttribute('data-t')==t?'on':'';ask();$('tb').textContent=(t&&document.querySelector('#tools [data-t="'+t+'"]')?document.querySelector('#tools [data-t="'+t+'"]').textContent.slice(1):'Tools')+' \u25BE';$('tb').className=t?'on':'';draw();if(deskOn)rbMark()}
 function parse(s){
 var m0=/^(@?)(-?[\d.]+)[\s;]+(-?[\d.]+)$/.exec(s.trim());if(m0)s=m0[1]+m0[2]+','+m0[3];
@@ -659,16 +659,8 @@ else if(tool=='MOVE'){
 if(!pt){say('Needs a point.');return}
 if(step==0){tmp=[pt];step=1}else{applyXf([1,0],[pt[0]-tmp[0][0],pt[1]-tmp[0][1]]);setTool(null);save();draw();say('Moved.');return}}
 else if(tool=='SCALE'){
-if(scaMode=='d'){
-if(step<2){if(!pt){say('Tap a point on the drawing (or type its E,N).');return}tmp.push(pt);step=tmp.length;
-if(step==2){if(!(dist(tmp[0],tmp[1])>0)){say('The two points must be different.');tmp=[];step=0;ask();return}say('The drawing measures '+fL(dist(tmp[0],tmp[1]))+' between these points. Type the true distance and press Enter.')}else say('Now tap the second point.')}
-else{if(!(num>0)){say('Type the true distance between the two points, e.g. 25.40');return}var md=dist(tmp[0],tmp[1]),sf=num*LFA()/md;b=tmp[0];applyXf([sf,0],[b[0]-sf*b[0],b[1]-sf*b[1]]);setTool(null);save();draw();say('Scaled by '+sf.toFixed(6)+' about the first point. Measured '+fL(md)+', true '+fL(num*LFA())+'.');return}}
-else if(scaMode=='c'){
-if(!pt){say('Tap a point on the drawing (or type E,N).');return}tmp.push(pt);step=tmp.length;
-if(tmp.length%2==0){var pn=tmp.length/2;say('Pair '+pn+' saved. Tap the next point on the drawing to add pair '+(pn+1)+', or press Done to scale'+(pn<2?' (at least 2 pairs needed).':'.'))}}
-else{
 if(step==0){if(!pt){say('Needs a base point.');return}tmp=[pt];step=1}
-else{if(!(num>0)){say('Type a scale factor, e.g. 2');return}b=tmp[0];applyXf([num,0],[b[0]-num*b[0],b[1]-num*b[1]]);setTool(null);save();draw();say('Scaled by '+num);return}}}
+else{if(!(num>0)){say('Type a scale factor, e.g. 2');return}b=tmp[0];applyXf([num,0],[b[0]-num*b[0],b[1]-num*b[1]]);setTool(null);save();draw();say('Scaled by '+num);return}}
 else if(tool=='VMOVE'){if(!vh||!pt){say('Tap a vertex first, then give the new position.');return}vset(vh,pt);vh=null;last=pt;save();draw();say('Vertex moved.');return}
 else if(tool=='ROT'){
 if(step==0){if(!pt){say('Needs a base point.');return}tmp=[pt];step=1}
@@ -679,19 +671,11 @@ gp.push(pt);tmp.push(tool=='GEOREF'&&tmp.length%2==0?w2r(tgt(),pt):pt);step=tmp.
 if(tool=='ALIGN'&&tmp.length==4){var q=sim(tmp[0],tmp[1],tmp[2],tmp[3]);
 if(!q){say('The two points must be different.');setTool(tool);return}
 applyXf(q.M,q.T);setTool(null);save();draw();say('Aligned.');return}
-if(tool=='GEOREF'&&tmp.length%2==0){var gn=tmp.length/2;say('Control point '+gn+' saved. Tap another point on the image to add point '+(gn+1)+', or press Done to apply with '+gn+' points'+(gn<3?' (3 or more gives a better fit).':'.'))}}
+if(tool=='GEOREF'&&tmp.length%2==0){var gn=tmp.length/2;say('Control point '+gn+' saved. Tap another point on the image to add point '+(gn+1)+', or press Done to apply with '+gn+' points'+(gn<3?' (2 points fit scale, rotation and shift; 3 or more also check the fit and allow stretch).':'.'))}}
 if(tool=='LINE'||tool=='PLINE'||tool=='POLY'||tool=='CURVE')lockAng=null;
-if(last&&tool!='MEAS'&&tool!='MAREA'&&tool!='MANG'&&tool!='SCALE'&&tool!='GEOREF'&&tool!='ALIGN')say((tool=='POINT'?'Point '+ents[ents.length-1].n+' at ':'Last point: ')+fc(last[1])+' N, '+fc(last[0])+' E'+(SK?'  (snapped to '+SK+')':''));
+if(last&&tool!='MEAS'&&tool!='MAREA'&&tool!='MANG')say((tool=='POINT'?'Point '+ents[ents.length-1].n+' at ':'Last point: ')+fc(last[1])+' N, '+fc(last[0])+' E'+(SK?'  (snapped to '+SK+')':''));
 ask();save();draw()}
-var scaMode='f';
-function scaFit(){var n=tmp.length>>1;if(tool!='SCALE'||scaMode!='c'||n<2){say('Give at least 2 control points: tap a point on the drawing, then type or tap its true position.');return}
-var Us=[],Ws=[],uc=[0,0],wc=[0,0],i;for(i=0;i<n;i++){Us.push(tmp[2*i]);Ws.push(tmp[2*i+1]);uc[0]+=tmp[2*i][0]/n;uc[1]+=tmp[2*i][1]/n;wc[0]+=tmp[2*i+1][0]/n;wc[1]+=tmp[2*i+1][1]/n}
-var su=0,sw=0;for(i=0;i<n;i++){su+=Math.pow(dist(Us[i],uc),2);sw+=Math.pow(dist(Ws[i],wc),2)}
-if(!(su>0)||!(sw>0)){say('The control points must be at different positions.');return}
-var f=Math.sqrt(sw/su),sq=0,mx=0;for(i=0;i<n;i++){var er=Math.abs(f*dist(Us[i],uc)-dist(Ws[i],wc));sq+=er*er;if(er>mx)mx=er}
-applyXf([f,0],[uc[0]-f*uc[0],uc[1]-f*uc[1]]);setTool(null);save();draw();
-say('Scaled by '+f.toFixed(6)+' about the centre of your '+n+' points. Misfit in distance from the centre: RMS '+fL(Math.sqrt(sq/n))+', largest '+fL(mx)+'. This changes scale only; use Align or Georeference to also move and rotate.')}
-var geoMode='sim';
+var geoMode='aff';
 function geoFit(){var n=tmp.length>>1,Us=[],Ws=[],i;if(tool!='GEOREF'||n<2){say('Add at least 2 control points: tap a point on the image, then give its real coordinates (3 or more is better).');return}
 for(i=0;i<n;i++){Us.push(tmp[2*i]);Ws.push(tmp[2*i+1])}
 var R=tgt(),uc=[0,0],wc=[0,0];Us.forEach(function(u){uc[0]+=u[0]/n;uc[1]+=u[1]/n});Ws.forEach(function(w){wc[0]+=w[0]/n;wc[1]+=w[1]/n});
@@ -728,7 +712,7 @@ function imgFeatures(r,wp){
 var u=w2r(r,wp),px=u[0],py=-u[1],iw=r.img.width,ih=r.img.height;
 if(!iw||px<-30||px>iw+30||py<-30||py>ih+30)return[];
 var rmm=rM(r),spp=v.s*Math.sqrt(Math.abs(rmm[0]*rmm[3]-rmm[1]*rmm[2])),rad=Math.max(4,28/spp),N=Math.min(64,Math.max(24,Math.ceil(rad*2/Math.max(1,rad/22)))),sc=2*rad/N,
-key=[r.id,Math.round(wp[0]*v.s/2),Math.round(wp[1]*v.s/2),v.s.toFixed(5),r.a.toFixed(6),r.b.toFixed(6),(r.c==null?'':r.c.toFixed(6)),(r.d==null?'':r.d.toFixed(6)),r.t[0].toFixed(3),r.t[1].toFixed(3)].join('|');
+key=[r.id,Math.round(wp[0]*v.s/2),Math.round(wp[1]*v.s/2),v.s.toFixed(5),r.a.toFixed(6),r.b.toFixed(6),r.t[0].toFixed(3),r.t[1].toFixed(3)].join('|');
 if(key==imKey)return imRes;imKey=key;imRes=[];
 var sx=px-rad,sy=py-rad,sw=2*rad;
 if(!imCv)imCv=document.createElement('canvas');imCv.width=N;imCv.height=N;var g=imCv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);g.imageSmoothingEnabled=rad/N>=1;
@@ -953,11 +937,11 @@ ents.forEach(function(e){var L=layers[e.l];if(e.t!='T'||!L||!L.on)return;if(!has
 plots().forEach(function(P){P.pts.forEach(function(q){if(!has(q))out.push({n:'STN'+(out.length+1),p:q})})});out.sort(function(a,b){return ncmp(a.n,b.n)});return out}
 function stnOf(q,list){for(var i=0;i<list.length;i++)if(Math.abs(list[i].p[0]-q[0])<0.002&&Math.abs(list[i].p[1]-q[1])<0.002)return list[i].n;return '?'}
 function area2(P){var n=P.length,x0=P[0][0],y0=P[0][1],t=0,i;for(i=0;i<n;i++){var a=P[i],b=P[(i+1)%n];t+=(a[0]-x0)*(b[1]-y0)-(b[0]-x0)*(a[1]-y0)}return Math.abs(t)}
-function abstractPages(){var PLs=plots(),ST=stations(),LH=$('pp').value=='lh';if(!ST.length)return[];
+function abstractPages(opt){opt=opt||{};var PLs=plots(),ST=stations(),LH=$('pp').value=='lh';if(!ST.length)return[];
 var mm=150/25.4,cw=Math.round(595*150/72),ch=Math.round(842*150/72),pages=[],ctxs=[],cvx,g,y,top,bm=UL[U.b][1],un={m:'metres',ft:'feet',usft:'US survey feet'}[U.b],bot=ch-(LH?30:18)*mm,rh=6.2*mm,X0=20*mm,gap=12*mm,W3=[22,34,34].map(function(x){return x*mm}),W5=[22,34,34,34,34].map(function(x){return x*mm});
 function nf(v){return v.toFixed(CD)}
 function newPage(){cvx=document.createElement('canvas');cvx.width=cw;cvx.height=ch;g=cvx.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);if(LH)lhBg(g,cw,ch);pages.push(cvx);ctxs.push(g);y=(LH?38:16)*mm;
-g.fillStyle='#000';g.textBaseline='alphabetic';g.textAlign='center';g.font='bold '+5.4*mm+'px sans-serif';g.fillText('ABSTRACT AND AREA COMPUTATION',cw/2,y);y+=6*mm;
+g.fillStyle='#000';g.textBaseline='alphabetic';g.textAlign='center';g.font='bold '+5.4*mm+'px sans-serif';g.fillText((opt.mode=='area'?'AREA COMPUTATION':'ABSTRACT AND AREA COMPUTATION'),cw/2,y);y+=6*mm;
 var sub=$('mst').value.trim()||$('mt').value.trim();if(sub){g.font=3.6*mm+'px sans-serif';g.fillText(fit2(g,sub,cw-36*mm),cw/2,y);y+=5*mm}
 g.font=2.7*mm+'px sans-serif';g.fillText(fit2(g,'Coordinate system: '+(CR[$('pc').value]?CR[$('pc').value][0]:'Local (no CRS)')+'   |   Coordinates in '+un+'   |   '+new Date().toLocaleDateString(),cw-36*mm),cw/2,y);y+=8*mm;g.textAlign='left';top=y}
 function drawRows(cwid,rows){var yy=y;g.strokeStyle='#000';g.lineWidth=Math.max(1,.25*mm);
@@ -970,7 +954,7 @@ while(first||i<body.length){var cap=Math.floor((bot-y)/rh)-hn;if(cap<1){newPage(
 var chunk=body.slice(i,i+cap);drawRows(cwid,hd.concat(chunk));i+=chunk.length;first=false;if(i<body.length)newPage()}
 y+=gap}
 newPage();
-place(W3,[[{t:'ABSTRACT',a:'c',b:1,s:3}],[{t:'STN',b:1},{t:'NORTHINGS',b:1},{t:'EASTINGS',b:1}]].concat(ST.map(function(t){return[{t:t.n},{t:nf(t.p[1]),a:'r'},{t:nf(t.p[0]),a:'r'}]})),2);
+if(opt.mode!='area')place(W3,[[{t:'ABSTRACT',a:'c',b:1,s:3}],[{t:'STN',b:1},{t:'NORTHINGS',b:1},{t:'EASTINGS',b:1}]].concat(ST.map(function(t){return[{t:t.n},{t:nf(t.p[1]),a:'r'},{t:nf(t.p[0]),a:'r'}]})),2);
 PLs.forEach(function(P){var n=P.pts.length,rows=[[{t:'AREA '+P.name.toUpperCase(),a:'c',b:1,s:3},{t:''},{t:''}],[{t:'STN',b:1},{t:'NORTHINGS',b:1},{t:'EASTINGS',b:1},{t:''},{t:''}]],sA=0,sB=0,i;
 for(i=0;i<=n;i++){var q=P.pts[i%n],pq=i?P.pts[(i-1)%n]:null,row=[{t:stnOf(q,ST)},{t:nf(q[1]),a:'r'},{t:nf(q[0]),a:'r'}];
 if(pq){var A=pq[0]*q[1],B=pq[1]*q[0];sA+=A;sB+=B;row.push({t:String(Math.round(A)),a:'r'},{t:String(Math.round(B)),a:'r'})}else row.push({t:''},{t:''});rows.push(row)}
@@ -980,8 +964,8 @@ rows.push(E3.concat([{t:'2A',b:1},{t:a2.toFixed(7),a:'r',b:1}]));
 rows.push(E3.concat([{t:'Hectares',b:1},{t:(m2/1e4).toFixed(3),a:'r',b:1}]));
 rows.push(E3.concat([{t:'Acres',b:1},{t:(m2/4046.8564224).toFixed(3),a:'r',b:1}]));
 place(W5,rows,2)});
-ctxs.forEach(function(c,i){c.fillStyle='#000';c.font=2.5*mm+'px sans-serif';c.textAlign='center';c.textBaseline='alphabetic';c.fillText('Abstract, page '+(i+1)+' of '+ctxs.length,cw/2,ch-(LH?27:12.5)*mm)});
-return pages.map(function(c){return{u:c.toDataURL('image/jpeg',.9),w:c.width,h:c.height,pw:595,ph:842}})}
+ctxs.forEach(function(c,i){if(opt.foot){opt.foot(c,i,ctxs.length,cw,ch,mm);return}c.fillStyle='#000';c.font=2.5*mm+'px sans-serif';c.textAlign='center';c.textBaseline='alphabetic';c.fillText('Abstract, page '+(i+1)+' of '+ctxs.length,cw/2,ch-(LH?27:12.5)*mm)});
+return opt.raw?pages:pages.map(function(c){return{u:c.toDataURL('image/jpeg',.9),w:c.width,h:c.height,pw:595,ph:842}})}
 var DST=[["Abim","Labwor","Moroto",1100,0.999827,0.99971,0.999537],["Adjumani","West Moyo","Arua",650,0.999898,0.99968,0.999578],["Agago","Agago","Gulu",1050,0.999835,0.9997,0.999535],["Alebtong","Moroto","Lira",1080,0.99983,0.99969,0.99952],["Amolatar","Kioga","Lira",1040,0.999837,0.99965,0.999487],["Amudat","Pokot","Moroto",1280,0.999799,0.99988,0.999679],["Amuria","Amuria","Soroti",1070,0.999832,0.99975,0.999582],["Amuru","Kilak","Gulu",850,0.999867,0.99962,0.999487],["Apac","Maruzi","Lira",1030,0.999838,0.99963,0.999468],["Arua","Ayivu","Arua",1180,0.999815,0.999605,0.99942],["Arua","Vurra","Arua",1180,0.999815,0.999605,0.99942],["Budaka","Budaka","Tororo",1100,0.999827,0.99982,0.999647],["Bududa","Manjiya","Mbale",1600,0.999749,0.99986,0.999609],["Bugiri","Bukooli","Jinja",1160,0.999818,0.99978,0.999598],["Buhweju","Buhweju","Mbarara",1550,0.999757,0.999615,0.999372],["Buikwe","Kyaggwe","Mukono",1210,0.99981,0.999635,0.999445],["Bukedea","Bukedea","Soroti",1070,0.999832,0.9998,0.999632],["Bukomansimbi","Buddu","Masaka",1220,0.999808,0.99961,0.999418],["Bukwo","Kongasis","Mbale",2200,0.999655,0.99991,0.999565],["Bulambuli","Bulegeni","Mbale",1500,0.999765,0.99985,0.999615],["Buliisa","Bujenje","Masindi",700,0.99989,0.99966,0.99955],["Bundibugyo","Bwamba","Kabarole (Fort Portal)",900,0.999859,0.99975,0.999609],["Bunyangabu","Bunyangabu","Kabarole (Fort Portal)",1450,0.999772,0.99961,0.999382],["Bushenyi","Igara","Mbarara",1500,0.999765,0.999615,0.99938],["Busia","Samia-Bugwe","Tororo",1170,0.999816,0.99985,0.999666],["Butambala","Butambala","Mpigi",1180,0.999815,0.99961,0.999425],["Butaleja","Bunyole","Tororo",1080,0.99983,0.99981,0.99964],["Buvuma","Buvuma","Mukono",1150,0.99982,0.99967,0.99949],["Buyende","Bugabula","Jinja",1070,0.999832,0.99968,0.999512],["Dokolo","Dokolo","Lira",1060,0.999834,0.9997,0.999534],["Gomba","Gomba","Mpigi",1210,0.99981,0.999608,0.999418],["Gulu","Aswa","Gulu",1100,0.999827,0.99961,0.999437],["Hoima","Bugahya","Masindi",1050,0.999835,0.999625,0.99946],["Ibanda","Ibanda","Mbarara",1330,0.999791,0.999612,0.999403],["Iganga","Kigulu","Jinja",1130,0.999823,0.99972,0.999543],["Isingiro","Isingiro","Mbarara",1360,0.999787,0.999615,0.999402],["Jinja","Butembe","Jinja",1180,0.999815,0.99968,0.999495],["Kaabong","Dodoth","Moroto",1350,0.999788,0.9998,0.999588],["Kabale","Ndorwa","Kabale",2000,0.999686,0.999602,0.999288],["Kabarole","Burahya","Kabarole (Fort Portal)",1520,0.999761,0.99961,0.999371],["Kaberamaido","Kaberamaido","Soroti",1050,0.999835,0.99971,0.999545],["Kagadi","Buyaga","Kibaale",1250,0.999804,0.99962,0.999424],["Kakumiro","Bugangaizi","Kibaale",1230,0.999807,0.999615,0.999422],["Kalaki","Kalaki","Soroti",1050,0.999835,0.999715,0.99955],["Kalangala","Kalangala","Masaka",1140,0.999821,0.99962,0.999441],["Kalungu","Buddu","Masaka",1200,0.999812,0.99961,0.999422],["Kaliro","Bulamogi","Jinja",1090,0.999829,0.99971,0.999539],["Kampala","Kyadondo Kampala Central","Kampala",1200,0.999812,0.999615,0.999427],["Kampala","Kyadondo Kampala Kawempe","Kampala",1200,0.999812,0.999615,0.999427],["Kampala","Kyadondo Kampala Makindye","Kampala",1200,0.999812,0.999615,0.999427],["Kampala","Kyadondo Kampala Nakawa","Kampala",1200,0.999812,0.999615,0.999427],["Kampala","Kyadondo Kampala Rubaga","Kampala",1200,0.999812,0.999615,0.999427],["Kamuli","Bugabula","Jinja",1100,0.999827,0.99968,0.999507],["Kamwenge","Kibale","Kabarole (Fort Portal)",1260,0.999802,0.99961,0.999412],["Kanungu","Kinkiizi","Rukungiri",1400,0.99978,0.99962,0.9994],["Kapchorwa","Tingey","Mbale",1800,0.999717,0.99988,0.999597],["Kapelebyong","Kapelebyong","Soroti",1060,0.999834,0.99976,0.999594],["Karenga","Dodoth","Moroto",1200,0.999812,0.99978,0.999592],["Kassanda","Singo","Mityana",1200,0.999812,0.99961,0.999422],["Kasese","Bukonzo","Kabarole (Fort Portal)",1100,0.999827,0.99964,0.999467],["Kasese","Busongora","Kabarole (Fort Portal)",1100,0.999827,0.99964,0.999467],["Katakwi","Usuk","Soroti",1080,0.99983,0.99977,0.9996],["Kayunga","Bugerere","Mukono",1120,0.999824,0.999645,0.999469],["Kazo","Kazo","Mbarara",1280,0.999799,0.99961,0.999409],["Kibaale","Buyaga","Kibaale",1200,0.999812,0.999615,0.999427],["Kiboga","Singo","Mityana",1220,0.999808,0.99961,0.999418],["Kibuku","Kibuku","Tororo",1080,0.99983,0.99981,0.99964],["Kikuube","Buhaguzi","Masindi",1090,0.999829,0.99963,0.999459],["Kiruhura","Nyabushozi","Mbarara",1300,0.999796,0.99961,0.999406],["Kiryandongo","Kibanda","Masindi",1080,0.99983,0.99963,0.99946],["Kisoro","Bufumbira","Kabale",1900,0.999702,0.99962,0.999322],["Kitagwenda","Kitagwenda","Kabarole (Fort Portal)",1200,0.999812,0.99961,0.999422],["Kitgum","Chua","Gulu",1100,0.999827,0.99968,0.999507],["Koboko","Koboko","Arua",1210,0.99981,0.999602,0.999412],["Kole","Kole","Lira",1050,0.999835,0.99966,0.999495],["Kotido","Jie","Moroto",1230,0.999807,0.99982,0.999627],["Kumi","Kumi","Soroti",1080,0.99983,0.99978,0.99961],["Kwania","Kwania","Lira",1040,0.999837,0.99965,0.999487],["Kween","Kween","Mbale",1750,0.999725,0.99989,0.999615],["Kyankwanzi","Singo","Mityana",1220,0.999808,0.99961,0.999418],["Kyegegwa","Kyaka","Kabarole (Fort Portal)",1320,0.999793,0.99961,0.999403],["Kyenjojo","Mwenge","Kabarole (Fort Portal)",1350,0.999788,0.99961,0.999398],["Kyotera","Kooki","Masaka",1180,0.999815,0.99961,0.999425],["Lamwo","Lamwo","Gulu",1000,0.999843,0.99965,0.999493],["Lira","Erute","Lira",1080,0.99983,0.99967,0.9995],["Luuka","Luuka","Jinja",1120,0.999824,0.99971,0.999534],["Luwero","Bulemeezi","Bukalasa (Luwero)",1150,0.99982,0.999615,0.999435],["Lwengo","Buddu","Masaka",1280,0.999799,0.999605,0.999404],["Lyantonde","Kabula","Masaka",1350,0.999788,0.999605,0.999393],["Madi-Okollo","Madi","Arua",800,0.999874,0.99961,0.999484],["Manafwa","Manafwa","Mbale",1300,0.999796,0.99985,0.999646],["Maracha","Maracha","Arua",1200,0.999812,0.999602,0.999414],["Masaka","Buddu","Masaka",1250,0.999804,0.999605,0.999409],["Masindi","Buruli","Masindi",1100,0.999827,0.999625,0.999452],["Mayuge","Bunya","Jinja",1150,0.99982,0.99974,0.99956],["Mbale","Bungokho","Mbale",1140,0.999821,0.99981,0.999631],["Mityana","Busujju","Mityana",1200,0.999812,0.99961,0.999422],["Mityana","Singo","Mityana",1200,0.999812,0.99961,0.999422],["Mitooma","Ruhinda","Mbarara",1500,0.999765,0.999615,0.99938],["Moroto","Matheniko","Moroto",1380,0.999783,0.99988,0.999663],["Moroto","Tepeth","Moroto",1380,0.999783,0.99988,0.999663],["Moyo","West Moyo","Arua",700,0.99989,0.99966,0.99955],["Mpigi","Mawokota","Mpigi",1200,0.999812,0.999612,0.999424],["Mubende","Buwekula","Mityana",1300,0.999796,0.99961,0.999406],["Mukono","Kyaggwe","Mukono",1200,0.999812,0.99963,0.999442],["Nabilatuk","Pian","Moroto",1200,0.999812,0.99986,0.999672],["Nakapiripirit","Pian","Moroto",1250,0.999804,0.99987,0.999674],["Nakaseke","Bulemeezi","Bukalasa (Luwero)",1180,0.999815,0.999612,0.999427],["Nakasongola","Buruli","Bukalasa (Luwero)",1080,0.99983,0.99962,0.99945],["Namayingo","Bukooli","Jinja",1150,0.99982,0.9998,0.99962],["Namisindwa","Namisindwa","Mbale",1400,0.99978,0.99986,0.99964],["Namutumba","Busiki","Jinja",1100,0.999827,0.99975,0.999577],["Napak","Bokora","Moroto",1200,0.999812,0.99983,0.999642],["Nebbi","Padyere","Arua",1000,0.999843,0.99961,0.999453],["Ngora","Ngora","Soroti",1060,0.999834,0.99977,0.999604],["Ntoroko","Ntoroko","Kabarole (Fort Portal)",700,0.99989,0.9997,0.99959],["Ntungamo","Kajara","Mbarara",1500,0.999765,0.99961,0.999375],["Ntungamo","Ruhaama","Mbarara",1500,0.999765,0.99961,0.999375],["Nwoya","Nwoya","Gulu",950,0.999851,0.999615,0.999466],["Obongi","Obongi","Arua",650,0.999898,0.99964,0.999538],["Omoro","Omoro","Gulu",1080,0.99983,0.99963,0.99946],["Otuke","Otuke","Lira",1080,0.99983,0.99971,0.99954],["Oyam","Oyam","Lira",1060,0.999834,0.99964,0.999474],["Pader","Aruu","Gulu",1080,0.99983,0.99966,0.99949],["Pakwach","Jonam","Arua",750,0.999882,0.999615,0.999497],["Pallisa","Pallisa","Tororo",1080,0.99983,0.9998,0.99963],["Rakai","Kooki","Masaka",1220,0.999808,0.999605,0.999413],["Rubanda","Rubanda","Kabale",1980,0.999689,0.999605,0.999294],["Rubirizi","Bunyaruguru","Mbarara",1300,0.999796,0.99962,0.999416],["Rukiga","Rukiga","Kabale",1800,0.999717,0.999605,0.999322],["Rukungiri","Rujumbura","Rukungiri",1350,0.999788,0.999615,0.999403],["Sembabule","Mawogola","Masaka",1240,0.999805,0.999605,0.99941],["Serere","Serere","Soroti",1040,0.999837,0.99973,0.999567],["Sheema","Sheema","Mbarara",1450,0.999772,0.999612,0.999384],["Sironko","Sironko","Mbale",1230,0.999807,0.99983,0.999637],["Soroti","Soroti","Soroti",1080,0.99983,0.99974,0.99957],["Terego","Terego","Arua",1150,0.99982,0.999605,0.999425],["Tororo","Tororo","Tororo",1150,0.99982,0.99984,0.99966],["Tororo","West Budama","Tororo",1150,0.99982,0.99984,0.99966],["Wakiso","Busiro","Wakiso (Busiro)",1220,0.999808,0.999612,0.99942],["Wakiso","Kyadondo","Wakiso (Kyadondo)",1220,0.999808,0.999612,0.99942],["Yumbe","Aringa","Arua",1020,0.99984,0.99961,0.99945],["Zombo","Okoro","Arua",1420,0.999777,0.999605,0.999382]];
 var JDEF={instr:'Top con total station',stype:'subdivision survey under IS mutation form',surveyor:'Field Surveyor',aunit:'Hectares'},JD={},JOPT={res:1};
 function jv(k){var v=JD[k];return(v==null||String(v).trim()==='')?(JDEF[k]||''):String(v).trim()}
@@ -1026,7 +1010,86 @@ var cs=CR[$('pc').value],crsT=cs&&$('pc').value!='loc'?'on '+cs[0].replace(' UTM
 row(4).B=crsT;row(2).H=jv('blk');row(3).H=jv('road');row(4).H=jv('plot');row(5).H=jv('folio');row(6).H=jv('vol');row(7).H=jv('county');row(8).H=jv('prop');
 var ar=parseFloat(JD.area);row(9).H=isFinite(ar)&&ar>0?ar:null;row(9).I=jv('aunit');row(16).H=jv('old');row(17).H=jv('instr');row(23).H=jv('stype');row(24).H=jv('surveyor');row(26).H=jv('is');row(27).H=jv('estate');
 return{input:c,parcels:pc,nst:ST.length,npl:PA.length}}
-function exportJRJPdf(){jSay('The JRJ PDF is being prepared...')}
+var jrjCb=null;
+function dms3(deg){var t=Math.round((((deg%360)+360)%360)*3600),d=Math.floor(t/3600)%360,m=Math.floor(t%3600/60),sc=t%60;return[d,m,sc]}
+function pad2(n){return(n<10?'0':'')+n}
+function dmsTxt(a){return a[0]+'\u00b0 '+pad2(a[1])+"' "+pad2(a[2])+'"'}
+function brgOf(a,b){return Math.atan2(b.E-a.E,b.N-a.N)*180/Math.PI}
+function wrapT(g,t,mw){var w=String(t).split(' '),L=[],cur='';w.forEach(function(x){var tt=cur?cur+' '+x:x;if(g.measureText(tt).width>mw&&cur){L.push(cur);cur=x}else cur=tt});if(cur)L.push(cur);return L}
+function exportJRJPdf(){var ST=jrjStations();if(ST.length<6){jSay('The JRJ pages need at least 6 stations (2 opening checks, 2 or more traverse stations and 2 closing checks). This project has '+ST.length+'.');return}
+jSay('Preparing the JRJ PDF: drawing the index diagram first...');jrjCb=function(sp){try{buildJrjPack(ST,sp)}catch(e){jSay('Could not make the JRJ PDF: '+(e&&e.message||e))}};plot('jrj')}
+function buildJrjPack(ST,sheetPgs){
+var LH=$('pp').value=='lh',mm=150/25.4,cw=Math.round(595*150/72),ch=Math.round(842*150/72),F='"Cambria","Times New Roman",Georgia,serif',N=ST.length,res=JOPT.res?1:0,sv=jv('surveyor'),cty=jcFind(jv('county')),MFv=cty?cty[6]:1,
+top=(LH?42:20)*mm,pages=[],g,y,cs=CR[$('pc').value],crsT=cs&&$('pc').value!='loc'?cs[0].replace(' UTM ',' UTM zone '):'UTM',CDp=CD;
+function nf2(v){return v.toFixed(CDp)}
+function np(){var c=document.createElement('canvas');c.width=cw;c.height=ch;g=c.getContext('2d');if(LH)lhBg(g,cw,ch);else{g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}g.fillStyle='#000';g.strokeStyle='#000';g.textBaseline='alphabetic';pages.push({c:c,foot:1});y=top;return c}
+function T(t,x,yy,sz,al,bold,col){g.font=(bold?'bold ':'')+sz*mm+'px '+F;g.textAlign=al||'left';g.fillStyle=col||'#000';g.fillText(t,x,yy)}
+function title(t){T(t,cw/2,y,5.4,'center',1);y+=11*mm}
+function para(t,sz,gap){g.font=sz*mm+'px '+F;wrapT(g,t,cw-44*mm).forEach(function(l){T(l,22*mm,y,sz,'left');y+=sz*1.55*mm});y+=(gap||3)*mm}
+function cell(x,yy,w,h,t,al,bold,fill){if(fill){g.fillStyle=fill;g.fillRect(x,yy,w,h)}g.strokeStyle='#000';g.lineWidth=1.2;g.strokeRect(x,yy,w,h);if(t!=null&&t!==''){var sz=3.3;g.font=(bold?'bold ':'')+sz*mm+'px '+F;while(g.measureText(String(t)).width>w-2*mm&&sz>2){sz-=.2;g.font=(bold?'bold ':'')+sz*mm+'px '+F}T(String(t),al=='l'?x+1.5*mm:al=='r'?x+w-1.5*mm:x+w/2,yy+h*.68,sz,al=='l'?'left':al=='r'?'right':'center',bold)}}
+function trow(x,w,vals,h,opt){opt=opt||{};var cx=x;vals.forEach(function(v,i){cell(cx,y,w[i],h,v,(opt.al&&opt.al[i])||'c',opt.bold,opt.fill);cx+=w[i]});y+=h}
+function sum(a){return a.reduce(function(p,q){return p+q},0)}
+// ---- counts, so the table of contents can say where everything is
+var rowsA=LH?28:34,rowsF=LH?30:38,rowsT=LH?28:34,nA=Math.ceil(N/rowsA),nD=sheetPgs.length;
+var frows=[],i,legs=[];
+for(i=3;i<=N-2;i++){var tos=i==3?[1,2,4]:(i==N-2?[i-1,N-1,N]:[i-1,i+1]);frows.push({hdr:ST[i-1].n});tos.forEach(function(k,j){frows.push({at:i,to:k,ro:tos[0]})})}
+var nF=Math.max(1,Math.ceil(frows.length/rowsF));
+for(i=3;i<=N-3;i++)legs.push(i);
+var nT=Math.max(1,Math.ceil(legs.length/rowsT)),pn=1,pMut=0,pPlane=0;if(res){pMut=1;pPlane=2;pn=3}
+var pToc=pn,pJh=pn+1,pIdx=pn+2,pAbs=pn+3,pDat=pAbs+nA,pDia=pDat+1,pFld=pDia+nD,pTrv=pFld+nF,pAr=pTrv+nT;
+var items=[];if(res){items.push(['Mutation form',pMut]);items.push(['Plane page',pPlane])}
+items.push(['Table of contents',pToc],['Job History',pJh],['Index to computations',pIdx],['Abstract of coordinates',pAbs],['Datum Coordinates and Computations',pDat],['Index diagram',pDia],['Field sheets',pFld],['Traverse Computation sheet',pTrv],['Area Computation',pAr]);
+// ---- placeholders
+if(res){np();T('MUTATION FORM',cw/2,ch/2-6*mm,7,'center',1,'#c4c4c4');T('Insert the signed form here',cw/2,ch/2+4*mm,3.8,'center',0,'#b0b0b0');
+np();T('PLANE PAGE',cw/2,ch/2-6*mm,7,'center',1,'#c4c4c4');T('Insert the plan here',cw/2,ch/2+4*mm,3.8,'center',0,'#b0b0b0')}
+// ---- table of contents
+np();title('TABLE OF CONTENTS');y+=4*mm;T('ITEM',24*mm,y,3.6,'left',1);T('PAGE',cw-24*mm,y,3.6,'right',1);y+=3*mm;g.fillRect(22*mm,y,cw-44*mm,1.5);y+=11*mm;
+items.forEach(function(it,k){var lab=(k+1)+' '+it[0];T(lab,26*mm,y,3.9,'left');g.font=3.9*mm+'px '+F;var x1=26*mm+g.measureText(lab).width+3*mm,x2=cw-34*mm,xx;for(xx=x1;xx<x2;xx+=2.4*mm)g.fillRect(xx,y-.6*mm,1.2,1.5);T(String(it[1]),cw-24*mm,y,3.9,'right');y+=10*mm});
+// ---- job history
+np();title('JOB HISTORY');
+var land=[jv('blk')?'Block '+jv('blk'):'',jv('road'),jv('plot')?'Plot '+jv('plot'):''].filter(Boolean).join(', '),cn=cty?cty[1]:'',proj=(land||'the survey area')+(cn?', '+cn:''),prop=jv('prop'),ar=parseFloat(JD.area),au=jv('aunit'),m2=prop?' registered in the name of '+prop:'',
+m3=(isFinite(ar)&&ar>0)?(m2?', ':' ')+'measuring '+(+ar.toFixed(4))+' '+au.toLowerCase()+' ('+(+(au=='Acres'?ar*0.40468564224:ar/0.40468564224).toFixed(4))+' '+(au=='Acres'?'hectares':'acres')+') on the title':'',
+no=jv('is')?' (IS No. '+jv('is')+')':'';
+para('A '+jv('stype')+no+' for a piece of land at '+proj+m2+m3+', started by locating old markstones found on ground i.e '+(jv('old')||'-')+'.',3.8,4);
+para('The control for the survey was based on '+crsT+' data of underground survey station around the area.',3.8,4);
+para('A second class traverse scheme with '+jv('instr')+' was run opening at  '+ST[2].n+' and checking at '+ST[0].n+' and '+ST[1].n+' then coordinated the other markstones  and later closed at '+ST[N-3].n+' checking with '+ST[N-2].n+' and '+ST[N-1].n+'.',3.8,4);
+para('Linear and angular misclosures will be stated once the field observations are entered on the field sheets.',3.8,4);
+para('I now forward to you the completed file for your next action .',3.8,14);
+para('.........................',3.8,0);para(sv||'Field Surveyor',3.8,0);
+// ---- index to computations
+np();y+=4*mm;g.fillRect(22*mm,y-8*mm,cw-44*mm,2);title('INDEX TO COMPUTATIONS');
+para('The job was done using the '+jv('instr')+' observing horizontal distances which were corrected for the sea level and scale factor.',3.8,3);
+para('The following are the standard corrections per 1000 which were applied to the final distances.',3.8,8);
+var hh=cty?cty[3]:null,msl=cty?(cty[4]-1)*1000:null,sf=cty?(cty[5]-1)*1000:null;
+[['Height above sea level','=',cty?hh+' ('+cty[0].toUpperCase()+')':'(choose the county in the JRJ details)'],['Mean sea level correction','=',cty?msl.toFixed(4):''],['Scale factor','=',cty?sf.toFixed(4):''],['Combined correction','=',cty?(msl+sf).toFixed(4):''],['Multiplication Factor MF','=',cty?MFv.toFixed(6):'']].forEach(function(r){T(r[0],26*mm,y,3.8,'left');T(r[1],98*mm,y,3.8,'center');T(r[2],118*mm,y,3.8,'left');y+=12*mm});
+y+=4*mm;T('Note:',22*mm,y,3.8,'left');y+=7*mm;para('All the other corrections were made automatically done by the total station and the recorded distances are truly horizontal.',3.8,10);g.fillRect(22*mm,y,cw-44*mm,2);
+// ---- abstract of results
+for(var pa=0;pa<nA;pa++){np();var rows=ST.slice(pa*rowsA,pa*rowsA+rowsA),wA=[30*mm,48*mm,48*mm],x0=(cw-sum(wA))/2;title('ABSTRACT OF RESULTS');trow(x0,wA,['Stn','Northings','Eastings'],7*mm,{bold:1,fill:'#e6ecf5'});rows.forEach(function(t){trow(x0,wA,[t.n,nf2(t.N),nf2(t.E)],6.2*mm)})}
+// ---- datum coordinates and computations
+np();T('DATUM COORDINATES AND COMPUTATIONS',22*mm,y,4.6,'left',1);y+=9*mm;
+var w4=[24*mm,38*mm,38*mm,22*mm],ctl=[1,2,3,N-2,N-1,N];trow(22*mm,w4,['Stn','Northings','Eastings',''],6.5*mm,{bold:1,fill:'#e6ecf5'});ctl.forEach(function(k){var t=ST[k-1];trow(22*mm,w4,[t.n,nf2(t.N),nf2(t.E),crsT.indexOf('UTM')>=0?'UTM':crsT],6.2*mm)});y+=10*mm;
+function block(name,pairs){var w7=[18*mm,28*mm,28*mm,17*mm,17*mm,34*mm,18*mm];T(name,22*mm+sum(w7)/2,y,3.8,'center',1);y+=4*mm;pairs.forEach(function(pr){var a=ST[pr[0]-1],b=ST[pr[1]-1],dN=a.N-b.N,dE=a.E-b.E,br=dmsTxt(dms3(Math.atan2(dE,dN)*180/Math.PI)),dist=Math.sqrt(dN*dN+dE*dE);
+trow(22*mm,w7,[a.n,nf2(a.N),nf2(a.E),'\u00b1\u0394N','\u00b1\u0394E','BEARING','DIST'],6.2*mm,{bold:0});trow(22*mm,w7,[b.n,nf2(b.N),nf2(b.E),dN.toFixed(3),dE.toFixed(3),br,dist.toFixed(3)],6.2*mm);y+=3*mm});y+=6*mm}
+block('OPENING',[[1,3],[2,3]]);block('CLOSING',[[N-1,N-2],[N,N-2]]);
+// ---- index diagram (your map sheet, where the table of contents says it belongs)
+var diaIx=pages.length;sheetPgs.forEach(function(q){pages.push({img:q})});
+// ---- field sheets
+for(var pf=0;pf<nF;pf++){np();title('FIELD SHEETS');if(pf==0)para('Directions and distances computed from the final coordinates (no field observations). Ground distance = grid distance divided by MF ('+MFv.toFixed(6)+').',3.3,3);
+var wF=[22*mm,22*mm,38*mm,38*mm,30*mm,30*mm];trow(22*mm,wF,['At','To','Bearing','Angle from RO','Grid dist','Ground dist'],6.5*mm,{bold:1,fill:'#e6ecf5'});
+frows.slice(pf*rowsF,pf*rowsF+rowsF).forEach(function(r){if(r.hdr){trow(22*mm,wF,['AT '+r.hdr,'','','','',''],6*mm,{bold:1,fill:'#f2f2f2'});return}var a=ST[r.at-1],b=ST[r.to-1],ro=ST[r.ro-1],br=brgOf(a,b),ba=brgOf(a,ro),d=Math.sqrt((b.N-a.N)*(b.N-a.N)+(b.E-a.E)*(b.E-a.E));
+trow(22*mm,wF,['',b.n,dmsTxt(dms3(br)),dmsTxt(dms3(br-ba)),d.toFixed(3),(d/MFv).toFixed(3)],6*mm)})}
+// ---- traverse computation sheet
+for(var pt=0;pt<nT;pt++){np();title('TRAVERSE COMPUTATION SHEET');if(pt==0){para('From opening station '+ST[2].n+' to closing station '+ST[N-3].n+'. Computed from the final coordinates.',3.3,3)}
+var wT=[16*mm,32*mm,22*mm,22*mm,22*mm,16*mm,27*mm,27*mm];trow(14*mm,wT,['Stn','Bearing','Distance','\u00b1\u0394N','\u00b1\u0394E','To','Northings','Eastings'],6.5*mm,{bold:1,fill:'#e6ecf5'});
+var tl=0;legs.slice(pt*rowsT,pt*rowsT+rowsT).forEach(function(k){var a=ST[k-1],b=ST[k],dN=b.N-a.N,dE=b.E-a.E,d=Math.sqrt(dN*dN+dE*dE);trow(14*mm,wT,[a.n,dmsTxt(dms3(Math.atan2(dE,dN)*180/Math.PI)),d.toFixed(3),dN.toFixed(3),dE.toFixed(3),b.n,nf2(b.N),nf2(b.E)],6*mm)});
+if(pt==nT-1){y+=5*mm;var tot=0;legs.forEach(function(k){var a=ST[k-1],b=ST[k];tot+=Math.sqrt((b.N-a.N)*(b.N-a.N)+(b.E-a.E)*(b.E-a.E))});T('Total length of the traverse: '+tot.toFixed(3)+' m',22*mm,y,3.6,'left',1)}}
+// ---- area computation
+var AP=abstractPages({mode:'area',raw:true,foot:function(){}});AP.forEach(function(c){pages.push({c:c,foot:1})});
+// ---- footers and output
+var out=[];pages.forEach(function(e,k){var n=k+1;if(e.img){out.push(e.img);return}var c=e.c,g2=c.getContext('2d');if(e.foot){g2.fillStyle='#000';g2.textBaseline='alphabetic';g2.font=3*mm+'px '+F;g2.textAlign='left';g2.fillText('Prepared by '+(sv||''),22*mm,ch-(LH?24:12)*mm);g2.textAlign='right';g2.fillText('Page '+n,cw-22*mm,ch-(LH?24:12)*mm)}
+out.push({u:c.toDataURL('image/jpeg',.92),w:c.width,h:c.height,pw:595,ph:842})});
+var blob=mkpdf(out);save2(jrjFileName().replace(/\.xlsx$/,'.pdf'),blob);jSay('JRJ PDF saved: '+out.length+' pages. The index diagram is page '+pDia+', as the table of contents says.')}
+
 function exportJRJExcel(){var C=jrjCells();if(C.nst>600){jSay('The JRJ workbook takes at most 600 stations. This project has '+C.nst+'.');return}if(!C.nst){jSay('There are no stations yet. Draw or import points first.');return}
 jSay('Preparing the JRJ workbook...');getTemplate().then(function(buf){var z=zRead(buf),p1=zSheet(z,'INPUT'),p2=zSheet(z,'PARCELS'),enc=new TextEncoder(),r={};
 r[p1]=enc.encode(patchSheet(zText(z,p1),C.input));jSay('Adding the parcels...');r[p2]=enc.encode(patchSheet(zText(z,p2),C.parcels));
@@ -1116,11 +1179,11 @@ if(e.k=='line'){ctx.strokeStyle=e.c;ctx.lineWidth=.9*mm;ctx.beginPath();ctx.move
 else if(e.k=='patch'){var px0=lx+pd,py0=cy-2*mm;ctx.fillStyle='#fff';ctx.fillRect(px0,py0,sw,4*mm);if(e.st)hatchRect(e.st,e.c||'#000',px0,py0,sw,4*mm);else if(e.c){ctx.save();ctx.globalAlpha=.55;ctx.fillStyle=e.c;ctx.fillRect(px0,py0,sw,4*mm);ctx.restore()}ctx.strokeStyle='#000';ctx.lineWidth=Math.max(1,.25*mm);ctx.strokeRect(px0,py0,sw,4*mm)}
 else if(e.k=='sym')legSym(e.s,lx+pd+sw/2,cy,1.7*mm);
 ctx.fillStyle='#000';ctx.font=f2+'px sans-serif';ctx.fillText(fit(e.t.toUpperCase(),lx+lw-pd-tx),tx,yy)})}
-var outC=Ly.k=='lh'?lhCanvas(cv,mm):cv,pgs=[];if(kind!='png'){pgs.push({u:outC.toDataURL('image/jpeg',.9),w:outC.width,h:outC.height,pw:Ly.k=='lh'?595:Ly.pw,ph:Ly.k=='lh'?842:Ly.ph});if($('abx').checked)abstractPages().forEach(function(q){pgs.push(q)})}
+var outC=Ly.k=='lh'?lhCanvas(cv,mm):cv,pgs=[];if(kind!='png'){pgs.push({u:outC.toDataURL('image/jpeg',.9),w:outC.width,h:outC.height,pw:Ly.k=='lh'?595:Ly.pw,ph:Ly.k=='lh'?842:Ly.ph});if(kind!='jrj'&&$('abx').checked)abstractPages().forEach(function(q){pgs.push(q)})}
 var out2=kind=='pdf'?mkpdf(pgs):null;
 function rest(){if(th0)R.setAttribute('data-theme',th0);else R.removeAttribute('data-theme');PL=0;W=o.W;H=o.H;DPR=o.D;v.s=o.s;v.x=o.x;v.y=o.y;tool=o.tool;tmp=o.tmp;hv=o.hv;sel=o.sel;jl=o.jl;vh=o.vh;SN.h=o.h;SN.x=o.cx;resize()}
 function fin(b){rest();if(b)save2('map-1-'+N+(kind=='pdf'?'.pdf':'.png'),b);say('Plotted at 1:'+N+' on '+PN[Ly.k]+'.')}
-if(kind=='pdf')fin(out2);else if(kind=='prev'){fin(null);showPrev(pgs.map(function(q){return q.u}))}else outC.toBlob(function(b){fin(b)})}
+if(kind=='pdf')fin(out2);else if(kind=='prev'){fin(null);showPrev(pgs.map(function(q){return q.u}))}else if(kind=='jrj'){fin(null);var jcb=jrjCb;jrjCb=null;if(jcb)jcb(pgs)}else outC.toBlob(function(b){fin(b)})}
 
 var NM={L:'line',P:'polyline',S:'curve',C:'circle',A:'arc',T:'point',X:'text',D:'length label',N:'plot label'};
 function selSummary(L){if(!L.length)return 'Nothing selected.';var cnt={},len=0,ar=0,k;
@@ -1378,11 +1441,10 @@ ann:[['t','DIM','\u27f7','Dimension'],['t','APOLY','\u25a2','Plot label'],['t','
 mod:[['t','MOVE','\u2725','Move'],['t','COPY','\u2750','Copy'],['t','ROT','\u21bb','Rotate'],['t','SCALE','\u21f2','Scale'],['t','MIRROR','\u21cb','Mirror'],['t','OFFSET','\u2AFD','Offset'],['t','TRIM','\u2702','Trim'],['t','EXTEND','\u21e5','Extend'],['t','JOIN','\u2295','Join'],['a','explode','\u2738','Explode'],['t','ALIGN','\u21c9','Align']],
 meas:[['t','MEAS','\u2194','Distance'],['t','MAREA','\u25a6','Area'],['t','MANG','\u2220','Angle']],
 sel:[['t','SELM','\u2611','Multi'],['t','SELW','\u25ad','Window'],['t','SSIM','\u2248','Similar'],['a','all','\u25a3','All'],['a','clear','\u2610','Clear']]};
-var OPT={POINT:[['a','psym','\u271a','Symbol: Cross']],LINE:[['a','close','\u25fb','Close'],['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],PLINE:[['a','close','\u25fb','Close'],['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],POLY:[['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],CURVE:[['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],SCALE:[['a','scaf','\u00d7','Factor'],['a','scad','\u2194','By distance'],['a','scac','\u2316','By control points']],
-GEOREF:[['a','geoaff','\u25b1','Affine fit (3+ points)'],['a','geosim','\u25ad','Similarity fit']],
+var OPT={POINT:[['a','psym','\u271a','Symbol: Cross']],LINE:[['a','close','\u25fb','Close'],['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],PLINE:[['a','close','\u25fb','Close'],['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],POLY:[['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],CURVE:[['a','len','\u21a6','Length'],['a','ang','\u2220','Angle']],GEOREF:[['a','geoaff','\u25b1','Affine fit'],['a','geosim','\u25ad','Similarity fit']],
 CIRCLE:[['a','rad','R','Radius'],['t','CIRC3','\u25ce','3P'],['t','CIRC2','\u2296','2P'],['a','dia','\u00d8','Diameter']],MIRROR:[['a','mdel','\u232b','Delete original: No']],DIM:[['a','dimst','\u25a6','Style: Full dimension']],TEXT:[['a','txhor','\u2194','Horizontal'],['a','txang','\u2220','Angle: 0'],['a','txfol','\u2197','Follow line: Off'],['a','txaim','\u25ce','Aim at point: Off'],['a','txflip','\u21bb','Flip 180\u00b0']],EXTEND:[['a','extobj','\u21e4','To next object']]};
 var chKey='';
-function chipLabel(c){var k=c[1];return /^sca[fdc]$/.test(k)?[c[0],k,c[2],(scaMode==k.charAt(3)?'\u2713 ':'')+c[3]]:k=='mdel'?[c[0],k,c[2],'Delete original: '+(mirDel?'Yes':'No')]:k=='txang'?[c[0],k,c[2],'Angle: '+txr+'\u00b0']:k=='txfol'?[c[0],k,c[2],'Follow line: '+(txFollow?'On':'Off')]:k=='txaim'?[c[0],k,c[2],'Aim at point: '+(txAim?'On':'Off')]:k=='ang'?[c[0],k,c[2],'Angle'+(lockAng!=null?': '+lockAng+'\u00b0':'')]:k=='psym'?[c[0],k,c[2],'Symbol: '+symName(curSym)]:k=='dimst'?[c[0],k,c[2],'Style: '+(dimLbl?'Label only':'Full dimension')]:c}
+function chipLabel(c){var k=c[1];return k=='mdel'?[c[0],k,c[2],'Delete original: '+(mirDel?'Yes':'No')]:k=='txang'?[c[0],k,c[2],'Angle: '+txr+'\u00b0']:k=='txfol'?[c[0],k,c[2],'Follow line: '+(txFollow?'On':'Off')]:k=='txaim'?[c[0],k,c[2],'Aim at point: '+(txAim?'On':'Off')]:k=='ang'?[c[0],k,c[2],'Angle'+(lockAng!=null?': '+lockAng+'\u00b0':'')]:k=='psym'?[c[0],k,c[2],'Symbol: '+symName(curSym)]:k=='dimst'?[c[0],k,c[2],'Style: '+(dimLbl?'Label only':'Full dimension')]:c}
 function renderChips(){var k=tool?'tool:'+tool+(tool=='MIRROR'?mirDel:'')+(tool=='TEXT'?txr+'/'+txFollow+'/'+txAim:'')+(tool=='DIM'?dimLbl:'')+(tool=='POINT'?curSym:'')+(lockAng!=null?'/a'+lockAng:''):(sel&&sel.r)?'img':selList().length?'sel':'idle:'+chm;if(k==chKey){chipVis();return}chKey=k;var L;
 if(tool)L=(OPT[tool]||[]).map(chipLabel).concat(CH.tool);
 else if(sel&&sel.r)L=CH.img;else if(selList().length)L=CH.sel;else L=(chm&&CAT[chm])?[['a','back','\u2039','Back']].concat(CAT[chm]):CH.idle;
@@ -1667,7 +1729,7 @@ function submit(){var i=$('in'),x=i.value;SK='';if(!dyn)resetIn();
 if(dyn&&/^-?[\d.]+$/.test(x.trim())){var dv=parseFloat(x);if(dyn=='ang'){lockAng=dv;dyn='';resetIn();chKey='';say('Angle locked at '+dv+'\u00b0. Now type the length, or tap a point along that direction.');i.value='';draw();return}dyn='';resetIn()}
 if(tool=='POINT'){var pr=pointRows(x);if(pr){if(layers[cur].lock){say('The current layer is locked. Choose another layer for points.');return}pr.forEach(function(r){ents.push({t:'T',n:r.n||nextP(),p:r.p,l:cur,sym:curSym});last=r.p});save();draw();say('Added '+pr.length+' point(s).');i.value='';return}}
 if(tool=='FIND'){var q0=x.trim()||findQ;if(q0)findGo(q0);i.value='';return}
-if(!x.trim()){if(tool=='PLINE'||tool=='POLY'||tool=='CURVE'||tool=='JOIN'||tool=='GEOREF'||(tool=='SCALE'&&scaMode=='c'))$('done').onclick();return}
+if(!x.trim()){if(tool=='PLINE'||tool=='POLY'||tool=='CURVE'||tool=='JOIN')$('done').onclick();return}
 if(/^[A-Za-z?]+[0-9]?$/.test(x.trim())&&cmd(x.trim())){i.value='';return}
 if(tool=='TEXT'&&txNew>=0&&ents[txNew]&&/^-?[\d.]+$/.test(x.trim())){ents[txNew].r=parseFloat(x);txNew=-1;save();draw();say('Text angle set to '+parseFloat(x)+'\u00b0.');i.value='';return}
 if(tool=='TEXT'&&txAsk&&/^-?[\d.]+$/.test(x.trim())){txr=parseFloat(x);txAsk=0;chKey='';say('New text angle: '+txr+'\u00b0. Now type the text, then tap where it goes.');i.value='';return}
@@ -1694,11 +1756,11 @@ else if(m=='b')o2=o2.filter(function(x){return x.s}).concat(o2.filter(function(x
 else if(m=='u'){for(k=o2.length-2;k>=0;k--)if(o2[k].s&&!o2[k+1].s){t=o2[k];o2[k]=o2[k+1];o2[k+1]=t}}
 else{for(k=1;k<o2.length;k++)if(o2[k].s&&!o2[k-1].s){t=o2[k];o2[k]=o2[k-1];o2[k-1]=t}}
 ents=o2.map(function(x){return x.e});var nl=[];o2.forEach(function(x,k){if(x.s)nl.push(k)});setSel(nl);save();draw();say('Order changed.')}
-$('done').onclick=function(){if(tool=='GEOREF'){geoFit();return}if(tool=='SCALE'&&scaMode=='c'){scaFit();return}
+$('done').onclick=function(){if(tool=='GEOREF'){geoFit();return}
 if(tool=='JOIN')doJoin();
 if((tool=='PLINE'&&tmp.length>1)||(tool=='CURVE'&&tmp.length>1)||(tool=='POLY'&&tmp.length>2)){var e=tool=='CURVE'?{t:'S',p:tmp.slice(),l:cur}:{t:'P',p:tmp.slice(),z:tool=='POLY'?1:0,l:cur};ents.push(e);say(info(e))}
 setTool(null);save();draw()};
-$('undo').onclick=function(){if(tool&&tmp.length){tmp.pop();if(gp.length)gp.pop();step=(tool=='GEOREF'||tool=='ALIGN'||(tool=='SCALE'&&scaMode!='f'))?tmp.length:(tmp.length?1:0)}else if(hist.length>1){redoS.push(hist.pop());ents=JSON.parse(hist[hist.length-1]);sel=null}ask();save();draw()};
+$('undo').onclick=function(){if(tool&&tmp.length){tmp.pop();step=tmp.length?1:0}else if(hist.length>1){redoS.push(hist.pop());ents=JSON.parse(hist[hist.length-1]);sel=null}ask();save();draw()};
 $('redo').onclick=function(){if(redoS.length){var y=redoS.pop();hist.push(y);ents=JSON.parse(y);sel=null;save();draw();say('Redone.')}else say('Nothing to redo.')};
 $('fit').onclick=function(){
 var x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;
@@ -1843,7 +1905,7 @@ else if(a=='txang'){txAsk=1;say('Type the angle in degrees and press Enter. New 
 else if(a=='txfol'){txFollow=txFollow?0:1;chKey='';renderChips();say('Follow line '+(txFollow?'on: new text turns to match a line you tap next to.':'off.'))}
 else if(a=='close')closeAct();
 else if(a=='len')dynOpen('len');else if(a=='ang')dynOpen('ang');
-else if(a=='scaf'||a=='scad'||a=='scac'){scaMode=a.charAt(3);tmp=[];gp=[];step=0;chKey='';renderChips();ask();draw();say(scaMode=='f'?'Scale by factor: tap a base point, then type the factor.':scaMode=='d'?'Scale by distance: tap two points whose true distance you know, then type that distance.':'Scale by control points: tap a point on the drawing, then give its true position (type E,N or tap). Repeat for 2 or more points, then Done.')}else if(a=='geoaff'){geoMode='aff';say('Georeference fit: affine (3 or more points). It corrects scale, rotation, stretch and skew, which suits scanned or folded plans.')}else if(a=='geosim'){geoMode='sim';say('Georeference fit: similarity. Scale, rotation and shift only, so the plan keeps its shape. With more than 2 points it is a best fit.')}else if(a=='rad'){if(tool=='CIRCLE'&&step>=1){circD=0;dynOpen('len')}else say('Tap the center point first, then type the radius and press Enter.')} else if(a=='dia'){circD=1;if(tool=='CIRCLE'&&step>=1)dynOpen('len');else say('Diameter: tap the center, then type the diameter and press Enter.')}
+else if(a=='geoaff'){geoMode='aff';say('Georeference fit: affine (3 or more points). It corrects scale, rotation, stretch and skew, which suits scanned or folded plans.')}else if(a=='geosim'){geoMode='sim';say('Georeference fit: similarity. Scale, rotation and shift only, so the plan keeps its shape. With more than 2 points it is a best fit.')}else if(a=='rad'){if(tool=='CIRCLE'&&step>=1){circD=0;dynOpen('len')}else say('Tap the center point first, then type the radius and press Enter.')} else if(a=='dia'){circD=1;if(tool=='CIRCLE'&&step>=1)dynOpen('len');else say('Diameter: tap the center, then type the diameter and press Enter.')}
 else if(a=='mdel'){mirDel=mirDel?0:1;chKey='';renderChips();say('Mirror: the original objects will be '+(mirDel?'deleted.':'kept.'))}};
 $('esc').onclick=function(){chm='';dyn='';setTool(null);sel=null;wc=null;$('prop').className='';$('tools').classList.remove('open');draw();say('Cancelled.')};
 $('zf2').onclick=function(){$('fit').onclick()};
@@ -1958,7 +2020,7 @@ if(mod&&deskOn&&(k=='o'||k=='O')){e.preventDefault();fmRun('open');return}
 if(typing||anyOverlay())return;
 if(mod&&(k=='a'||k=='A')){e.preventDefault();ord('A');return}
 if(k=='Delete'||k=='Backspace'){e.preventDefault();ord('x');return}
-if(k=='Enter'){e.preventDefault();if(tool=='PLINE'||tool=='POLY'||tool=='CURVE'||tool=='JOIN'||tool=='GEOREF'||(tool=='SCALE'&&scaMode=='c'))$('done').onclick();else $('in').focus();return}
+if(k=='Enter'){e.preventDefault();if(tool=='PLINE'||tool=='POLY'||tool=='CURVE'||tool=='JOIN')$('done').onclick();else $('in').focus();return}
 if(k=='F3'){e.preventDefault();snapSet('a',SN.a?0:1);say('Object snaps '+(SN.a?'on.':'off.'));return}
 if(k=='F8'||k=='F10'){e.preventDefault();snapSet('o',SN.o?0:1);say('Polar snap '+(SN.o?'on.':'off.'));return}
 if(k=='F7'){e.preventDefault();GR.on=GR.on?0:1;gsv();return}
@@ -2100,7 +2162,7 @@ $('lay').value=LAY;$('lay').onchange=function(){LAY=this.value;try{localStorage.
 setInterval(function(){tsRefresh(0)},1200);
 window.addEventListener('resize',function(){if(LAY=='auto')applyLayout()});
 
-if(/bench/.test(location.hash))window.__b={ents:function(){return ents},draw:function(){draw()},view:function(x,y,sc){v.x=x;v.y=y;v.s=sc},count:function(){return ents.length},
+if(/bench/.test(location.hash))window.__b={toLocal:function(x,y){return w2r(rs[rs.length-1],Wd(x,y))},rs:function(){return rs},ents:function(){return ents},draw:function(){draw()},view:function(x,y,sc){v.x=x;v.y=y;v.s=sc},count:function(){return ents.length},
 fill:function(np,nl,npoly){var i,j,x,y,r=function(){return Math.random()};ents.length=0;layers.length=0;['0','BOUNDARY','ROADS','BUILDINGS'].forEach(function(n,k){layers.push({n:n,c:['#e5484d','#4cc4d8','#f0b24a','#9b8cff'][k],on:1})});
 for(i=0;i<np;i++)ents.push({t:'T',n:'CM'+(i+1),p:[r()*3000,r()*2000],l:i%4,sym:'cdot'});
 for(i=0;i<nl;i++){x=r()*3000;y=r()*2000;var pts=[[x,y]];for(j=0;j<8;j++){x+=r()*80-30;y+=r()*80-30;pts.push([x,y])}ents.push({t:'P',p:pts,z:0,l:1+i%3})}
