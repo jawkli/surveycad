@@ -1118,7 +1118,7 @@ if(pf==FNP.length-1){y+=2*mm;T('THE END',cw/2,y,3.4,'center',1)}
 // simple table borders for field notes
 var topY=pf==0?y-pg.length*rh-20*mm:y-pg.length*rh-8*mm;
 g.strokeStyle='#000';g.lineWidth=1;g.strokeRect(20*mm,topY,cw-40*mm,y-topY+4*mm);
-}});
+});
 // ---- traverse computation sheet (always landscape)
 var LW=Math.round(842*150/72),LHt=Math.round(595*150/72),pxl=function(v){return v*150/72};
 function npL(){var c=document.createElement('canvas');c.width=LW;c.height=LHt;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,LW,LHt);g.fillStyle='#000';g.strokeStyle='#000';g.textBaseline='alphabetic';pages.push({c:c,foot:1});y=14*mm;return c}
@@ -1151,7 +1151,7 @@ var capT=trCap,rowsPerPage=[];for(var pt=0;pt<nT;pt++){npL();var rh2=pxl(13.7),p
   lcell(0,'','center',y,hh*2);
   lspan(1,16,'Angular misclosure is 0" in '+Math.max(0,FU.filter(function(u){return u.to}).length-3)+' setups or 0.0" per setup   |   Linear misclosure is = 0.000 m or 1 in \u221e','center',y,hh*2,1,'#f5f5f5');
   y+=hh*2;
-}
+}}
 // ---- area computation
 var AP=abstractPages({mode:'area',raw:true,foot:function(){}});AP.forEach(function(c){pages.push({c:c,foot:1})});
 // ---- footers and output
