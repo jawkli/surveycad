@@ -327,7 +327,17 @@ body.desk #fmenu.open{display:block}
 <div id="clo" class="row" style="display:none;padding:0;background:none;border:0"><button id="cly" style="flex:1">Sync now</button><button id="cld2" style="flex:1">Disconnect</button></div></div>
 <p class="ex" style="margin:8px 0 0">Projects are kept inside the app and open with one tap. Use Save project file to keep a copy in the Files app (choose a folder such as SurveyCAD Projects). Open project file brings one back.</p></div>
 <div id="at"><div class="mh"><b>Points</b><span id="atc" style="font-size:11px;color:var(--mu)"></span><button id="atx">Close</button></div><div id="atb"></div><div class="row" id="atr" style="padding:8px 0 0;background:none;border:0"><input id="atname" type="text" placeholder="STN"><input id="atn" type="text" inputmode="decimal" placeholder="Northing"><input id="ate" type="text" inputmode="decimal" placeholder="Easting"><button id="atadd">Add</button></div></div>
-<div id="pv"><div class="mh"><b>Print setup and preview</b><button id="pvt">Settings</button><button id="pvx">Close</button></div><div id="pvs"><label><b>Map export settings (leave scale blank for automatic 1:50, 1:100, 1:150 ...)</b><input id="sc" type="text" inputmode="numeric" placeholder="Auto" style="width:90px"><select id="pp"><option value="auto">Paper: auto</option><option value="a4l">A4 landscape</option><option value="a4p">A4 portrait</option><option value="a3l">A3 landscape</option><option value="a3p">A3 portrait</option><option value="lh">DASURVEY letterhead (A4 portrait, prints between the header and footer)</option></select><select id="pa"><option value="all">Area: all objects</option><option value="view">Area: current view</option></select></label><label><b>Map title, information text and legend (printed on exports)</b><input id="mt" type="text" placeholder="Map title (big, centred at the top). Empty = INDEX DIAGRAM" style="flex:1 1 100%;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text"><input id="mst" type="text" placeholder="Subtitle (smaller, under the title). Empty = the land title from the JRJ details" style="flex:1 1 100%;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text"><textarea id="mi" rows="3" placeholder="Notes: up to 3 lines printed beside the scale (e.g. Plot 133, Kampala / Surveyed by ... / Date of survey)"></textarea><textarea id="ml" rows="4" placeholder="Legend, one entry per line, for example:&#10;[] Plot boundaries&#10;[diag #e5484d] Encroachment&#10;[solid #cccccc] Missing area&#10;#3e63dd Road (colour line)&#10;(o) Station"></textarea><select id="lgp"><option value="bl">Legend: bottom left</option><option value="br">Legend: bottom right</option><option value="tl">Legend: top left</option><option value="tr">Legend: top right</option><option value="none">Legend: none</option></select><button id="mlf">Fill legend from layers</button><button id="mlf2">Fill legend from the drawing</button></label><label><b>Purpose of the sheet</b><span class="ex">Boundary opening: every coordinate is shown on the index diagram and in the abstract. Subdivision: the first and last checking points are left off the index diagram but stay in the abstract. Custom: only the points you ticked Hide in the points table are left off the index diagram.</span><select id="ppur"><option value="bo">Boundary opening (show all coordinates)</option><option value="sd">Subdivision (hide the first and last checking points)</option><option value="cu">Custom (hide only the points I ticked)</option></select><span style="display:flex;gap:6px;align-items:center">Checking points at each end <input id="pchk" type="text" inputmode="numeric" value="2" style="width:52px"></span></label>
+<div id="pv"><div class="mh"><b>Print setup and preview</b><button id="pvt">Settings</button><button id="pvx">Close</button></div><div id="pvs"><label><b>Map export settings (leave scale blank for automatic 1:50, 1:100, 1:150 ...)</b><input id="sc" type="text" inputmode="numeric" placeholder="Auto" style="width:90px"><select id="pp"><option value="auto">Paper: auto</option><option value="a4l">A4 landscape</option><option value="a4p">A4 portrait</option><option value="a3l">A3 landscape</option><option value="a3p">A3 portrait</option><option value="lh">DASURVEY letterhead (A4 portrait, prints between the header and footer)</option></select><select id="pa"><option value="all">Area: all objects</option><option value="view">Area: current view</option></select></label><label><b>Map title, information text and legend (printed on exports)</b><input id="mt" type="text" placeholder="Map title (big, centred at the top). Empty = INDEX DIAGRAM" style="flex:1 1 100%;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text"><input id="mst" type="text" placeholder="Subtitle (smaller, under the title). Empty = the land title from the JRJ details" style="flex:1 1 100%;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text">
+<label><b>Untitled land location (fills the index-diagram subtitle)</b>
+<input id="g_vil" type="text" list="dl_vil" placeholder="Village" autocomplete="off" style="flex:1 1 100%">
+<input id="g_par" type="text" list="dl_par" placeholder="Parish" autocomplete="off" style="flex:1 1 100%">
+<input id="g_sub" type="text" list="dl_sub" placeholder="Sub-county" autocomplete="off" style="flex:1 1 100%">
+<input id="g_gc" type="text" list="dl_gc" placeholder="County or municipality" autocomplete="off" style="flex:1 1 100%">
+<input id="g_dis" type="text" list="dl_dis" placeholder="District" autocomplete="off" style="flex:1 1 100%">
+<datalist id="dl_vil"></datalist><datalist id="dl_par"></datalist><datalist id="dl_sub"></datalist><datalist id="dl_gc"></datalist><datalist id="dl_dis"></datalist>
+<button id="gload" type="button" style="margin-top:4px">Load gazetteer if not already loaded</button>
+<span class="ex">Choosing a lower level fills the levels above it automatically.</span>
+</label><textarea id="mi" rows="3" placeholder="Notes: up to 3 lines printed beside the scale (e.g. Plot 133, Kampala / Surveyed by ... / Date of survey)"></textarea><textarea id="ml" rows="4" placeholder="Legend, one entry per line, for example:&#10;[] Plot boundaries&#10;[diag #e5484d] Encroachment&#10;[solid #cccccc] Missing area&#10;#3e63dd Road (colour line)&#10;(o) Station"></textarea><select id="lgp"><option value="bl">Legend: bottom left</option><option value="br">Legend: bottom right</option><option value="tl">Legend: top left</option><option value="tr">Legend: top right</option><option value="none">Legend: none</option></select><button id="mlf">Fill legend from layers</button><button id="mlf2">Fill legend from the drawing</button></label><label><b>Purpose of the sheet</b><span class="ex">Boundary opening: every coordinate is shown on the index diagram and in the abstract. Subdivision: the first and last checking points are left off the index diagram but stay in the abstract. Custom: only the points you ticked Hide in the points table are left off the index diagram.</span><select id="ppur"><option value="bo">Boundary opening (show all coordinates)</option><option value="sd">Subdivision (hide the first and last checking points)</option><option value="cu">Custom (hide only the points I ticked)</option></select><span style="display:flex;gap:6px;align-items:center">Checking points at each end <input id="pchk" type="text" inputmode="numeric" value="2" style="width:52px"></span></label>
 <label><b>Coordinate and area abstract</b><span class="ex">Adds pages to the PDF and the preview: first a list of all the coordinates in the project (STN, Northings, Eastings), then an area computation for each plot with the cross products, 2A, hectares and acres. It uses the plots that have a Plot label, or every closed polygon if none have one.</span><span style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="abx" checked style="min-height:20px;width:20px">Include the abstract page</span></label></div><div id="pvb"><p class="ex" style="margin:8px">Type the title, notes and legend above, then tap <b>Update preview</b>.</p></div><div class="row" style="padding:8px 0 0;background:none;border:0"><button id="pvgo" style="flex:1 1 100%">Update preview</button><button id="pvpdf">Save PDF (all pages)</button><button id="pvpng">Save image (PNG)</button></div></div>
 <div style="display:none"><button id="png"></button><button id="pdf"></button></div>
 <script>
@@ -941,8 +951,8 @@ function abstractPages(opt){opt=opt||{};var PLs=plots(),ST=stations(),LH=$('pp')
 var mm=150/25.4,cw=Math.round(595*150/72),ch=Math.round(842*150/72),pages=[],ctxs=[],cvx,g,y,top,bm=UL[U.b][1],un={m:'metres',ft:'feet',usft:'US survey feet'}[U.b],bot=ch-(LH?30:18)*mm,rh=6.2*mm,X0=20*mm,gap=12*mm,W3=[22,34,34].map(function(x){return x*mm}),W5=[22,34,34,34,34].map(function(x){return x*mm});
 function nf(v){return v.toFixed(CD)}
 function newPage(){cvx=document.createElement('canvas');cvx.width=cw;cvx.height=ch;g=cvx.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cw,ch);if(LH)lhBg(g,cw,ch);pages.push(cvx);ctxs.push(g);y=(LH?38:16)*mm;
-g.fillStyle='#000';g.textBaseline='alphabetic';g.textAlign='center';g.font='bold '+5.4*mm+'px sans-serif';g.fillText((opt.mode=='area'?'AREA COMPUTATION':'ABSTRACT AND AREA COMPUTATION'),cw/2,y);y+=6*mm;
-var sub=$('mst').value.trim()||jrjSub()||$('mt').value.trim();if(sub){g.font=3.6*mm+'px sans-serif';g.fillText(fit2(g,sub,cw-36*mm),cw/2,y);y+=5*mm}
+g.fillStyle='#000';g.textBaseline='alphabetic';g.textAlign='center';g.font='bold '+5.4*mm+'px sans-serif';g.fillText((opt.mode=='area'?'AREA AND DISTANCE COMPUTATIONS':'ABSTRACT AND AREA COMPUTATION'),cw/2,y);y+=6*mm;
+var sub=opt.mode=='area'?'':($('mst').value.trim()||jrjSub()||$('mt').value.trim());if(sub){g.font=3.6*mm+'px sans-serif';g.fillText(fit2(g,sub,cw-36*mm),cw/2,y);y+=5*mm}
 g.font=2.7*mm+'px sans-serif';g.fillText(fit2(g,'Coordinate system: '+(CR[$('pc').value]?CR[$('pc').value][0]:'Local (no CRS)')+'   |   Coordinates in '+un+'   |   '+new Date().toLocaleDateString(),cw-36*mm),cw/2,y);y+=8*mm;g.textAlign='left';top=y}
 function drawRows(cwid,rows){var yy=y;g.strokeStyle='#000';g.lineWidth=Math.max(1,.25*mm);
 rows.forEach(function(r){var xx=X0,ci=0;r.forEach(function(c){var span=c.s||1,w=0,k;for(k=0;k<span;k++)w+=cwid[ci+k];g.strokeRect(xx,yy,w,rh);
@@ -1018,7 +1028,21 @@ function pad2(n){return(n<10?'0':'')+n}
 function dmsTxt(a){return a[0]+'\u00b0 '+pad2(a[1])+"' "+pad2(a[2])+'"'}
 function brgOf(a,b){return Math.atan2(b.E-a.E,b.N-a.N)*180/Math.PI}
 function wrapT(g,t,mw){var w=String(t).split(' '),L=[],cur='';w.forEach(function(x){var tt=cur?cur+' '+x:x;if(g.measureText(tt).width>mw&&cur){L.push(cur);cur=x}else cur=tt});if(cur)L.push(cur);return L}
-function exportJRJPdf(){var ST=jrjStations();if(ST.length<6){jSay('The JRJ pages need at least 6 stations (2 opening checks, 2 or more traverse stations and 2 closing checks). This project has '+ST.length+'.');return}
+
+function jrjValid(){
+  var hasBlock=!!jv('blk'), hasRoad=!!jv('road'), hasPlot=!!jv('plot');
+  var hasFolio=!!jv('folio'), hasVol=!!jv('vol');
+  var hasCounty=!!jv('county');
+  var titled=(hasBlock||hasRoad)&&hasPlot;
+  var titledVol=hasFolio&&hasVol;
+  if(!hasCounty) return 'County is required.';
+  if(!titled && !titledVol) return 'Enter either (Block or Road name + Plot number) or (Folio + Volume).';
+  if((hasFolio&&!hasVol)||(!hasFolio&&hasVol)) return 'Folio and Volume must both be entered or both left blank.';
+  if((hasBlock||hasRoad)&&!hasPlot) return 'A Plot number is required when a Block or Road name is entered.';
+  if(hasPlot&&!(hasBlock||hasRoad)) return 'A Block number or Road name is required with the Plot number.';
+  return null;
+}
+function exportJRJPdf(){var err=jrjValid();if(err){jSay(err);return}var ST=jrjStations();if(ST.length<6){jSay('The JRJ pages need at least 6 stations (2 opening checks, 2 or more traverse stations and 2 closing checks). This project has '+ST.length+'.');return}
 jSay('Preparing the JRJ PDF: drawing the index diagram first...');jrjCb=function(sp){try{buildJrjPack(ST,sp)}catch(e){jSay('Could not make the JRJ PDF: '+(e&&e.message||e))}};plot('jrj')}
 function buildJrjPack(ST,sheetPgs){
 var LH=$('pp').value=='lh',mm=150/25.4,cw=Math.round(595*150/72),ch=Math.round(842*150/72),F='"Cambria","Times New Roman",Georgia,serif',N=ST.length,res=JOPT.res?1:0,sv=jv('surveyor'),cty=jcFind(jv('county')),MFv=cty?cty[6]:1,
@@ -1051,11 +1075,16 @@ var land=[jv('blk')?'Block '+jv('blk'):'',jv('road'),jv('plot')?'Plot '+jv('plot
 m3=(isFinite(ar)&&ar>0)?(m2?', ':' ')+'measuring '+(+ar.toFixed(4))+' '+au.toLowerCase()+' ('+(+(au=='Acres'?ar*0.40468564224:ar/0.40468564224).toFixed(4))+' '+(au=='Acres'?'hectares':'acres')+') on the title':'',
 no=jv('is')?' (IS No. '+jv('is')+')':'';
 para('A '+jv('stype')+no+' for a piece of land at '+proj+m2+m3+', started by locating old markstones found on ground i.e '+(jv('old')||'-')+'.',3.8,4);
-para('The control for the survey was based on '+crsT+' data of underground survey station around the area.',3.8,4);
+para('The control for the survey was based on UTM data of underground survey station around the area.',3.8,4);
 para('A second class traverse scheme with '+jv('instr')+' was run opening at  '+ST[2].n+' and checking at '+ST[0].n+' and '+ST[1].n+' then coordinated the other markstones  and later closed at '+ST[N-3].n+' checking with '+ST[N-2].n+' and '+ST[N-1].n+'.',3.8,4);
 para('Linear and angular misclosures will be stated once the field observations are entered on the field sheets.',3.8,4);
 para('I now forward to you the completed file for your next action .',3.8,14);
 para('.........................',3.8,0);para(sv||'Field Surveyor',3.8,0);
+// supervisor on the right
+var sx=cw-22*mm-g.measureText('Supervisor').width;
+g.font=3.8*mm+'px '+F;
+T('.........................',sx,y-3.8*1.55*mm,3.8,'left');
+T('Supervisor',sx,y,3.8,'left');
 // ---- index to computations
 np();y+=4*mm;g.fillRect(22*mm,y-8*mm,cw-44*mm,2);title('INDEX TO COMPUTATIONS');
 para('The job was done using the '+jv('instr')+' observing horizontal distances which were corrected for the sea level and scale factor.',3.8,3);
@@ -1085,7 +1114,11 @@ var A=ST[u.at-1],B=ST[u.to-1],R=ST[u.ro-1],br=brgOf(A,B),fl=dmsA(br),fr=dmsA(br+
 T(B.n,cx.stn,y,3.1,'center');[[cx.od,fl[0]],[cx.om,fl[1]],[cx.os,fl[2]],[cx.c1,u.fwd?'0':''],[cx.c2,'0'],[cx.dd,fl[0]],[cx.dm,fl[1]],[cx.ds,fl[2]]].forEach(function(c){T(String(c[1]),c[0],y,3.1,'center')});
 if(u.fwd){T(A.n,cx.f1,y,3.1,'left');T(d.toFixed(3),cx.fd,y,3.1,'center');T(B.n,cx.f2,y,3.1,'center');T((d/MFv).toFixed(3),cx.md,y,3.1,'center')}
 y+=rh;[[cx.od,fr[0]],[cx.om,fr[1]],[cx.os,fr[2]]].forEach(function(c){T(String(c[1]),c[0],y,3.1,'center')});y+=rh;[[cx.od,'180'],[cx.om,'0'],[cx.os,'0']].forEach(function(c){T(c[1],c[0],y,3.1,'center')});y+=rh;if(u.rows==4)y+=rh});
-if(pf==FNP.length-1){y+=2*mm;T('THE END',cw/2,y,3.4,'center',1)}});
+if(pf==FNP.length-1){y+=2*mm;T('THE END',cw/2,y,3.4,'center',1)}
+// simple table borders for field notes
+var topY=pf==0?y-pg.length*rh-20*mm:y-pg.length*rh-8*mm;
+g.strokeStyle='#000';g.lineWidth=1;g.strokeRect(20*mm,topY,cw-40*mm,y-topY+4*mm);
+}});
 // ---- traverse computation sheet (always landscape)
 var LW=Math.round(842*150/72),LHt=Math.round(595*150/72),pxl=function(v){return v*150/72};
 function npL(){var c=document.createElement('canvas');c.width=LW;c.height=LHt;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,LW,LHt);g.fillStyle='#000';g.strokeStyle='#000';g.textBaseline='alphabetic';pages.push({c:c,foot:1});y=14*mm;return c}
@@ -1105,7 +1138,7 @@ var capT=trCap,rowsPerPage=[];for(var pt=0;pt<nT;pt++){npL();var rh2=pxl(13.7),p
  T('TRAVERSE COMPUTATION SHEET',pxl(243),y,4.6,'center',1);y+=7*mm;
  function fld(lab,x0,x1,val){g.font=3*mm+'px '+F;T(lab,pxl(x0),y,3,'left');var lx=pxl(x0)+g.measureText(lab).width+2*mm;g.fillRect(lx,y+.6*mm,pxl(x1)-lx,1);if(val)T(val,(lx+pxl(x1))/2,y-.4*mm,3,'center')}
  fld('PROJECT',58,430,land?land+(cn?', '+cn:''):(cn||''));fld('Page',440,520,String(page));fld('of',530,600,String(nT));y+=5.3*mm;
- fld('Date',58,230,new Date().toLocaleDateString('en-GB'));fld('Observed By',250,420,sv||'');fld('Compiled By',440,600,'');y+=6*mm;
+ fld('Date',58,230,new Date().toLocaleDateString('en-GB'));fld('Observed By',250,420,'');fld('Compiled By',440,600,'');y+=6*mm;
  var hh=pxl(13.7),y0=y;
  lcell(0,'Stn','center',y,hh*2,1,'#e6ecf5');lspan(1,3,'Direction',y,hh,1,'#e6ecf5');lcell(4,'Corr','center',y,hh*2,1,'#e6ecf5');lspan(5,7,'Bearing',y,hh,1,'#e6ecf5');
  [[8,'Distance'],[9,'\u00b1\u0394N/m'],[10,'Corr'],[11,'\u00b1\u0394E/m'],[12,'Corr'],[13,'Stn'],[14,'N/m'],[15,'E/m'],[16,'Remarks']].forEach(function(c){lcell(c[0],c[1],'center',y,hh*2,1,'#e6ecf5')});
@@ -1113,16 +1146,20 @@ var capT=trCap,rowsPerPage=[];for(var pt=0;pt<nT;pt++){npL();var rh2=pxl(13.7),p
  var from=pt*trCap,to=Math.min(N,from+trCap);if(to>N)to=N;
  TR.slice(from,to).forEach(function(r){var dd=r.dir,bg=r.brg;lcell(0,r.n,'center',y,hh);[1,2,3].forEach(function(c,ix){lcell(c,dd?String(dd[ix]):'','center',y,hh)});lcell(4,r.corr||'','center',y,hh);[5,6,7].forEach(function(c,ix){lcell(c,bg?String(bg[ix]):'','center',y,hh)});
   [[8,r.dist],[9,r.dN],[10,r.cN],[11,r.dE],[12,r.cE]].forEach(function(c){lcell(c[0],c[1]||'','right',y,hh)});lcell(13,r.n,'center',y,hh);lcell(14,r.N||'','right',y,hh);lcell(15,r.E||'','right',y,hh);lcell(16,r.rem,'center',y,hh);y+=hh});
- if(pt==nT-1){lcell(4,'0','center',y,hh,1);lcell(14,'0.000','right',y,hh,1);lcell(15,'0.000','right',y,hh,1);y+=hh+5*mm;
-  T('Angular misclosure is',pxl(76),y,3,'left');y+=5*mm;T('0" in '+Math.max(0,FU.filter(function(u){return u.to}).length-3)+' setups or 0.0" per setup',pxl(79),y,3,'left');T('Linear misclosure is = 0.000 m or 1 in \u221e',pxl(327),y,3,'left')}}
+ if(pt==nT-1){
+  // misclosures inside the table
+  lcell(0,'','center',y,hh*2);
+  lspan(1,16,'Angular misclosure is 0" in '+Math.max(0,FU.filter(function(u){return u.to}).length-3)+' setups or 0.0" per setup   |   Linear misclosure is = 0.000 m or 1 in \u221e','center',y,hh*2,1,'#f5f5f5');
+  y+=hh*2;
+}
 // ---- area computation
 var AP=abstractPages({mode:'area',raw:true,foot:function(){}});AP.forEach(function(c){pages.push({c:c,foot:1})});
 // ---- footers and output
-var out=[];pages.forEach(function(e,k){var n=k+1;if(e.img){out.push(e.img);return}var c=e.c,g2=c.getContext('2d'),ls=c.width>c.height,lh2=LH&&!ls;if(e.foot){g2.fillStyle='#000';g2.textBaseline='alphabetic';g2.font=3*mm+'px '+F;g2.textAlign='left';g2.fillText('Prepared by '+(sv||''),(ls?14:22)*mm,c.height-(lh2?24:ls?8:12)*mm);g2.textAlign='right';g2.fillText('Page '+n,c.width-(ls?14:22)*mm,c.height-(lh2?24:ls?8:12)*mm)}
+var out=[];pages.forEach(function(e,k){var n=k+1;if(e.img){out.push(e.img);return}var c=e.c,g2=c.getContext('2d'),ls=c.width>c.height,lh2=LH&&!ls;if(e.foot){g2.fillStyle='#000';g2.textBaseline='alphabetic';g2.font=3*mm+'px '+F;g2.textAlign='left';g2.fillText('Prepared by',(ls?14:22)*mm,c.height-(lh2?24:ls?8:12)*mm);g2.textAlign='right';g2.fillText('Page '+n,c.width-(ls?14:22)*mm,c.height-(lh2?24:ls?8:12)*mm)}
 out.push({u:c.toDataURL('image/jpeg',.92),w:c.width,h:c.height,pw:ls?842:595,ph:ls?595:842})});
 var blob=mkpdf(out);save2(jrjFileName().replace(/\.xlsx$/,'.pdf'),blob);jSay('JRJ PDF saved: '+out.length+' pages. The index diagram is page '+pDia+', as the table of contents says.')}
 
-function exportJRJExcel(){var C=jrjCells();if(C.nst>600){jSay('The JRJ workbook takes at most 600 stations. This project has '+C.nst+'.');return}if(!C.nst){jSay('There are no stations yet. Draw or import points first.');return}
+function exportJRJExcel(){var err=jrjValid();if(err){jSay(err);return}var C=jrjCells();if(C.nst>600){jSay('The JRJ workbook takes at most 600 stations. This project has '+C.nst+'.');return}if(!C.nst){jSay('There are no stations yet. Draw or import points first.');return}
 jSay('Preparing the JRJ workbook...');getTemplate().then(function(buf){var z=zRead(buf),p1=zSheet(z,'INPUT'),p2=zSheet(z,'PARCELS'),enc=new TextEncoder(),r={};
 r[p1]=enc.encode(patchSheet(zText(z,p1),C.input));jSay('Adding the parcels...');r[p2]=enc.encode(patchSheet(zText(z,p2),C.parcels));
 var b=zBuild(z,r);save2(jrjFileName(),b);jSay('JRJ Excel saved: '+C.nst+' stations and '+C.npl+' parcel(s). Open it in Excel; it calculates when it opens.')}).catch(function(e){jSay('Could not make the JRJ Excel: '+(e&&e.message||e))})}
@@ -1142,6 +1179,46 @@ function gazOpts(level,F){var G=GAZ,out={};if(!G)return[];Object.keys(G).forEach
 function gazFill(){if(!GAZ)return;var V=[up($('j_dis').value),up($('j_gc').value),up($('j_sub').value),up($('j_par').value)],names=['dl_dis','dl_gc','dl_sub','dl_par','dl_vil'];
 names.forEach(function(nm,level){var f=V.slice(0,level),r=[];while(true){r=gazOpts(level,{d:f[0]||'',c:f[1]||'',s:f[2]||'',p:f[3]||''});if(r.length||!f.some(function(x){return x}))break;var k=f.length-1;while(k>=0&&!f[k])k--;f[k]=''}
 $(nm).innerHTML=r.slice(0,2500).map(function(o){return '<option value="'+hEsc(o)+'">'}).join('')})}
+
+function gazAuto(level){
+  // level: 0=dis,1=gc,2=sub,3=par,4=vil
+  var ids=['g_dis','g_gc','g_sub','g_par','g_vil'];
+  var val=up($(ids[level]).value);
+  if(!val||!GAZ)return;
+  // walk the tree to find a match and fill parents
+  function walk(node,path,depth){
+    if(depth==level){if(up(node)===val||(typeof node==='string'&&up(node)===val))return path.concat(node);return null}
+    if(typeof node!=='object')return null;
+    for(var k in node){
+      var r=walk(node[k],path.concat(k),depth+1);
+      if(r)return r;
+    }
+    return null;
+  }
+  var found=walk(GAZ,[],0);
+  if(found){
+    for(var i=0;i<found.length&&i<5;i++)if(ids[i]&&found[i])$(ids[i]).value=found[i];
+    gazFillPrint();
+  }
+}
+function gazFillPrint(){
+  if(!GAZ)return;
+  var V=[up($('g_dis').value),up($('g_gc').value),up($('g_sub').value),up($('g_par').value)];
+  var names=['dl_dis','dl_gc','dl_sub','dl_par','dl_vil'];
+  names.forEach(function(nm,level){
+    var f=V.slice(0,level),r=gazOpts(level,{d:f[0]||'',c:f[1]||'',s:f[2]||'',p:f[3]||''});
+    $(nm).innerHTML=r.slice(0,800).map(function(o){return '<option value="'+hEsc(o)+'">'}).join('');
+  });
+}
+function initGazPrint(){
+  getGaz(function(G){if(G)gazFillPrint()});
+  ['g_dis','g_gc','g_sub','g_par','g_vil'].forEach(function(id,level){
+    var el=$(id);if(!el)return;
+    el.addEventListener('change',function(){gazAuto(level);gazFillPrint()});
+    el.addEventListener('blur',function(){gazAuto(level)});
+  });
+  var btn=$('gload');if(btn)btn.onclick=function(){gazPick(function(){gazFillPrint();say('Gazetteer loaded for print setup.')})};
+}
 function subCountyTxt(n){n=up(n);if(!n)return'';return/(TOWN COUNCIL|MUNICIPALITY|DIVISION|SUB COUNTY|TOWN BOARD|SUBCOUNTY)$/.test(n)?n:n+' SUB COUNTY'}
 function isTitled(){if(JD.tit==='1')return true;if(JD.tit==='0')return false;return !!(JD.blk||JD.plot||!(JD.vil||JD.par||JD.sub))}
 function jrjSub(){if(isTitled()){var cty=jcFind(JD.county),parts=[];if(cty)parts.push(up(cty[1]));if(JD.blk)parts.push('BLOCK '+up(JD.blk));if(JD.plot)parts.push('PLOT '+up(JD.plot));if(!parts.length)return'';return 'LAND AT '+parts.join(' ')+(cty?', '+up(cty[0])+' DISTRICT':'')}
@@ -1151,13 +1228,11 @@ function f(k,l,ph){return '<label><b>'+l+'</b><input id="j_'+k+'" type="text" va
 h+='<p class="ex">These details fill the JRJ workbook and the JRJ pack. Leave a box empty to use the standard wording.</p>';
 h+=f('blk','Block number','e.g. 189')+f('road','Road name')+f('plot','Plot number','e.g. 1032')+f('folio','Folio')+f('vol','Volume');
 h+='<label><b>County (district)</b><select id="j_county"><option value="">(choose the county)</option>'+cs.map(function(k){return '<option'+(JD.county==k?' selected':'')+'>'+hEsc(k)+'</option>'}).join('')+'</select></label>';
-h+='<label><b>Land location (for the index diagram subtitle)</b><select id="j_tit"><option value="1"'+(isTitled()?' selected':'')+'>Titled land: county, block and plot</option><option value="0"'+(!isTitled()?' selected':'')+'>Land without a title: village, parish, sub-county, district</option></select></label><div id="j_loc" style="display:'+(isTitled()?'none':'block')+'">';
-[['dis','District','dl_dis'],['gc','County or municipality','dl_gc'],['sub','Sub-county','dl_sub'],['par','Parish','dl_par'],['vil','Village','dl_vil']].forEach(function(z){h+='<label><b>'+z[1]+'</b><input id="j_'+z[0]+'" type="text" list="'+z[2]+'" value="'+hEsc(JD[z[0]]||'')+'" autocomplete="off"><datalist id="'+z[2]+'"></datalist></label>'});
-h+='<button id="jgzb" style="display:none;margin-bottom:8px">Load the gazetteer file (gazetteer.json or .csv)...</button></div><p class="ex" id="j_prev"></p>';
+h+='<p class="ex">For untitled land location (village, parish, etc.) use the Print setup dialog. JRJ is for titled land.</p><p class="ex" id="j_prev"></p>';
 h+=f('prop','Registered proprietor (optional)')+f('area','Area on the title (number)','e.g. 0.802')+'<label><b>Unit of that area</b><select id="j_aunit"><option'+(jv('aunit')=='Hectares'?' selected':'')+'>Hectares</option><option'+(jv('aunit')=='Acres'?' selected':'')+'>Acres</option></select></label>';
 h+=f('old','Old markstones located','e.g. CM3, CM4, CM5')+f('instr','Instrument')+f('stype','Survey type')+f('surveyor','Field surveyor')+f('is','IS number (optional)')+f('estate','Estate name (optional)');
-h+='<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="j_res"'+(JOPT.res?' checked':'')+'><span>JRJ PDF: keep pages 1 and 2 free for the Mutation form and the Plane page</span></label>';
-h+='<div class="row" style="padding:0;background:none;border:0"><button id="jrjxl" style="flex:1">Export JRJ Excel</button><button id="jrjpd" style="flex:1">Export JRJ PDF</button></div><p class="ex" id="jrjs" style="margin-top:8px">Excel: your stations (in alphabetical order) and parcels are put into the JRJ workbook, which keeps all its formulas. PDF: the contents, job history, abstract, datum coordinates, your index diagram, traverse and area pages in the order of the table of contents.</p></div>';
+
+h+='<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="j_res"'+(JOPT.res?' checked':'')+'><span>JRJ PDF: keep pages 1 and 2 free for the Mutation form and the Plane page</span></label>';h+='<div class="row" style="padding:0;background:none;border:0"><button id="jrjxl" style="flex:1">Export JRJ Excel</button><button id="jrjpd" style="flex:1">Export JRJ PDF</button></div><p class="ex" id="jrjs" style="margin-top:8px">Excel: your stations (in alphabetical order) and parcels are put into the JRJ workbook, which keeps all its formulas. PDF: the contents, job history, abstract, datum coordinates, your index diagram, traverse and area pages in the order of the table of contents.</p></div>';
 $('jrjp').innerHTML=h;$('jrjp').className='open';
 $('jrjx').onclick=function(){$('jrjp').className=''};function prev(){$('j_prev').textContent='Index diagram title: INDEX DIAGRAM   |   '+(jrjSub()||'(fill in the details above for the subtitle)')}
 $('j_tit').onchange=function(){JD.tit=this.value;$('j_loc').style.display=this.value=='0'?'block':'none';try{save()}catch(x){}prev()};
@@ -1980,6 +2055,7 @@ ents.push({t:'T',n:$('atname').value.trim()||nextP(),p:[E2,N],l:cur,sym:curSym})
 $('dsel').onclick=function(){if(sel&&(sel.r||selList().length))openProps();else say('Select an object first: tap it on the drawing.')};
 $('dexp').onclick=function(){openMenu('csvx')};
 $('dprev').onclick=function(){$('menu').className='';$('tools').classList.remove('open');$('pvs').style.display='';$('pvt').textContent='Hide settings';$('pv').className='open'};
+initGazPrint();
 $('pvgo').onclick=function(){$('pvb').innerHTML='<p class="ex" style="margin:8px">Preparing the preview...</p>';setTimeout(function(){plot('prev')},30)};
 $('pvt').onclick=function(){var d=$('pvs');d.style.display=d.style.display=='none'?'':'none';this.textContent=d.style.display=='none'?'Edit settings':'Hide settings'};
 $('pvx').onclick=function(){$('pv').className=''};
