@@ -993,7 +993,7 @@ if(k=='residue'||/^resid/i.test(n))return '3|'+n;
 if(k=='access'||k=='road'||/access\s*road|road\s*reserve/i.test(n))return '2|'+n;
 return '1|'+n}
 function plots(){var lab={},all=[],k=0;ents.forEach(function(e){if(e.t=='N'&&e.ref)lab[e.ref]=e.n});
-ents.forEach(function(e,ei){var L=layers[e.l];if(e.t!='P'||!e.z||!L||!L.on)return;k++;var nm=e.id&&lab[e.id]!=null?lab[e.id]:null;var kind=polyKind(e);
+ents.forEach(function(e,ei){var L=layers[e.l];if(!(e.t=='P'&&e.p&&e.p.length>=3)&&e.t!='C')return;if(L&&!L.on)return;k++;var nm=e.id&&lab[e.id]!=null?lab[e.id]:null;var kind=polyKind(e);
 if(!nm){if(kind=='access')nm='Access Road '+k;else if(kind=='residue')nm='Residue '+k;else if(kind=='road')nm='Road Reserve '+k;else if(kind=='enc')nm='Encroachment '+k;else if(kind=='buffer')nm='Buffer '+k;else nm='Plot '+k}
 all.push({name:nm,pts:e.p,lab:nm!=null&&lab[e.id]!=null,kind:kind,ent:ei,id:e.id})});
 var lb=all.filter(function(x){return x.lab});var use=lb.length?lb:all;
@@ -1816,18 +1816,37 @@ if(!ro){var d=document.createElement('button');d.textContent='\u2715';d.title='D
 b.appendChild(tb);$('atc').textContent=n+' point(s)'+(n>=600?' (first 600 shown)':'')+'. Order = traverse sequence. Ctrl = control / check point.'}
 function openTable(){$('menu').className='';$('tools').classList.remove('open');renderTable();$('at').className='open'}
 function renderPlotsTable(){var b=$('plb');if(!b)return;b.innerHTML='';var tb=document.createElement('table'),hd=tb.insertRow(),n=0;
-['#','Name','Kind','Vertices','Area (m\u00b2)',''].forEach(function(t){var c=document.createElement('th');c.textContent=t;hd.appendChild(c)});
+['#','Name','Kind','Vertices','Area (m\u00b2)','Layer',''].forEach(function(t){var c=document.createElement('th');c.textContent=t;hd.appendChild(c)});
 var lab={};ents.forEach(function(e){if(e.t=='N'&&e.ref)lab[e.ref]=e.n});
-var rows=[];ents.forEach(function(e,ei){var L=layers[e.l];if(e.t!='P'||!e.z||!L||!L.on)return;var nm=e.id&&lab[e.id]!=null?lab[e.id]:'';var kind=polyKind(e);rows.push({e:e,ei:ei,nm:nm,kind:kind})});
-rows.sort(function(a,b){return plotSortKey(a.nm||a.kind,a.kind).localeCompare(plotSortKey(b.nm||b.kind,b.kind),undefined,{numeric:true,sensitivity:'base'})});
-rows.forEach(function(r){n++;var e=r.e,tr=tb.insertRow();tr.insertCell().textContent=n;
-var ni=document.createElement('input');ni.value=r.nm;ni.onchange=function(){var v=this.value.trim();if(!e.id)e.id='g'+Date.now();var found=false;ents.forEach(function(x){if(x.t=='N'&&x.ref==e.id){x.n=v;found=true}});if(!found&&v)ents.push({t:'N',ref:e.id,n:v,l:e.l});save();draw();renderPlotsTable()};tr.insertCell().appendChild(ni);
+function isPoly(e){
+  if(!e)return 0;
+  if(e.t=='C')return 1;
+  if(e.t=='P'&&e.p&&e.p.length>=3)return 1;
+  return 0}
+var rows=[];ents.forEach(function(e,ei){
+  if(!isPoly(e))return;
+  var L=layers[e.l];
+  var nm=(e.id&&lab[e.id]!=null)?lab[e.id]:(e.n||'');
+  var kind=polyKind(e);
+  rows.push({e:e,ei:ei,nm:nm,kind:kind,L:L})});
+rows.sort(function(a,b){return plotSortKey(a.nm||('Plot'),a.kind).localeCompare(plotSortKey(b.nm||('Plot'),b.kind),undefined,{numeric:true,sensitivity:'base'})||(a.ei-b.ei)});
+if(!rows.length){var p=document.createElement('p');p.className='ex';p.style.margin='12px 4px';p.innerHTML='No polygons in this project yet.<br><br>Draw a <b>Polygon</b> (or Rectangle / Circle), or add a <b>Plot label</b> on a closed shape. They will list here the same way points list in the Points table.';b.appendChild(p);$('plc').textContent='0 polygons';return}
+rows.forEach(function(r,idx){n++;var e=r.e,tr=tb.insertRow();
+tr.insertCell().textContent=n;
+var disp=r.nm;if(!disp){if(r.kind=='access')disp='Access Road '+n;else if(r.kind=='residue')disp='Residue '+n;else if(r.kind=='road')disp='Road Reserve '+n;else if(r.kind=='enc')disp='Encroachment '+n;else if(r.kind=='buffer')disp='Buffer '+n;else if(e.t=='C')disp='Circle '+n;else disp='Plot '+n}
+var ni=document.createElement('input');ni.value=disp;ni.style.fontSize='13px';ni.onchange=function(){var v=this.value.trim();if(!v)return;if(!e.id)e.id='g'+Date.now()+Math.floor(Math.random()*1e4);
+var found=false;ents.forEach(function(x){if(x.t=='N'&&x.ref==e.id){x.n=v;found=true}});if(!found)ents.push({t:'N',ref:e.id,n:v,l:e.l||0});save();draw();renderPlotsTable()};tr.insertCell().appendChild(ni);
 var ks=document.createElement('select');[['plot','Plot'],['access','Access Road'],['residue','Residue Plot'],['road','Road Reserve'],['enc','Encroachment'],['buffer','Buffer zone']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];if(r.kind==o[0])op.selected=true;ks.appendChild(op)});
 ks.onchange=function(){e.kind=this.value;if(this.value=='plot'){e.fs='solid';e.fc='#30a46c';e.fa=.28}else if(this.value=='access'){e.fs='horiz';e.fc='#f0b24a';e.fa=.45}else if(this.value=='residue'){e.fs='solid';e.fc='#ab4aba';e.fa=.22}else if(this.value=='road'){e.fs='diag2';e.fc='#8b95a3';e.fa=.9}else if(this.value=='enc'){e.fs='diag';e.fc='#e5484d';e.fa=.9}else if(this.value=='buffer'){e.fs='dots';e.fc='#3e63dd';e.fa=.9}save();draw()};tr.insertCell().appendChild(ks);
-tr.insertCell().textContent=String(e.p.length);
-var a2=area2(e.p),bm=UL[U.b][1];tr.insertCell().textContent=((a2*bm*bm)/2).toFixed(1);
-var c=tr.insertCell(),z=document.createElement('button');z.textContent='\u2316';z.onclick=function(){setSel([r.ei]);$('plt').className='';draw()};c.appendChild(z)});
-b.appendChild(tb);$('plc').textContent=n+' polygon(s)'}
+tr.insertCell().textContent=e.t=='C'?'(circle)':String((e.p&&e.p.length)||0);
+var aTxt='—';try{var bm=UL[U.b][1],a2;if(e.t=='C'&&e.r)a2=2*Math.PI*e.r*e.r;else if(e.p)a2=area2(e.p);if(a2!=null)aTxt=((a2*bm*bm)/2).toFixed(1)}catch(x){}
+tr.insertCell().textContent=aTxt;
+tr.insertCell().textContent=(r.L?(r.L.lock?'\uD83D\uDD12 ':'')+r.L.n:'');
+var c=tr.insertCell();
+var z=document.createElement('button');z.textContent='\u2316';z.title='Show on the drawing';z.onclick=function(){setSel([r.ei]);try{var pts=e.t=='C'&&e.c?[e.c]:(e.p||[]);if(pts.length){var sx=0,sy=0;pts.forEach(function(q){sx+=q[0];sy+=q[1]});v.x=sx/pts.length;v.y=sy/pts.length}}catch(x){}$('plt').className='';draw();say((disp||'Polygon')+' selected.')};c.appendChild(z);
+if(!(r.L&&r.L.lock)){var d=document.createElement('button');d.textContent='\u2715';d.title='Delete this polygon';d.onclick=function(){var id=e.id;ents=ents.filter(function(x){return x!==e&&!(id&&x.t=='N'&&x.ref==id)});sel=null;save();draw();renderPlotsTable()};c.appendChild(d)}
+});
+b.appendChild(tb);$('plc').textContent=n+' polygon(s) — same list style as Points'}
 function openPlotsTable(){try{$('menu').className='';$('tools').classList.remove('open');$('at').className='';$('prop').className=''}catch(x){}renderPlotsTable();var p=$('plt');if(!p){say('Plots panel is missing. Reload the app.');return}p.className='open';say('Plots / polygons table.')}
 
 var PH='command (L PL C ?) or x,y  @dx,dy  @dist<angle';
