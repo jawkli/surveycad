@@ -1423,7 +1423,7 @@ ctx.fillStyle='#000';ctx.font=f2+'px sans-serif';ctx.fillText(fit(e.t.toUpperCas
 var outC=Ly.k=='lh'?lhCanvas(cv,mm):cv,pgs=[];if(kind!='png'){pgs.push({u:outC.toDataURL('image/jpeg',.9),w:outC.width,h:outC.height,pw:Ly.k=='lh'?595:Ly.pw,ph:Ly.k=='lh'?842:Ly.ph});if(kind!='jrj'&&$('abx').checked)abstractPages({mode:'abstract'}).forEach(function(q){pgs.push(q)});abstractPages({mode:'area'}).forEach(function(q){pgs.push(q)})}
 var out2=kind=='pdf'?mkpdf(pgs):null;
 function rest(){if(th0)R.setAttribute('data-theme',th0);else R.removeAttribute('data-theme');PL=0;W=o.W;H=o.H;DPR=o.D;v.s=o.s;v.x=o.x;v.y=o.y;tool=o.tool;tmp=o.tmp;hv=o.hv;sel=o.sel;jl=o.jl;vh=o.vh;SN.h=o.h;SN.x=o.cx;resize()}
-function fin(b){rest();if(b)save2('map-1-'+N+(kind=='pdf'?'.pdf':'.png'),b);say('Plotted at 1:'+N+' on '+PN[Ly.k]+'.')}
+function fin(b){rest();if(b){var bn=(pname()||'map').replace(/[^\w\- ]+/g,'_').replace(/\s+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'')||'map';save2(bn+(kind=='pdf'?'.pdf':'.png'),b)}say('Plotted at 1:'+N+' on '+PN[Ly.k]+'.')}
 if(kind=='pdf')fin(out2);else if(kind=='prev'){fin(null);showPrev(pgs.map(function(q){return q.u}))}else if(kind=='jrj'){fin(null);var jcb=jrjCb;jrjCb=null;if(jcb)jcb(pgs)}else outC.toBlob(function(b){fin(b)})}
 
 var NM={L:'line',P:'polyline',S:'curve',C:'circle',A:'arc',T:'point',X:'text',D:'length label',N:'plot label'};
