@@ -113,7 +113,7 @@ select{flex:1;min-width:80px}
 #at.open{display:flex}
 #plt{display:none;position:absolute;left:0;right:0;top:0;bottom:0;background:var(--app);z-index:30;flex-direction:column;padding:10px}
 #plt.open{display:flex}
-#plb{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#plb{flex:1 1 auto;min-height:120px;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--sc);border:1px solid var(--bd);border-radius:8px;padding:4px}
 #plb table{width:100%;border-collapse:collapse;font-size:11px}
 #plb th{position:sticky;top:0;background:var(--bar);text-align:left;padding:4px;z-index:1}
 #plb td{padding:2px;border-bottom:1px solid var(--bd)}
@@ -382,7 +382,7 @@ body.desk #fmenu.open{display:block}
 <div id="clo" class="row" style="display:none;padding:0;background:none;border:0"><button id="cly" style="flex:1">Sync now</button><button id="cld2" style="flex:1">Disconnect</button></div></div>
 <p class="ex" style="margin:8px 0 0">Projects are kept inside the app and open with one tap. Use Save project file to keep a copy in the Files app (choose a folder such as SurveyCAD Projects). Open project file brings one back.</p></div>
 <div id="at"><div class="mh"><b>Points</b><button id="at2pl" style="min-height:28px;font-size:11px">Plots…</button><span id="atc" style="font-size:11px;color:var(--mu)"></span><button id="atx">Close</button></div><div id="atb"></div><div class="row" id="atr" style="padding:8px 0 0;background:none;border:0"><input id="atname" type="text" placeholder="STN"><input id="atn" type="text" inputmode="decimal" placeholder="Northing"><input id="ate" type="text" inputmode="decimal" placeholder="Easting"><button id="atadd">Add</button></div></div>
-<div id="plt"><div class="mh"><b>Plots / polygons</b><button id="pl2at" style="min-height:28px;font-size:11px">Points…</button><span id="plc" style="font-size:11px;color:var(--mu)"></span><button id="plx">Close</button></div><div id="plb"></div><p class="ex">Order on Area pages: plots A–Z, then Access Road, then Residue last. Set Kind here or with the fill buttons in Properties.</p></div>
+<div id="plt"><div class="mh"><b>Plots / polygons</b><button id="pl2at" style="min-height:28px;font-size:11px">Points…</button><span id="plc" style="font-size:11px;color:var(--mu)"></span><button id="plx">Close</button></div><p class="ex" style="margin:0 0 8px;flex:none">Order on Area pages: plots A–Z, then Access Road, then Residue last. Edit name and kind in the list.</p><div id="plb"></div></div>
 <div id="pv"><div class="mh"><b>Print setup and preview</b><button id="pvt">Settings</button><button id="pvx">Close</button></div><div id="pvs"><label><b>Map export settings (leave scale blank for automatic 1:50, 1:100, 1:150 ...)</b><input id="sc" type="text" inputmode="numeric" placeholder="Auto" style="width:90px"><select id="pp"><option value="auto">Paper: auto</option><option value="a4l">A4 landscape</option><option value="a4p">A4 portrait</option><option value="a3l">A3 landscape</option><option value="a3p">A3 portrait</option><option value="lh">DASURVEY letterhead (A4 portrait, prints between the header and footer)</option></select><select id="pa"><option value="all">Area: all objects</option><option value="view">Area: current view</option></select></label><details id="gbox"><summary>Untitled land location (gazetteer)</summary><p class="ex">Generates the index diagram subtitle for untitled land. Pick a village, parish, sub-county or county and the levels above it fill in automatically.</p><p class="ex" id="g_stat"></p><button id="gload" style="display:none">Load the gazetteer file (gazetteer.json or .csv)...</button><div id="g_rows"></div><p class="ex" id="g_prev"></p><button id="gclr">Clear location</button></details><label><b>Map title, information text and legend (printed on exports)</b><input id="mt" type="text" placeholder="Map title (big, centred at the top). Empty = INDEX DIAGRAM" style="flex:1 1 100%;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text"><input id="mst" type="text" placeholder="Subtitle (smaller, under the title). Empty = untitled land location or JRJ details" style="flex:1 1 100%;min-width:0;font-size:16px;-webkit-user-select:text;user-select:text"><textarea id="mi" rows="3" placeholder="Notes: up to 3 lines printed beside the scale (e.g. Plot 133, Kampala / Surveyed by ... / Date of survey)"></textarea><textarea id="ml" rows="4" placeholder="Legend, one entry per line, for example:&#10;[] Plot boundaries&#10;[diag #e5484d] Encroachment&#10;[solid #cccccc] Missing area&#10;#3e63dd Road (colour line)&#10;(o) Station"></textarea><select id="lgp"><option value="bl">Legend: bottom left</option><option value="br">Legend: bottom right</option><option value="tl">Legend: top left</option><option value="tr">Legend: top right</option><option value="none">Legend: none</option></select><button id="mlf">Fill legend from layers</button><button id="mlf2">Fill legend from the drawing</button></label><label><b>Purpose of the sheet</b><span class="ex">Boundary opening: every coordinate is shown on the index diagram and in the abstract. Subdivision: the first and last checking points are left off the index diagram but stay in the abstract. Custom: only the points you ticked Hide in the points table are left off the index diagram.</span><select id="ppur"><option value="bo">Boundary opening (show all coordinates)</option><option value="sd">Subdivision (hide the first and last checking points)</option><option value="cu">Custom (hide only the points I ticked)</option></select><span style="display:flex;gap:6px;align-items:center">Checking points at each end <input id="pchk" type="text" inputmode="numeric" value="2" style="width:52px"></span></label>
 <label><b>Coordinate and area abstract</b><span class="ex">Adds pages to the PDF and the preview: first a list of all the coordinates in the project (STN, Northings, Eastings), then an area computation for each plot with the cross products, 2A, hectares and acres. It uses the plots that have a Plot label, or every closed polygon if none have one.</span><span style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="abx" checked style="min-height:20px;width:20px">Include the abstract page</span></label></div><div id="pvb"><p class="ex" style="margin:8px">Type the title, notes and legend above, then tap <b>Update preview</b>.</p></div><div class="row" style="padding:8px 0 0;background:none;border:0"><button id="pvgo" style="flex:1 1 100%">Update preview</button><button id="pvpdf">Save PDF (all pages)</button><button id="pvpng">Save image (PNG)</button></div></div>
 <div style="display:none"><button id="png"></button><button id="pdf"></button></div>
@@ -1815,38 +1815,119 @@ var c6=tr.insertCell(),z=document.createElement('button');z.textContent='\u2316'
 if(!ro){var d=document.createElement('button');d.textContent='\u2715';d.title='Delete this point';d.onclick=function(){var i=ents.indexOf(e);if(i>=0){ents.splice(i,1);sel=null;save();draw();renderTable()}};c6.appendChild(d)}});
 b.appendChild(tb);$('atc').textContent=n+' point(s)'+(n>=600?' (first 600 shown)':'')+'. Order = traverse sequence. Ctrl = control / check point.'}
 function openTable(){$('menu').className='';$('tools').classList.remove('open');renderTable();$('at').className='open'}
-function renderPlotsTable(){var b=$('plb');if(!b)return;b.innerHTML='';var tb=document.createElement('table'),hd=tb.insertRow(),n=0;
-['#','Name','Kind','Vertices','Area (m\u00b2)','Layer',''].forEach(function(t){var c=document.createElement('th');c.textContent=t;hd.appendChild(c)});
+function renderPlotsTable(){
+var b=$('plb');if(!b){say('Plots list area missing');return}
+b.innerHTML='';
 var lab={};ents.forEach(function(e){if(e.t=='N'&&e.ref)lab[e.ref]=e.n});
-function isPoly(e){
-  if(!e)return 0;
-  if(e.t=='C')return 1;
-  if(e.t=='P'&&e.p&&e.p.length>=3)return 1;
-  return 0}
-var rows=[];ents.forEach(function(e,ei){
-  if(!isPoly(e))return;
+var rows=[];
+ents.forEach(function(e,ei){
+  var isP=e.t=='P'&&e.p&&e.p.length>=3;
+  var isC=e.t=='C'&&e.c;
+  if(!isP&&!isC)return;
   var L=layers[e.l];
-  var nm=(e.id&&lab[e.id]!=null)?lab[e.id]:(e.n||'');
-  var kind=polyKind(e);
-  rows.push({e:e,ei:ei,nm:nm,kind:kind,L:L})});
-rows.sort(function(a,b){return plotSortKey(a.nm||('Plot'),a.kind).localeCompare(plotSortKey(b.nm||('Plot'),b.kind),undefined,{numeric:true,sensitivity:'base'})||(a.ei-b.ei)});
-if(!rows.length){var p=document.createElement('p');p.className='ex';p.style.margin='12px 4px';p.innerHTML='No polygons in this project yet.<br><br>Draw a <b>Polygon</b> (or Rectangle / Circle), or add a <b>Plot label</b> on a closed shape. They will list here the same way points list in the Points table.';b.appendChild(p);$('plc').textContent='0 polygons';return}
-rows.forEach(function(r,idx){n++;var e=r.e,tr=tb.insertRow();
-tr.insertCell().textContent=n;
-var disp=r.nm;if(!disp){if(r.kind=='access')disp='Access Road '+n;else if(r.kind=='residue')disp='Residue '+n;else if(r.kind=='road')disp='Road Reserve '+n;else if(r.kind=='enc')disp='Encroachment '+n;else if(r.kind=='buffer')disp='Buffer '+n;else if(e.t=='C')disp='Circle '+n;else disp='Plot '+n}
-var ni=document.createElement('input');ni.value=disp;ni.style.fontSize='13px';ni.onchange=function(){var v=this.value.trim();if(!v)return;if(!e.id)e.id='g'+Date.now()+Math.floor(Math.random()*1e4);
-var found=false;ents.forEach(function(x){if(x.t=='N'&&x.ref==e.id){x.n=v;found=true}});if(!found)ents.push({t:'N',ref:e.id,n:v,l:e.l||0});save();draw();renderPlotsTable()};tr.insertCell().appendChild(ni);
-var ks=document.createElement('select');[['plot','Plot'],['access','Access Road'],['residue','Residue Plot'],['road','Road Reserve'],['enc','Encroachment'],['buffer','Buffer zone']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];if(r.kind==o[0])op.selected=true;ks.appendChild(op)});
-ks.onchange=function(){e.kind=this.value;if(this.value=='plot'){e.fs='solid';e.fc='#30a46c';e.fa=.28}else if(this.value=='access'){e.fs='horiz';e.fc='#f0b24a';e.fa=.45}else if(this.value=='residue'){e.fs='solid';e.fc='#ab4aba';e.fa=.22}else if(this.value=='road'){e.fs='diag2';e.fc='#8b95a3';e.fa=.9}else if(this.value=='enc'){e.fs='diag';e.fc='#e5484d';e.fa=.9}else if(this.value=='buffer'){e.fs='dots';e.fc='#3e63dd';e.fa=.9}save();draw()};tr.insertCell().appendChild(ks);
-tr.insertCell().textContent=e.t=='C'?'(circle)':String((e.p&&e.p.length)||0);
-var aTxt='—';try{var bm=UL[U.b][1],a2;if(e.t=='C'&&e.r)a2=2*Math.PI*e.r*e.r;else if(e.p)a2=area2(e.p);if(a2!=null)aTxt=((a2*bm*bm)/2).toFixed(1)}catch(x){}
-tr.insertCell().textContent=aTxt;
-tr.insertCell().textContent=(r.L?(r.L.lock?'\uD83D\uDD12 ':'')+r.L.n:'');
-var c=tr.insertCell();
-var z=document.createElement('button');z.textContent='\u2316';z.title='Show on the drawing';z.onclick=function(){setSel([r.ei]);try{var pts=e.t=='C'&&e.c?[e.c]:(e.p||[]);if(pts.length){var sx=0,sy=0;pts.forEach(function(q){sx+=q[0];sy+=q[1]});v.x=sx/pts.length;v.y=sy/pts.length}}catch(x){}$('plt').className='';draw();say((disp||'Polygon')+' selected.')};c.appendChild(z);
-if(!(r.L&&r.L.lock)){var d=document.createElement('button');d.textContent='\u2715';d.title='Delete this polygon';d.onclick=function(){var id=e.id;ents=ents.filter(function(x){return x!==e&&!(id&&x.t=='N'&&x.ref==id)});sel=null;save();draw();renderPlotsTable()};c.appendChild(d)}
+  var nm=(e.id&&lab[e.id]!=null)?String(lab[e.id]):'';
+  rows.push({e:e,ei:ei,nm:nm,kind:polyKind(e),L:L});
 });
-b.appendChild(tb);$('plc').textContent=n+' polygon(s) — same list style as Points'}
+rows.sort(function(a,b){
+  return plotSortKey(a.nm||'Plot',a.kind).localeCompare(plotSortKey(b.nm||'Plot',b.kind),undefined,{numeric:true,sensitivity:'base'})||(a.ei-b.ei)
+});
+$('plc').textContent=rows.length+' polygon(s)';
+if(!rows.length){
+  b.innerHTML='<p class="ex" style="padding:12px">No polygons found. Toolspace shows polygons under Polygons when they exist. Draw a Polygon or Rectangle, then reopen this list.</p>';
+  return;
+}
+var tb=document.createElement('table');
+tb.style.cssText='width:100%;border-collapse:collapse;font-size:12px;color:var(--fg)';
+var hd=tb.insertRow();
+hd.style.background='var(--bar)';
+['#','Name','Kind','Vertices','Area (m\u00b2)','Layer',''].forEach(function(t){
+  var c=document.createElement('th');
+  c.textContent=t;
+  c.style.cssText='text-align:left;padding:6px 4px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--bar)';
+  hd.appendChild(c);
+});
+rows.forEach(function(r,idx){
+  var e=r.e,tr=tb.insertRow();
+  tr.style.borderBottom='1px solid var(--bd)';
+  var n=idx+1;
+  var c0=tr.insertCell();c0.textContent=String(n);c0.style.padding='4px';
+  var disp=r.nm;
+  if(!disp){
+    if(r.kind=='access')disp='Access Road '+n;
+    else if(r.kind=='residue')disp='Residue '+n;
+    else if(r.kind=='road')disp='Road Reserve '+n;
+    else if(r.kind=='enc')disp='Encroachment '+n;
+    else if(r.kind=='buffer')disp='Buffer '+n;
+    else if(e.t=='C')disp='Circle '+n;
+    else disp='Plot '+n;
+  }
+  var c1=tr.insertCell();c1.style.padding='2px';
+  var ni=document.createElement('input');
+  ni.type='text';ni.value=disp;
+  ni.style.cssText='width:100%;box-sizing:border-box;min-height:28px;font-size:13px;color:var(--fg);background:var(--sc);border:1px solid var(--bd);border-radius:4px;padding:2px 6px';
+  ni.onchange=function(){
+    var v=this.value.trim();if(!v)return;
+    if(!e.id)e.id='g'+Date.now()+Math.floor(Math.random()*1e4);
+    var found=false;
+    ents.forEach(function(x){if(x.t=='N'&&x.ref==e.id){x.n=v;found=true}});
+    if(!found)ents.push({t:'N',ref:e.id,n:v,l:e.l||0});
+    save();draw();renderPlotsTable();
+  };
+  c1.appendChild(ni);
+  var c2=tr.insertCell();c2.style.padding='2px';
+  var ks=document.createElement('select');
+  ks.style.cssText='width:100%;min-height:28px;font-size:12px;color:var(--fg);background:var(--sc);border:1px solid var(--bd)';
+  [['plot','Plot'],['access','Access Road'],['residue','Residue Plot'],['road','Road Reserve'],['enc','Encroachment'],['buffer','Buffer zone']].forEach(function(o){
+    var op=document.createElement('option');op.value=o[0];op.textContent=o[1];
+    if(r.kind==o[0])op.selected=true;ks.appendChild(op);
+  });
+  ks.onchange=function(){
+    e.kind=this.value;
+    if(this.value=='plot'){e.fs='solid';e.fc='#30a46c';e.fa=.28}
+    else if(this.value=='access'){e.fs='horiz';e.fc='#f0b24a';e.fa=.45}
+    else if(this.value=='residue'){e.fs='solid';e.fc='#ab4aba';e.fa=.22}
+    else if(this.value=='road'){e.fs='diag2';e.fc='#8b95a3';e.fa=.9}
+    else if(this.value=='enc'){e.fs='diag';e.fc='#e5484d';e.fa=.9}
+    else if(this.value=='buffer'){e.fs='dots';e.fc='#3e63dd';e.fa=.9}
+    save();draw();
+  };
+  c2.appendChild(ks);
+  var c3=tr.insertCell();c3.style.padding='4px';
+  c3.textContent=e.t=='C'?'circle':String((e.p&&e.p.length)||0);
+  var c4=tr.insertCell();c4.style.padding='4px';
+  try{
+    var bm=UL[U.b][1],a2=0;
+    if(e.t=='C'&&e.r)a2=2*Math.PI*e.r*e.r;
+    else if(e.p)a2=area2(e.p);
+    c4.textContent=((a2*bm*bm)/2).toFixed(1);
+  }catch(x){c4.textContent='—'}
+  var c5=tr.insertCell();c5.style.padding='4px';
+  c5.textContent=r.L?((r.L.lock?'\uD83D\uDD12 ':'')+r.L.n):'';
+  var c6=tr.insertCell();c6.style.padding='2px';c6.style.whiteSpace='nowrap';
+  var z=document.createElement('button');z.textContent='\u2316';z.title='Zoom to polygon';
+  z.style.minHeight='28px';
+  z.onclick=function(){
+    setSel([r.ei]);
+    try{
+      var pts=e.t=='C'&&e.c?[e.c]:(e.p||[]);
+      if(pts.length){var sx=0,sy=0;pts.forEach(function(q){sx+=q[0];sy+=q[1]});v.x=sx/pts.length;v.y=sy/pts.length}
+    }catch(x){}
+    $('plt').className='';draw();say((disp||'Polygon')+' selected.');
+  };
+  c6.appendChild(z);
+  if(!(r.L&&r.L.lock)){
+    var d=document.createElement('button');d.textContent='\u2715';d.title='Delete';
+    d.style.minHeight='28px';
+    d.onclick=function(){
+      var id=e.id;
+      ents=ents.filter(function(x){return x!==e&&!(id&&x.t=='N'&&x.ref==id)});
+      sel=null;save();draw();renderPlotsTable();
+    };
+    c6.appendChild(d);
+  }
+});
+b.appendChild(tb);
+}
 function openPlotsTable(){try{$('menu').className='';$('tools').classList.remove('open');$('at').className='';$('prop').className=''}catch(x){}renderPlotsTable();var p=$('plt');if(!p){say('Plots panel is missing. Reload the app.');return}p.className='open';say('Plots / polygons table.')}
 
 var PH='command (L PL C ?) or x,y  @dx,dy  @dist<angle';
