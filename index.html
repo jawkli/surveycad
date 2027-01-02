@@ -1137,8 +1137,10 @@ var capT=trCap,rowsPerPage=[];for(var pt=0;pt<nT;pt++){npL();var rh2=pxl(13.7),p
  TR.slice(from,to).forEach(function(r){var dd=r.dir,bg=r.brg;lcell(0,r.n,'center',y,hh);[1,2,3].forEach(function(c,ix){lcell(c,dd?String(dd[ix]):'','center',y,hh)});lcell(4,r.corr||'','center',y,hh);[5,6,7].forEach(function(c,ix){lcell(c,bg?String(bg[ix]):'','center',y,hh)});
   [[8,r.dist],[9,r.dN],[10,r.cN],[11,r.dE],[12,r.cE]].forEach(function(c){lcell(c[0],c[1]||'','right',y,hh)});lcell(13,r.n,'center',y,hh);lcell(14,r.N||'','right',y,hh);lcell(15,r.E||'','right',y,hh);lcell(16,r.rem,'center',y,hh);y+=hh});
  if(pt==nT-1){for(var tc=0;tc<CW.length;tc++)lcell(tc,tc==4?'0':(tc==14||tc==15)?'0.000':'',tc==4?'center':'right',y,hh,1);y+=hh;
-  var m1=pxl(CX[0]),m2=pxl(CX[8]),m3=pxl(CX[16]+CW[16]);g.strokeStyle='#000';g.lineWidth=1;g.strokeRect(m1,y,m2-m1,hh*2);g.strokeRect(m2,y,m3-m2,hh*2);
-  T('Angular misclosure is',m1+2*mm,y+hh*.75,3,'left');T('0" in '+Math.max(0,FU.filter(function(u){return u.to}).length-3)+' setups or 0.0" per setup',m1+3*mm,y+hh*1.7,3,'left');T('Linear misclosure is = 0.000 m or 1 in \u221e',m2+2*mm,y+hh*1.7,3,'left');y+=hh*2}}
+  var nS=Math.max(0,FU.filter(function(u){return u.to}).length-3);
+  function mcell(c0,c1,t,yy,bold,al){var x=pxl(CX[c0]),w=pxl(CX[c1]+CW[c1])-x,fs=2.95*mm;g.strokeStyle='#000';g.lineWidth=1;g.strokeRect(x,yy,w,hh);if(!t)return;g.font=(bold?'bold ':'')+fs+'px '+F;var tw=g.measureText(t).width,mx=w-pxl(4);if(tw>mx)g.font=(bold?'bold ':'')+fs*mx/tw+'px '+F;g.fillStyle='#000';g.textAlign=al||'center';g.fillText(t,al=='left'?x+pxl(2):x+w/2,yy+hh*.7)}
+  mcell(0,3,'Angular misclosure is',y);mcell(4,4,'',y);mcell(5,7,'',y);for(var mc=8;mc<CW.length;mc++)mcell(mc,mc,'',y);y+=hh;
+  mcell(0,3,'0" in '+nS+' setups or',y);mcell(4,4,'0.0',y,1);mcell(5,7,'" per setup',y,0,'left');mcell(8,10,'Linear misclosure is =',y);mcell(11,12,'0.000  m',y);mcell(13,13,'or 1 in',y,1);mcell(14,15,'',y);T('\u221e',pxl(CX[14]+(CW[14]+CW[15])/2),y+hh*.82,4.6,'center',1);mcell(16,16,'',y);y+=hh}}
 // ---- area computation
 var AP=abstractPages({mode:'area',raw:true,foot:function(){}});AP.forEach(function(c){pages.push({c:c,foot:1})});
 // ---- footers and output
