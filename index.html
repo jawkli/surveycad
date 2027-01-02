@@ -998,6 +998,7 @@ function jcKey(r){return r[1]+' ('+r[0]+')'}
 function jcFind(key){for(var i=0;i<DST.length;i++)if(jcKey(DST[i])==key)return DST[i];return null}
 function jrjStations(){var m=UL[U.b][1];return stations().map(function(t){return{n:t.n,E:+(t.p[0]*m).toFixed(CD),N:+(t.p[1]*m).toFixed(CD)}})}
 function jrjParcels(){var ST=stations();return plots().map(function(P){return{name:P.name,corn:P.pts.map(function(q){return stnOf(q,ST)})}})}
+function jrjMis(ST){var a=jv('mang'),l=jv('mlin');if(a===''||l==='')return null;a=Math.abs(parseFloat(a));l=Math.abs(parseFloat(l));var N=ST.length;if(!isFinite(a)||!isFinite(l)||N<6)return null;var D=0;for(var i=3;i<=N-3;i++){var dn=ST[i].N-ST[i-1].N,de=ST[i].E-ST[i-1].E;D+=Math.round(Math.sqrt(dn*dn+de*de)*1e5)/1e5}var n=N-4;return{a:a,l:l,n:n,per:a/n,ratio:l?D/l:0,ok:a<=10*Math.sqrt(n)&&(l==0||Math.round(D/l)>=10000)}}
 function jSay(m){var e=$('jrjs');if(e)e.textContent=m;say(m)}
 function crc32(u8){var t=crc32.t;if(!t){t=crc32.t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var c2=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c2=t[(c2^u8[i])&255]^(c2>>>8);return(c2^0xFFFFFFFF)>>>0}
 function zRead(u){var dv=new DataView(u.buffer,u.byteOffset,u.byteLength),e=u.length-22;while(e>=0&&dv.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw new Error('That file is not an xlsx.');var n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true),ents=[];
@@ -1070,19 +1071,20 @@ np();title('TABLE OF CONTENTS');y+=4*mm;T('ITEM',24*mm,y,3.6,'left',1);T('PAGE',
 items.forEach(function(it,k){var lab=(k+1)+' '+it[0];T(lab,26*mm,y,3.9,'left');g.font=3.9*mm+'px '+F;var x1=26*mm+g.measureText(lab).width+3*mm,x2=cw-34*mm,xx;for(xx=x1;xx<x2;xx+=2.4*mm)g.fillRect(xx,y-.6*mm,1.2,1.5);T(String(it[1]),cw-24*mm,y,3.9,'right');y+=10*mm});
 // ---- job history
 np();title('JOB HISTORY');
-var land=[jv('blk')?'Block '+jv('blk'):'',jv('road'),jv('plot')?'Plot '+jv('plot'):''].filter(Boolean).join(', '),cn=cty?cty[1]:'',proj=(land||jrjRef()||'the survey area')+(cn?', '+cn:''),prop=jv('prop'),ar=parseFloat(JD.area),au=jv('aunit'),m2=prop?' registered in the name of '+prop:'',
+var land=[jv('blk')?'Block '+jv('blk'):'',jv('road'),jv('plot')?'Plot '+jv('plot'):''].filter(Boolean).join(', '),cn=cty?cty[1]:'',proj=(land||jrjRef()||'the survey area')+(cn?', '+cn:''),jref=jrjRef(),jproj=(land&&jref?land+' ('+jref+')':(land||jref))||cn||'the survey area',MIS=jrjMis(ST),prop=jv('prop'),ar=parseFloat(JD.area),au=jv('aunit'),m2=prop?' registered in the name of '+prop:'',
 m3=(isFinite(ar)&&ar>0)?(m2?', ':' ')+'measuring '+(+ar.toFixed(4))+' '+au.toLowerCase()+' ('+(+(au=='Acres'?ar*0.40468564224:ar/0.40468564224).toFixed(4))+' '+(au=='Acres'?'hectares':'acres')+') on the title':'',
 no=jv('is')?' (IS No. '+jv('is')+')':'';
-para('A '+jv('stype')+no+' for a piece of land at '+proj+m2+m3+', started by locating old markstones found on ground i.e '+(jv('old')||'-')+'.',3.8,4);
+if((land||jref)&&cn)jproj+=', '+cn;
+para('A '+jv('stype')+no+' for a piece of land'+(jv('estate')?' known as '+jv('estate'):'')+' at '+jproj+m2+m3+', started by locating old markstones found on ground i.e '+(jv('old')||'-')+'.',3.8,4);
 para('The control for the survey was based on UTM data of underground survey station around the area.',3.8,4);
 para('A second class traverse scheme with '+jv('instr')+' was run opening at  '+ST[2].n+' and checking at '+ST[0].n+' and '+ST[1].n+' then coordinated the other markstones  and later closed at '+ST[N-3].n+' checking with '+ST[N-2].n+' and '+ST[N-1].n+'.',3.8,4);
-para('Linear and angular misclosures will be stated once the field observations are entered on the field sheets.',3.8,4);
+para(!MIS?'The bearings and distances in this file were computed from the station coordinates.':MIS.ok?'Both linear and angular misclosures are within accepted limits.':'The linear and/or angular misclosure is outside the accepted limits - see the Traverse computation sheet.',3.8,4);
 para('I now forward to you the completed file for your next action .',3.8,14);
 var yS=y;para('.........................',3.8,0);var yN=y;para(sv||'Field Surveyor',3.8,0);g.font=3.8*mm+'px '+F;var sx=cw-22*mm-Math.max(45*mm,g.measureText('.........................').width);T('.........................',sx,yS,3.8,'left');T('Supervisor',sx,yN,3.8,'left');
 // ---- index to computations
 np();y+=4*mm;g.fillRect(22*mm,y-8*mm,cw-44*mm,2);title('INDEX TO COMPUTATIONS');
-para('The job was done using the '+jv('instr')+' observing horizontal distances which were corrected for the sea level and scale factor.',3.8,3);
-para('The following are the standard corrections per 1000 which were applied to the final distances.',3.8,8);
+para('The job was done using the '+jv('instr')+' observing horizontal distances.',3.8,3);
+para('The following are the standard corrections per 1000 which were applied to obtain the final distances.',3.8,8);
 var hh=cty?cty[3]:null,msl=cty?(cty[4]-1)*1000:null,sf=cty?(cty[5]-1)*1000:null;
 [['Height above sea level','=',cty?hh+' ('+cty[0].toUpperCase()+')':'(choose the county in the JRJ details)'],['Mean sea level correction','=',cty?msl.toFixed(4):''],['Scale factor','=',cty?sf.toFixed(4):''],['Combined correction','=',cty?(msl+sf).toFixed(4):''],['Multiplication Factor MF','=',cty?MFv.toFixed(6):'']].forEach(function(r){T(r[0],26*mm,y,3.8,'left');T(r[1],98*mm,y,3.8,'center');T(r[2],118*mm,y,3.8,'left');y+=12*mm});
 y+=4*mm;T('Note:',22*mm,y,3.8,'left');y+=7*mm;para('All the other corrections were made automatically done by the total station and the recorded distances are truly horizontal.',3.8,10);g.fillRect(22*mm,y,cw-44*mm,2);
@@ -1137,10 +1139,10 @@ var capT=trCap,rowsPerPage=[];for(var pt=0;pt<nT;pt++){npL();var rh2=pxl(13.7),p
  TR.slice(from,to).forEach(function(r){var dd=r.dir,bg=r.brg;lcell(0,r.n,'center',y,hh);[1,2,3].forEach(function(c,ix){lcell(c,dd?String(dd[ix]):'','center',y,hh)});lcell(4,r.corr||'','center',y,hh);[5,6,7].forEach(function(c,ix){lcell(c,bg?String(bg[ix]):'','center',y,hh)});
   [[8,r.dist],[9,r.dN],[10,r.cN],[11,r.dE],[12,r.cE]].forEach(function(c){lcell(c[0],c[1]||'','right',y,hh)});lcell(13,r.n,'center',y,hh);lcell(14,r.N||'','right',y,hh);lcell(15,r.E||'','right',y,hh);lcell(16,r.rem,'center',y,hh);y+=hh});
  if(pt==nT-1){for(var tc=0;tc<CW.length;tc++)lcell(tc,tc==4?'0':(tc==14||tc==15)?'0.000':'',tc==4?'center':'right',y,hh,1);y+=hh;
-  var nS=Math.max(0,FU.filter(function(u){return u.to}).length-3);
-  function mcell(c0,c1,t,yy,bold,al){var x=pxl(CX[c0]),w=pxl(CX[c1]+CW[c1])-x,fs=2.95*mm;g.strokeStyle='#000';g.lineWidth=1;g.strokeRect(x,yy,w,hh);if(!t)return;g.font=(bold?'bold ':'')+fs+'px '+F;var tw=g.measureText(t).width,mx=w-pxl(4);if(tw>mx)g.font=(bold?'bold ':'')+fs*mx/tw+'px '+F;g.fillStyle='#000';g.textAlign=al||'center';g.fillText(t,al=='left'?x+pxl(2):x+w/2,yy+hh*.7)}
-  mcell(0,3,'Angular misclosure is',y);mcell(4,4,'',y);mcell(5,7,'',y);for(var mc=8;mc<CW.length;mc++)mcell(mc,mc,'',y);y+=hh;
-  mcell(0,3,'0" in '+nS+' setups or',y);mcell(4,4,'0.0',y,1);mcell(5,7,'" per setup',y,0,'left');mcell(8,10,'Linear misclosure is =',y);mcell(11,12,'0.000  m',y);mcell(13,13,'or 1 in',y,1);mcell(14,15,'',y);T('\u221e',pxl(CX[14]+(CW[14]+CW[15])/2),y+hh*.82,4.6,'center',1);mcell(16,16,'',y);y+=hh}}
+  var nS=Math.max(0,N-4),BL='#0000ff',SHD='#d9e1f2',mh=hh*1.15;
+  function mcell(c0,c1,t,yy,bold,col,fill){var x=pxl(CX[c0]),w=pxl(CX[c1]+CW[c1])-x,fs=2.95*mm;if(fill){g.fillStyle=fill;g.fillRect(x,yy,w,mh)}g.strokeStyle='#000';g.lineWidth=1;g.strokeRect(x,yy,w,mh);if(!t)return;g.font=(bold?'bold ':'')+fs+'px '+F;var tw=g.measureText(t).width,mx=w-pxl(4);if(tw>mx)g.font=(bold?'bold ':'')+fs*mx/tw+'px '+F;g.fillStyle=col||'#000';g.textAlign='center';g.fillText(t,x+w/2,yy+mh*.7);g.fillStyle='#000'}
+  mcell(0,3,'Angular misclosure is',y,1);for(var mc=4;mc<CW.length;mc++)mcell(mc,mc,'',y);y+=mh;
+  mcell(0,3,MIS?MIS.a.toFixed(1)+'" in '+nS+' setups or':'n/a',y,0,0,SHD);mcell(4,4,MIS?MIS.per.toFixed(1):'',y,1,BL,SHD);mcell(5,7,'" per setup',y);mcell(8,10,'Linear misclosure is =',y,0,0,SHD);mcell(11,11,MIS?MIS.l.toFixed(3):'n/a',y,1,BL);mcell(12,12,MIS?'m':'',y,0,BL);mcell(13,13,MIS&&MIS.l?'or 1 in':'',y);mcell(14,14,MIS?(MIS.l?(Math.round(MIS.ratio*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'nil'):'',y,1,BL);mcell(15,15,'',y);mcell(16,16,'',y);y+=mh}}
 // ---- area computation
 var AP=abstractPages({mode:'area',raw:true,foot:function(){}});AP.forEach(function(c){pages.push({c:c,foot:1})});
 // ---- footers and output
@@ -1151,6 +1153,7 @@ var blob=mkpdf(out);save2(jrjFileName().replace(/\.xlsx$/,'.pdf'),blob);jSay('JR
 function exportJRJExcel(){if(!jrjOk())return;var C=jrjCells();if(C.nst>600){jSay('The JRJ workbook takes at most 600 stations. This project has '+C.nst+'.');return}if(!C.nst){jSay('There are no stations yet. Draw or import points first.');return}
 jSay('Preparing the JRJ workbook...');getTemplate().then(function(buf){var z=zRead(buf),p1=zSheet(z,'INPUT'),p2=zSheet(z,'PARCELS'),enc=new TextEncoder(),r={};
 r[p1]=enc.encode(patchSheet(zText(z,p1),C.input));jSay('Adding the parcels...');r[p2]=enc.encode(patchSheet(zText(z,p2),C.parcels));
+try{var pj=zSheet(z,'Job History');r[pj]=enc.encode(patchSheet(zText(z,pj),{4:{B:'The control for the survey was based on UTM data of underground survey station around the area.'}}));var MS=jrjMis(jrjStations());if(MS){var pt2=zSheet(z,'TRVS');r[pt2]=enc.encode(patchSheet(zText(z,pt2),{17:{L:MS.a},18:{L:MS.l}}))}}catch(x){}
 var b=zBuild(z,r);save2(jrjFileName(),b);jSay('JRJ Excel saved: '+C.nst+' stations and '+C.npl+' parcel(s). Open it in Excel; it calculates when it opens.')}).catch(function(e){jSay('Could not make the JRJ Excel: '+(e&&e.message||e))})}
 
 var GAZ=null;
@@ -1229,8 +1232,9 @@ if(f&&!vo)e('Enter the volume (needed with the folio).',['vol']);
 if(vo&&!f)e('Enter the folio (needed with the volume).',['folio']);
 if(!b&&!r&&!p&&!f&&!vo)e('Enter a block number or road name with the plot number, or a folio with the volume.',['blk','road','plot','folio','vol']);
 if(!jcFind(jv('county')))e('Choose the county (district).',['county']);
+var ma=jv('mang'),ml=jv('mlin'),isN=function(v){return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(v)};if((ma||ml)&&!(isN(ma)&&isN(ml)))e('Enter both measured misclosures as numbers, or leave both empty.',['mang','mlin']);
 return{msg:E.join(' '),bad:bad}}
-var JK=['blk','road','plot','folio','vol','county','prop','area','aunit','old','instr','stype','surveyor','is','estate'];
+var JK=['blk','road','plot','folio','vol','county','prop','area','aunit','old','instr','stype','surveyor','is','estate','mang','mlin'];
 function jrjMark(C){JK.forEach(function(k){var el=$('j_'+k);if(el)el.classList.toggle('jbad',C.bad.indexOf(k)>=0)});var m=$('j_req');if(m){m.textContent=C.msg?'Required before exporting: '+C.msg:'All required details are filled in.';m.className=C.msg?'jreq':'jreq ok'}}
 function jrjOk(){if($('j_blk')){JK.forEach(function(k){var el=$('j_'+k);if(el)JD[k]=el.value});try{save()}catch(x){}}
 var C=jrjCheck();jrjMark(C);if(C.msg){jSay('Cannot export yet. '+C.msg);var el=$('j_'+C.bad[0]);if(el){try{el.scrollIntoView({block:'center'})}catch(x){}}return false}return true}
@@ -1244,6 +1248,7 @@ h+='<label><b>County (district) *</b><select id="j_county"><option value="">(cho
 h+='<p class="ex" id="j_prev"></p>';
 h+=f('prop','Registered proprietor (optional)')+f('area','Area on the title (number)','e.g. 0.802')+'<label><b>Unit of that area</b><select id="j_aunit"><option'+(jv('aunit')=='Hectares'?' selected':'')+'>Hectares</option><option'+(jv('aunit')=='Acres'?' selected':'')+'>Acres</option></select></label>';
 h+=f('old','Old markstones located','e.g. CM3, CM4, CM5')+f('instr','Instrument')+f('stype','Survey type')+f('surveyor','Field surveyor')+f('is','IS number (optional)')+f('estate','Estate name (optional)');
+h+='<p class="ex">Measured misclosures (optional). Fill these in only if you have actual misclosures from your field measurements. The Job History then says whether they are within the limits (10\u2033 \u00d7 \u221an and 1 in 10,000).</p>'+f('mang','Measured angular misclosure (seconds)','e.g. 12')+f('mlin','Measured linear misclosure (metres)','e.g. 0.015');
 h+='<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="j_res"'+(JOPT.res?' checked':'')+'><span>JRJ PDF: keep pages 1 and 2 free for the Mutation form and the Plane page</span></label>';
 h+='<div id="jbar"><div class="row" style="padding:0;background:none;border:0"><button id="jrjxl" style="flex:1">Export JRJ Excel</button><button id="jrjpd" style="flex:1">Export JRJ PDF</button></div><button id="jtpl" style="display:none;width:100%;margin-top:6px">Choose the JRJ template (.xlsx)...</button><p class="ex" id="jrjs" style="margin-top:8px">Excel: your stations (in alphabetical order) and parcels are put into the JRJ workbook, which keeps all its formulas. PDF: the contents, job history, abstract, datum coordinates, your index diagram, traverse and area pages in the order of the table of contents.</p></div></div>';
 $('jrjp').innerHTML=h;$('jrjp').className='open';$('jrjp').scrollTop=0;
